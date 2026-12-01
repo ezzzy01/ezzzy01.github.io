@@ -279,7 +279,8 @@ dialog#lb button{position:fixed;top:14px;right:14px;width:44px;height:44px;borde
  h2{font-size:28px}.lead{font-size:16.5px}
  .flow .card,.day .card{padding:20px}
 }
-@media (max-width:400px){.shell .top-cta{padding:0 11px;font-size:13.5px}.shell .brand span{font-size:16px}}
+@media (max-width:480px){.shell .top-cta{display:none}.shell .brand{flex-shrink:0}}   /* the hero button sits right below; menu + sticky bar have it too */
+@media (max-width:400px){.shell .brand span{font-size:16px}}
 </style>
 </head>
 <body>
