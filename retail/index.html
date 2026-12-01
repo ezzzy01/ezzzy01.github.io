@@ -281,6 +281,17 @@ dialog#lb button{position:fixed;top:14px;right:14px;width:44px;height:44px;borde
 }
 @media (max-width:480px){.shell .top-cta{display:none}.shell .brand{flex-shrink:0}}   /* the hero button sits right below; menu + sticky bar have it too */
 @media (max-width:400px){.shell .brand span{font-size:16px}}
+/* 50-second tour video */
+.tour .player{position:relative;max-width:1100px;margin:0 auto;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh2);background:#231f20;aspect-ratio:16/9}
+.tour video{display:block;width:100%;height:100%;object-fit:cover}
+.tour .play{position:absolute;inset:0;display:grid;place-items:end center;padding-bottom:7%;border:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.35));cursor:pointer;font:inherit;color:inherit}
+.tour .play span{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;font-size:17px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .15s}
+.tour .play:hover span,.tour .play:focus-visible span{transform:scale(1.05)}
+.tour .play:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.tour .play svg{width:20px;height:20px;fill:currentColor;stroke:none}
+.tour .play[hidden]{display:none}
+.tour .note{text-align:center;color:var(--muted);font-size:14.5px;margin-top:14px}
+@media (max-width:760px){.tour .play span{min-height:46px;font-size:15.5px;padding:0 20px}}
 </style>
 </head>
 <body>
@@ -323,7 +334,7 @@ dialog#lb button{position:fixed;top:14px;right:14px;width:44px;height:44px;borde
  <div class="wrap">
   <a class="brand" href="#top" aria-label="Brightstar Insights, back to top"><img class="hlogo lt" src="img/brightstar-logo.svg" width="99" height="38" alt="Brightstar"><img class="hlogo dk" src="img/brightstar-logo-dark.svg" width="99" height="38" alt=""><span class="prod">Insights</span></a>
   <nav aria-label="Sections">
-   <a href="#features">Features</a><a href="#screens">Screens</a><a href="#trust">Safety</a><a href="#stack">Fits in</a><a href="#faq">FAQ</a>
+   <a href="#tour">Tour</a><a href="#features">Features</a><a href="#screens">Screens</a><a href="#trust">Safety</a><a href="#stack">Fits in</a><a href="#faq">FAQ</a>
   </nav>
   <button class="iconbtn" id="theme" type="button" aria-label="Switch to dark mode" title="Light / dark"><svg class="ico"><use href="#i-moon"/></svg></button>
   <a class="btn pri top-cta" href="https://archlinux.taila38d1a.ts.net:8443/retail/try">Try the live demo</a>
@@ -333,7 +344,7 @@ dialog#lb button{position:fixed;top:14px;right:14px;width:44px;height:44px;borde
 <dialog id="sheet" aria-label="Menu">
  <div class="sh-head"><span class="brand"><img class="logo" src="img/star.svg" width="30" height="30" alt=""><span>Brightstar Insights</span></span><button type="button" class="menu-btn" data-close aria-label="Close menu"><svg class="ico"><use href="#i-x"/></svg></button></div>
  <nav aria-label="Sections">
-  <a href="#features">Features</a><a href="#screens">Screens</a><a href="#trust">Safety</a><a href="#stack">Fits in</a><a href="#faq">FAQ</a>
+  <a href="#tour">Tour</a><a href="#features">Features</a><a href="#screens">Screens</a><a href="#trust">Safety</a><a href="#stack">Fits in</a><a href="#faq">FAQ</a>
  </nav>
  <div class="sh-cta"><a class="btn pri" href="https://archlinux.taila38d1a.ts.net:8443/retail/try">Try the live demo</a><a class="btn" href="https://archlinux.taila38d1a.ts.net:8443/retail/login">Open the full app as a guest</a><a class="btn" href="mailto:idhamproaqw98@gmail.com?subject=Brightstar%20Insights%20demo">Ask for a walkthrough</a><a class="btn" href="../#work"><svg class="ico"><use href="#i-back"/></svg>Back to portfolio</a></div>
 </dialog>
@@ -365,6 +376,19 @@ dialog#lb button{position:fixed;top:14px;right:14px;width:44px;height:44px;borde
    <div class="float"><img src="../assets/img/ri-phone.webp" width="780" height="1688" alt="A question in Malay answered on a phone" loading="lazy"></div>
    <img class="phone-hero" src="../assets/img/ri-phone.webp" width="780" height="1688" alt="Brightstar Insights answering a question in Malay on a phone" loading="lazy">
   </div>
+ </div>
+</section>
+
+<section id="tour" class="tour alt">
+ <div class="wrap">
+  <div class="shead rv"><span class="eyebrow">The 50-second tour</span><h2>See it before you try it.</h2></div>
+  <div class="player rv">
+   <video id="tourVideo" controls preload="none" playsinline width="1920" height="1080" poster="../assets/video/brightstar-insights-tour.webp" aria-label="Brightstar Insights in 52 seconds: a question asked in plain words, the tested report behind the answer, the real screens, and how it fits with the ERP, n8n and chat apps">
+    <source src="../assets/video/brightstar-insights-tour.mp4" type="video/mp4">
+   </video>
+   <button class="play" id="tourPlay" type="button" aria-label="Play the 50-second tour, with sound"><span><svg class="ico"><use href="#i-play"/></svg>Play the tour · 0:52</span></button>
+  </div>
+  <p class="note">With music. Screens and figures from the mock demo.</p>
  </div>
 </section>
 
@@ -558,6 +582,11 @@ dialog#lb button{position:fixed;top:14px;right:14px;width:44px;height:44px;borde
   const set=()=>{const on=heroOut&&!ctaIn;bar.classList.toggle('on',on);bar.inert=!on};
   new IntersectionObserver(es=>{heroOut=!es[0].isIntersecting&&es[0].boundingClientRect.top<0;set()}).observe(document.querySelector('.hero .ctas'));
   new IntersectionObserver(es=>{ctaIn=es[0].isIntersecting;set()}).observe(document.getElementById('contact'));}
+ // tour video: the big button starts it with sound, then the normal controls take over
+ const tv=document.getElementById('tourVideo'),tp=document.getElementById('tourPlay');
+ tv.controls=false;                                   // one play button until it starts (controls stay for no-JS)
+ tp.addEventListener('click',()=>{tp.hidden=true;tv.controls=true;tv.play().catch(()=>{tp.hidden=false;tv.controls=false})});
+ tv.addEventListener('play',()=>{tp.hidden=true;tv.controls=true});
  // reveal
  const els=document.querySelectorAll('.rv');
  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
