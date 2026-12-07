@@ -944,107 +944,107 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
     </div>
 
     <div class="psel" role="tablist" aria-label="Projects">
-      <button type="button" role="tab" id="pt-ri" aria-controls="pr-ri" aria-selected="true"><span class="pmark sm img wide" aria-hidden="true"><img src="retail/img/brightstar-logo.svg" alt=""></span><span><b>Brightstar Insights</b><small>Local AI · Mock demo</small></span></button>
+      <button type="button" role="tab" id="pt-ri" aria-controls="pr-ri" aria-selected="true"><span class="pmark sm" style="--pc:#1b75bc;--pi:#fff">CC</span><span><b>ClientConnect CRM</b><small>Laravel · Take-home</small></span></button>
       <button type="button" role="tab" id="pt-dn" aria-controls="pr-dn" aria-selected="false"><span class="pmark sm" style="--pc:#f5b301;--pi:#111">IT</span><span><b>Darnoc IT</b><small>E-commerce · Final year</small></span></button>
       <button type="button" role="tab" id="pt-tfp" aria-controls="pr-tfp" aria-selected="false"><span class="pmark sm" style="--pc:#4f8a2e;--pi:#fff"><svg><use href="#lg-quote"/></svg></span><span><b>Quotation &amp; Mailer</b><small>Desktop app · At work</small></span></button>
       <button type="button" role="tab" id="pt-rc" aria-controls="pr-rc" aria-selected="false"><span class="pmark sm" style="--pc:#1b8a80;--pi:#fff"><svg aria-hidden="true"><use href="#lg-riing"/></svg></span><span><b>Riing Catering</b><small>Website · Group project</small></span></button>
       <button type="button" role="tab" id="pt-zen" aria-controls="pr-zen" aria-selected="false"><span class="pmark sm" style="--pc:#c2477a;--pi:#fff"><svg aria-hidden="true"><use href="#lg-zen"/></svg></span><span><b>Zen Birthday</b><small>Mobile app · Academic</small></span></button>
     </div>
 
-    <!-- Brightstar Insights (unofficial mock demo, made-up data) -->
+    <!-- ClientConnect CRM (take-home for a job interview; made-up data) -->
     <div class="rec prec" role="tabpanel" id="pr-ri" aria-labelledby="pt-ri">
       <div class="rechead">
-        <span class="pmark img wide" aria-hidden="true"><img src="retail/img/brightstar-logo.svg" alt="Brightstar"></span>
+        <span class="pmark" style="--pc:#1b75bc;--pi:#fff" aria-hidden="true">CC</span>
         <div>
-          <h3>Brightstar Insights</h3>
-          <div class="muted">An unofficial mock demo of an AI assistant for Brightstar Computer: ask about sales, stock and purchasing in plain English or Malay, with the AI on in-house hardware</div>
-          <div class="badges"><span class="badge good"><svg><use href="#i-check"/></svg>Mock demo</span><span class="badge info">Local AI, no cloud</span><span class="badge">3 roles</span><span class="badge">Designed and built by me</span></div>
+          <h3>ClientConnect CRM</h3>
+          <div class="muted">A customer relationship and helpdesk app built as a technical take-home: customers, calls and meetings, support tickets, reports in CSV and PDF, a live dashboard and an optional local AI helper</div>
+          <div class="badges"><span class="badge good"><svg><use href="#i-check"/></svg>Live demo</span><span class="badge info">Laravel 13 · MySQL</span><span class="badge">3 roles</span><span class="badge">144 automated tests</span><span class="badge">Designed and built by me</span></div>
         </div>
         <div class="recacts">
-          <a class="btn pri" href="https://archlinux.taila38d1a.ts.net:8443/retail/login">Open the full app as a guest <svg><use href="#i-arrow"/></svg></a>
-          <button type="button" class="btn" data-open="ri-t-try">Try a question here</button>
-          <a class="btn" href="retail/">Open project page <svg><use href="#i-arrow"/></svg></a>
+          <a class="btn pri" href="https://archlinux.taila38d1a.ts.net:10000/">Open the live app <svg><use href="#i-arrow"/></svg></a>
+          <a class="btn" href="https://github.com/ezzzy01/Brightstar-ClientConnect"><svg><use href="#i-gh"/></svg> View the code</a>
+          <button type="button" class="btn" data-open="ri-t-try">Demo sign-in</button>
         </div>
       </div>
-      <div class="tabs" role="tablist" aria-label="Brightstar Insights">
+      <div class="tabs" role="tablist" aria-label="ClientConnect CRM">
         <button class="tab" role="tab" id="ri-t-ov" aria-controls="ri-ov" aria-selected="true">Overview</button>
-        <button class="tab" role="tab" id="ri-t-try" aria-controls="ri-try" aria-selected="false">Live demo</button>
+        <button class="tab" role="tab" id="ri-t-try" aria-controls="ri-try" aria-selected="false">Try it</button>
         <button class="tab" role="tab" id="ri-t-screens" aria-controls="ri-screens" aria-selected="false">Screens</button>
-        <button class="tab" role="tab" id="ri-t-stack" aria-controls="ri-stack" aria-selected="false">Fits in</button>
+        <button class="tab" role="tab" id="ri-t-stack" aria-controls="ri-stack" aria-selected="false">Built with</button>
       </div>
       <div class="tp" role="tabpanel" id="ri-ov" aria-labelledby="ri-t-ov">
         <div class="grid3 car swipe-m" aria-label="Challenge, approach and result">
-          <div class="card"><span class="ic"><svg><use href="#i-target"/></svg></span><h3>The challenge</h3><p>A retailer with several branches had its numbers in the ERP, but every question needed someone to pull a report, and sending sales data to an online AI wasn’t an option.</p></div>
-          <div class="card"><span class="ic"><svg><use href="#i-route"/></svg></span><h3>The approach</h3><p>An AI model on in-house hardware answers questions from the ERP data, next to the n8n workflows and chat apps already in use. The same question always gives the same numbers.</p></div>
-          <div class="card"><span class="ic"><svg><use href="#i-trophy"/></svg></span><h3>The result</h3><p>Answers in about a second on a gaming graphics card, with 37–38 of 38 test questions answered correctly, and nothing leaving the company.</p></div>
+          <div class="card"><span class="ic"><svg><use href="#i-target"/></svg></span><h3>The challenge</h3><p>A one-week brief: a CRM in Laravel and MySQL with sign-in, customers, interaction tracking, a helpdesk, CSV and PDF reports, a dashboard with charts, search, and roles for admin, support and staff.</p></div>
+          <div class="card"><span class="ic"><svg><use href="#i-route"/></svg></span><h3>The approach</h3><p>Laravel the standard way: Form Requests, policies, Eloquent scopes and migrations. Built for shop staff who aren't comfortable with computers: labelled buttons, plain words, and phone-friendly lists.</p></div>
+          <div class="card"><span class="ic"><svg><use href="#i-trophy"/></svg></span><h3>The result</h3><p>Every requirement done, 144 tests passing on every push, full documentation, and personal data protected: ID numbers masked for non-admins and the AI kept on the server.</p></div>
         </div>
         <h4 class="sub" style="margin-top:22px">At a glance</h4>
         <dl class="facts">
-          <div><dt>Status</dt><dd><span class="badge good">Mock demo</span> Unofficial, not affiliated with Brightstar; made-up data</dd></div>
-          <div><dt>Asks in</dt><dd>English and Malay; out-of-scope questions are refused</dd></div>
-          <div><dt>Roles</dt><dd>Management, branch manager (own branch only) and purchasing</dd></div>
-          <div><dt>Also</dt><dd>Branch pages, reorder and late-delivery lists, daily report to Telegram or WhatsApp, audit log, and an AI PC Lab of which model runs on which machine</dd></div>
+          <div><dt>Status</dt><dd><span class="badge good">Live demo</span> Made-up data, reset every night</dd></div>
+          <div><dt>Roles</dt><dd>Admin (manages staff, sees full ID numbers), support (manages tickets) and staff (customers and contacts)</dd></div>
+          <div><dt>Sign-up</dt><dd>Email check, then a manager approves each new account</dd></div>
+          <div><dt>Also</dt><dd>Follow-up reminders, global search, light and dark screens, and an AI summary and ticket priority helper on a local model</dd></div>
         </dl>
       </div>
       <div class="tp" role="tabpanel" id="ri-try" aria-labelledby="ri-t-try" hidden>
         <div class="trylive">
           <div class="tlhead">
             <div>
-              <div class="eyebrow">Try it live <span class="live" id="ri-live"><i></i><span>Checking…</span></span></div>
-              <h4>Ask the AI yourself</h4>
-              <p>Pick a question about the mock computer retailer and watch the local AI pick a fixed report and answer from the Odoo ERP. Or open the whole app as a guest: dashboard, all 11 reports, every branch, no sign-up.</p>
+              <div class="eyebrow">Try it live</div>
+              <h4>Sign in with a demo account</h4>
+              <p>The password for every demo account is <code>password</code>. Each role sees different pages and buttons. Change anything you like: the data goes back to normal every night. It runs on my own PC, so if the link doesn't open, my PC is off.</p>
+              <dl class="facts">
+                <div><dt>Admin</dt><dd><code>admin@clientconnect.test</code></dd></div>
+                <div><dt>Support</dt><dd><code>support@clientconnect.test</code></dd></div>
+                <div><dt>Staff</dt><dd><code>user@clientconnect.test</code></dd></div>
+              </dl>
             </div>
             <div class="tlbtns">
-              <a class="btn pri" href="https://archlinux.taila38d1a.ts.net:8443/retail/login">Open the full app as a guest <svg><use href="#i-arrow"/></svg></a>
-              <a class="btn" href="https://archlinux.taila38d1a.ts.net:8443/retail/try">Simple demo, full screen <svg><use href="#i-arrow"/></svg></a>
-            </div>
-          </div>
-          <div class="demo">
-            <div class="dbar"><i></i><i></i><i></i><span id="ri-dmode">Brightstar Insights · demo</span><button type="button" class="dreset" id="ri-dreset" hidden><svg><use href="#i-rotate-ccw"/></svg>Start over</button></div>
-            <div class="dbody" id="ri-dbody">
-              <div class="dstart" id="ri-dstart">
-                <img class="dlogo" src="retail/img/star.svg" alt="" width="48" height="48">
-                <p class="dq">Pick a question to see it answered</p>
-                <div class="dchips"><button type="button" class="dchip" data-i="0"><svg><use href="#i-circle-play"/></svg>How much did we sell today?</button><button type="button" class="dchip" data-i="1"><svg><use href="#i-circle-play"/></svg>Which branch sold the most RTX cards last week?</button><button type="button" class="dchip" data-i="2"><svg><use href="#i-circle-play"/></svg>What&#x27;s running low at the gaming hub?</button></div>
-                <p class="fine" id="ri-dhint">Checking whether my PC is online…</p>
-              </div>
+              <a class="btn pri" href="https://archlinux.taila38d1a.ts.net:10000/">Open the live app <svg><use href="#i-arrow"/></svg></a>
+              <a class="btn" href="https://github.com/ezzzy01/Brightstar-ClientConnect#readme"><svg><use href="#i-gh"/></svg> Setup guide</a>
             </div>
           </div>
         </div>
-        <script type="application/json" id="ri-replayData">[{"q": "How much did we sell today?", "short": "How much did we sell today?", "blocks": ["<p class=\"look\">🔎 <em>Picked the fixed report “Sales summary”…<\/em><\/p>", "<p><b>RM 148,705 from 46 invoices, gross profit RM 19,151 (12.9%).<\/b><\/p>", "<div class=\"rtw\"><table><thead><tr><th>Invoices<\/th><th>Revenue (RM)<\/th><th>Units<\/th><th>Gross profit (RM)<\/th><th>Margin<\/th><\/tr><\/thead><tbody><tr><td class=r>46<\/td><td class=r>RM 148,705<\/td><td class=r>64<\/td><td class=r>RM 19,151<\/td><td class=r>12.9%<\/td><\/tr><\/tbody><\/table><\/div>", "<p>Same question, same report, same numbers. Data up to 2026-11-26 13:53.<\/p>"]}, {"q": "Which branch sold the most RTX cards last week?", "short": "Which branch sold the most RTX cards last week?", "blocks": ["<p class=\"look\">🔎 <em>Picked the fixed report “Sales by branch”…<\/em><\/p>", "<p><b>Top branch: Low Yat Gaming Hub (L1) (LY-02) with RM 158,814, 32.4% of RM 489,856.<\/b><\/p>", "<div class=\"rtw\"><table><thead><tr><th>Branch<\/th><th>Name<\/th><th>Invoices<\/th><th>Revenue (RM)<\/th><th>Gross profit (RM)<\/th><\/tr><\/thead><tbody><tr><td>LY-02<\/td><td>Low Yat Gaming Hub (L1)<\/td><td class=r>32<\/td><td class=r>RM 158,814<\/td><td class=r>RM 12,904<\/td><\/tr><tr><td>LY-04<\/td><td>Low Yat Components (L3)<\/td><td class=r>16<\/td><td class=r>RM 75,889<\/td><td class=r>RM 6,350<\/td><\/tr><tr><td>LY-01<\/td><td>Low Yat Flagship (G Floor)<\/td><td class=r>13<\/td><td class=r>RM 50,444<\/td><td class=r>RM 4,437<\/td><\/tr><tr><td>IOI-01<\/td><td>IOI City Mall (Phase 1)<\/td><td class=r>13<\/td><td class=r>RM 47,846<\/td><td class=r>RM 3,759<\/td><\/tr><tr><td>IOI-02<\/td><td>IOI City Mall (Phase 2)<\/td><td class=r>9<\/td><td class=r>RM 40,326<\/td><td class=r>RM 3,642<\/td><\/tr><\/tbody><\/table><\/div>", "<p>Same question, same report, same numbers. Data up to 2026-11-26 13:53.<\/p>"]}, {"q": "What's running low at LY-02?", "short": "What's running low at the gaming hub?", "blocks": ["<p class=\"look\">🔎 <em>Picked the fixed report “Low stock”…<\/em><\/p>", "<p><b>10 item(s) below reorder level, 3 out of stock.<\/b><\/p>", "<div class=\"rtw\"><table><thead><tr><th>Branch<\/th><th>SKU<\/th><th>Product<\/th><th>Category<\/th><th>On hand<\/th><\/tr><\/thead><tbody><tr><td>LY-02<\/td><td>DES-0056<\/td><td>House Build Mini PC<\/td><td>Desktops<\/td><td class=r>0<\/td><\/tr><tr><td>LY-02<\/td><td>GRA-0100<\/td><td>Zotac RTX 5070 12GB<\/td><td>Graphics Cards<\/td><td class=r>0<\/td><\/tr><tr><td>LY-02<\/td><td>POW-0213<\/td><td>Seasonic 750W Gold<\/td><td>Power Supplies<\/td><td class=r>0<\/td><\/tr><tr><td>LY-02<\/td><td>GAM-0035<\/td><td>HP Omen 16 White<\/td><td>Gaming Laptops<\/td><td class=r>2<\/td><\/tr><tr><td>LY-02<\/td><td>GRA-0073<\/td><td>Gigabyte RTX 5090 32GB White OC<\/td><td>Graphics Cards<\/td><td class=r>2<\/td><\/tr><\/tbody><\/table><\/div>", "<p>Same question, same report, same numbers. Data up to 2026-11-26 13:53.<\/p>"]}]</script>
       </div>
       <div class="tp" role="tabpanel" id="ri-screens" aria-labelledby="ri-t-screens" hidden>
-        <div class="chipsel" role="tablist" aria-label="Brightstar Insights screens">
-          <button role="tab" aria-selected="true" aria-controls="ri-f-ask" id="ri-c-ask">Ask a question</button>
-          <button role="tab" aria-selected="false" aria-controls="ri-f-dash" id="ri-c-dash">Dashboard</button>
-          <button role="tab" aria-selected="false" aria-controls="ri-f-roles" id="ri-c-roles">Roles</button>
-          <button role="tab" aria-selected="false" aria-controls="ri-f-bench" id="ri-c-bench">AI PC Lab</button>
+        <div class="chipsel" role="tablist" aria-label="ClientConnect screens">
+          <button role="tab" aria-selected="true" aria-controls="ri-f-dash" id="ri-c-dash">Dashboard</button>
+          <button role="tab" aria-selected="false" aria-controls="ri-f-tickets" id="ri-c-tickets">Helpdesk</button>
+          <button role="tab" aria-selected="false" aria-controls="ri-f-cust" id="ri-c-cust">Customers</button>
+          <button role="tab" aria-selected="false" aria-controls="ri-f-rep" id="ri-c-rep">Reports</button>
+          <button role="tab" aria-selected="false" aria-controls="ri-f-users" id="ri-c-users">Staff access</button>
         </div>
-        <div class="feat" role="tabpanel" id="ri-f-ask" aria-labelledby="ri-c-ask">
-          <div><h4>Ask from any page</h4><p>The Ask Insights side panel (Ctrl+J) shows the report used, a summary taken from the numbers and a chart, and opens the full report page.</p>
-            <ul><li>About a second per answer</li><li>English and Malay</li><li>11 report pages with filters and CSV export</li></ul></div>
-          <div class="shots"><button data-zoom><div class="shot"><img loading="lazy" src="assets/img/ri-answer.webp" srcset="assets/img/ri-answer-960.webp 960w, assets/img/ri-answer.webp 1600w" sizes="(max-width:900px) 92vw, 720px" width="1600" height="1000" alt="The Ask Insights side panel over the dashboard, answering with the branch ranking report and a bar chart"></div></button></div>
+        <div class="feat" role="tabpanel" id="ri-f-dash" aria-labelledby="ri-c-dash">
+          <div><h4>Today's work first</h4><p>Totals, follow-ups due, the most urgent tickets and recent contacts, with charts loaded after the page so it opens fast.</p>
+            <ul><li>Each role sees its own lists</li><li>Charts with a table view</li><li>Badges for what needs you</li></ul></div>
+          <div class="shots"><button data-zoom><div class="shot"><img loading="lazy" src="assets/img/cc-dashboard.webp" srcset="assets/img/cc-dashboard-960.webp 960w, assets/img/cc-dashboard.webp 1600w" sizes="(max-width:900px) 92vw, 720px" width="1600" height="1000" alt="Dashboard with totals, follow-ups due, urgent tickets and recent interactions"></div></button></div>
         </div>
-        <div class="feat" role="tabpanel" id="ri-f-dash" aria-labelledby="ri-c-dash" hidden>
-          <div><h4>Today at a glance</h4><p>A home page for each role: sales against the same time yesterday, this week against last week, a 30-day trend, branches today, and shortcuts to the reorder list and late deliveries. No AI involved.</p></div>
-          <div class="shots"><button data-zoom><div class="shot"><img loading="lazy" src="assets/img/ri-dashboard.webp" srcset="assets/img/ri-dashboard-960.webp 960w, assets/img/ri-dashboard.webp 1600w" sizes="(max-width:900px) 92vw, 720px" width="1600" height="1000" alt="Dashboard with shortcuts, an ask bar, sales tiles, a 30-day chart and branches today"></div></button></div>
+        <div class="feat" role="tabpanel" id="ri-f-tickets" aria-labelledby="ri-c-tickets" hidden>
+          <div><h4>A helpdesk for the support team</h4><p>Tabs by status, filters for priority and assignee, urgent first. Support changes status and assignee right on the ticket page.</p></div>
+          <div class="shots two swipe-m"><button data-zoom><div class="shot"><img loading="lazy" src="assets/img/cc-tickets.webp" srcset="assets/img/cc-tickets-960.webp 960w, assets/img/cc-tickets.webp 1600w" sizes="(max-width:600px) 84vw, (max-width:900px) 46vw, 340px" width="1600" height="1000" alt="Ticket list with status tabs and filters"></div></button><button data-zoom><div class="shot"><img loading="lazy" src="assets/img/cc-ticket.webp" srcset="assets/img/cc-ticket-960.webp 960w, assets/img/cc-ticket.webp 1600w" sizes="(max-width:600px) 84vw, (max-width:900px) 46vw, 340px" width="1600" height="1000" alt="One ticket with the quick status and assignee update"></div></button></div>
         </div>
-        <div class="feat" role="tabpanel" id="ri-f-roles" aria-labelledby="ri-c-roles" hidden>
-          <div><h4>Only what your role allows</h4><p>A branch manager sees only their own branch, even when asking in plain language. Checked on the server for every request.</p></div>
-          <div class="shots two swipe-m"><button data-zoom><div class="shot"><img loading="lazy" src="assets/img/ri-branch.webp" srcset="assets/img/ri-branch-960.webp 960w, assets/img/ri-branch.webp 1600w" sizes="(max-width:600px) 84vw, (max-width:900px) 46vw, 340px" width="1600" height="1000" alt="Branch manager’s home page limited to one branch"></div></button><button data-zoom><div class="shot"><img loading="lazy" src="assets/img/ri-login.webp" srcset="assets/img/ri-login-960.webp 960w, assets/img/ri-login.webp 1600w" sizes="(max-width:600px) 84vw, (max-width:900px) 46vw, 340px" width="1600" height="1000" alt="Sign-in page"></div></button></div>
+        <div class="feat" role="tabpanel" id="ri-f-cust" aria-labelledby="ri-c-cust" hidden>
+          <div><h4>ID numbers only for managers</h4><p>A Malaysian ID number contains a date of birth, so support and staff see only the last four characters. Checked on the server, not just hidden.</p></div>
+          <div class="shots two swipe-m"><button data-zoom><div class="shot"><img loading="lazy" src="assets/img/cc-customer.webp" srcset="assets/img/cc-customer-960.webp 960w, assets/img/cc-customer.webp 1600w" sizes="(max-width:600px) 84vw, (max-width:900px) 46vw, 340px" width="1600" height="1000" alt="Customer page as an admin, with the full ID number"></div></button><button data-zoom><div class="shot"><img loading="lazy" src="assets/img/cc-customer-support.webp" srcset="assets/img/cc-customer-support-960.webp 960w, assets/img/cc-customer-support.webp 1600w" sizes="(max-width:600px) 84vw, (max-width:900px) 46vw, 340px" width="1600" height="1000" alt="The same customer as support, with the ID number masked"></div></button></div>
         </div>
-        <div class="feat" role="tabpanel" id="ri-f-bench" aria-labelledby="ri-c-bench" hidden>
-          <div><h4>Which AI runs on which PC</h4><p>The AI PC Lab: open models measured on one graphics card for speed, memory and accuracy, with a guide to what fits each card size.</p></div>
-          <div class="shots"><button data-zoom><div class="shot"><img loading="lazy" src="assets/img/ri-bench.webp" srcset="assets/img/ri-bench-960.webp 960w, assets/img/ri-bench.webp 1600w" sizes="(max-width:900px) 92vw, 720px" width="1600" height="1000" alt="AI PC Lab comparing open AI models by speed, memory and accuracy"></div></button></div>
+        <div class="feat" role="tabpanel" id="ri-f-rep" aria-labelledby="ri-c-rep" hidden>
+          <div><h4>Reports in CSV and PDF</h4><p>Filter by dates, status, priority and assignee, check the preview, then download. CSV cells are protected against spreadsheet formula tricks.</p></div>
+          <div class="shots"><button data-zoom><div class="shot"><img loading="lazy" src="assets/img/cc-reports.webp" srcset="assets/img/cc-reports-960.webp 960w, assets/img/cc-reports.webp 1600w" sizes="(max-width:900px) 92vw, 720px" width="1600" height="1000" alt="Ticket report with filters, a summary and a preview table"></div></button></div>
         </div>
-        <p class="note"><svg><use href="#i-info"/></svg> Unofficial mock demo, not affiliated with or endorsed by Brightstar Computer. Every branch, person and number is invented.</p>
+        <div class="feat" role="tabpanel" id="ri-f-users" aria-labelledby="ri-c-users" hidden>
+          <div><h4>Managers approve new staff</h4><p>Anyone can sign up, but nobody sees customer data until a manager approves them and picks their role.</p></div>
+          <div class="shots two swipe-m"><button data-zoom><div class="shot"><img loading="lazy" src="assets/img/cc-users.webp" srcset="assets/img/cc-users-960.webp 960w, assets/img/cc-users.webp 1600w" sizes="(max-width:600px) 84vw, (max-width:900px) 46vw, 340px" width="1600" height="1000" alt="Users page with a sign-up waiting for approval"></div></button><button data-zoom><div class="shot"><img loading="lazy" src="assets/img/cc-login.webp" srcset="assets/img/cc-login-960.webp 960w, assets/img/cc-login.webp 1600w" sizes="(max-width:600px) 84vw, (max-width:900px) 46vw, 340px" width="1600" height="1000" alt="Sign-in page"></div></button></div>
+        </div>
+        <p class="note"><svg><use href="#i-info"/></svg> Built as the technical take-home for a job interview at Brightstar Computer, in their colours. Not an official Brightstar product, and not endorsed by them. Every customer, ticket and number is made up.</p>
       </div>
       <div class="tp" role="tabpanel" id="ri-stack" aria-labelledby="ri-t-stack" hidden>
         <ul class="logos plain">
-          <li><span><b>Odoo ERP on PostgreSQL</b><small>Sales, stock and purchasing, read-only</small></span></li>
-          <li><span><b>n8n</b><small>Scheduled reports and chat workflows</small></span></li>
-          <li><span><b>Telegram and WhatsApp</b><small>Daily summary and questions from the phone</small></span></li>
-          <li><span><b>In-house hardware</b><small>Open AI models on a GPU machine on site</small></span></li>
+          <li><span><b>Laravel 13 on PHP 8.4</b><small>Breeze sign-in, policies, Form Requests, Eloquent</small></span></li>
+          <li><span><b>MySQL 8.4</b><small>Migrations with foreign keys and indexes</small></span></li>
+          <li><span><b>Blade, Tailwind CSS, Alpine.js</b><small>Server-rendered pages, light and dark</small></span></li>
+          <li><span><b>Chart.js, Laravel Excel, dompdf</b><small>Charts, CSV and PDF reports</small></span></li>
+          <li><span><b>Docker Compose</b><small>One command to run; Mailpit catches the emails</small></span></li>
+          <li><span><b>PHPUnit and GitHub Actions</b><small>144 tests and a style check on every push</small></span></li>
         </ul>
       </div>
     </div>
@@ -1656,43 +1656,6 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
   dbody.addEventListener('click',function(e){var b=e.target.closest('button.dchip');if(!b)return;var i=+b.getAttribute('data-i');dreset.hidden=false;
     statusP.then(function(){if(liveOK)showLive(REP[i].short);else showReplay(i)})});
 
-  // ---- Brightstar Insights live demo tab: same as Pylon's above (live page in a frame, or a replay when my PC is off)
-  (function(){
-    var RTRY='https://archlinux.taila38d1a.ts.net:8443/retail/try', RLOGIN='https://archlinux.taila38d1a.ts.net:8443/retail/login';
-    var live=$('ri-live'), dhint=$('ri-dhint'), dbody=$('ri-dbody'), dstart=$('ri-dstart'), dmode=$('ri-dmode'), dreset=$('ri-dreset');
-    if(!live) return;
-    var REP=JSON.parse($('ri-replayData').textContent), liveOK=null, timers=[];
-    function liveSet(on,text){live.className='live'+(on?' on':'');live.lastChild.textContent=text}
-    var ctl=window.AbortController?new AbortController():null, tmo=setTimeout(function(){if(ctl)ctl.abort()},8000);
-    var statusP=fetch(RTRY+'/status',{cache:'no-store',signal:ctl?ctl.signal:undefined}).then(function(r){return r.json()})
-      .then(function(s){clearTimeout(tmo);liveOK=!!s.on;
-        if(s.on){liveSet(true,s.answering?'Online · busy':'Online');dhint.textContent='Live now: the AI answers on my PC in a few seconds.'}
-        else{liveSet(false,'Paused');dhint.textContent='The live demo is paused, so you will see a replay of real recorded answers.'}})
-      .catch(function(){liveOK=false;liveSet(false,'Replay mode');dhint.textContent='My PC cannot be reached from here right now, so you will see a replay of real recorded answers.'});
-    function clearT(){timers.forEach(clearTimeout);timers=[]}
-    dreset.addEventListener('click',function(){clearT();dbody.innerHTML='';dbody.appendChild(dstart);dmode.textContent='Brightstar Insights · demo';dreset.hidden=true});
-    function showLive(q){
-      dmode.innerHTML='<b>● Live</b> · answered by the AI right now';
-      var f=document.createElement('iframe');f.title='Brightstar Insights live demo';
-      f.src=RTRY+'?q='+encodeURIComponent(q)+'&theme='+(dark()?'dark':'light');
-      f.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-popups allow-top-navigation-by-user-activation');
-      dbody.innerHTML='';dbody.appendChild(f)}
-    function showReplay(i){
-      clearT();var o=REP[i];dmode.textContent='Replay · a real answer recorded from the live demo';
-      dbody.innerHTML='<div class="rp"><div class="me"><div></div></div><div class="ai"><div class="typing"><i></i>Picking a fixed report…</div></div></div>';
-      dbody.querySelector('.me div').textContent=o.q;
-      var ai=dbody.querySelector('.ai'), t=1400;
-      timers.push(setTimeout(function(){ai.innerHTML=''},t));
-      o.blocks.forEach(function(b){t+=420;timers.push(setTimeout(function(){ai.insertAdjacentHTML('beforeend',b);dbody.scrollTop=dbody.scrollHeight},t))});
-      timers.push(setTimeout(function(){
-        var m=document.createElement('div');m.className='more';
-        REP.forEach(function(x,k){if(k!==i)m.insertAdjacentHTML('beforeend','<button type="button" class="dchip" data-i="'+k+'"><svg><use href="#i-circle-play"/></svg>'+esc(x.short)+'</button>')});
-        m.insertAdjacentHTML('beforeend','<a class="dchip" href="'+RLOGIN+'"><svg><use href="#i-arrow"/></svg>Open the full app as a guest</a>');
-        dbody.querySelector('.rp').appendChild(m)},t+500))}
-    dbody.addEventListener('click',function(e){var b=e.target.closest('button.dchip');if(!b)return;var i=+b.getAttribute('data-i');dreset.hidden=false;
-      statusP.then(function(){if(liveOK)showLive(REP[i].short);else showReplay(i)})});
-  })();
-
   // ---- what could AI do for you
   var SYS={excel:['Excel and spreadsheets','reads your workbooks and files people upload, and gives figures back as tables, charts or a new Excel file'],
     sql:['Your SQL database','connects with a read-only login; the AI calls safe, ready-made lookups instead of guessing queries'],
@@ -1756,7 +1719,7 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
   var CMDS=[['What I build','build','i-wand-sparkles','Section'],['Project: Pylon AI','project','i-target','Section'],['Try the AI live','try','i-circle-play','Section'],
     ['Screens of the app','screens','i-grid','Section'],['How it works','how','i-route','Section'],['Security','trust','i-lock','Section'],
     ['What could AI do for you?','fit','i-sparkles','Section'],['Other work','work','i-grid','Section'],
-    ['Project: Brightstar Insights',function(){openProj('pt-ri')},'i-grid','Section'],['Project: Darnoc IT E-Commerce',function(){openProj('pt-dn')},'i-grid','Section'],['Project: Quotation & Mailer',function(){openProj('pt-tfp')},'i-mail','Section'],
+    ['Project: ClientConnect CRM',function(){openProj('pt-ri')},'i-grid','Section'],['Project: Darnoc IT E-Commerce',function(){openProj('pt-dn')},'i-grid','Section'],['Project: Quotation & Mailer',function(){openProj('pt-tfp')},'i-mail','Section'],
     ['Project: Riing Catering',function(){openProj('pt-rc')},'i-grid','Section'],['Project: Zen Birthday',function(){openProj('pt-zen')},'i-grid','Section'],['Experience and education','experience','i-clock','Section'],
     ['Skills','skills','i-plug','Section'],['Contact','contact','i-mail','Section'],
     ['Open the full app as a guest',function(){location.href=GUEST},'i-arrow','Link'],
