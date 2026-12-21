@@ -622,6 +622,9 @@ html:not(.js) #openCase,html:not(.js) .pwrbtn{display:none}
 .racts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .racts .btn{min-height:44px}
 .rlinks{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px}
+.rlinks{gap:0 14px}
+@media (pointer:fine){.rlinks a{min-height:32px}}
+@media (max-width:600px){.rlinks{display:grid;grid-template-columns:1fr 1fr}}
 .rlinks a{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:var(--muted);font-size:14.5px;font-weight:550;text-decoration:none}
 .rlinks a:hover{color:var(--ink)}
 .rlinks svg{width:16px;height:16px}
@@ -983,7 +986,9 @@ kbd{display:inline-block;padding:1px 6px;border:1px solid #57534c;border-bottom-
       </div>
       <div class="rlinks">
         <a href="mailto:idhamproaqw98@gmail.com"><svg><use href="#i-mail"/></svg>Email me</a>
-        <a href="assets/Resume_Idham_Hakim.pdf" download="Resume_Idham_Hakim.pdf"><svg><use href="#i-cv"/></svg>Résumé (PDF)</a>
+        <a href="assets/Resume_Idham_Hakim.pdf" download="Resume_Idham_Hakim.pdf"><svg><use href="#i-cv"/></svg aria-label="Résumé (PDF)">Résumé</a>
+        <a href="https://github.com/ezzzy01"><svg><use href="#i-gh"/></svg>GitHub</a>
+        <a href="https://www.linkedin.com/in/idham-hakim-29b676270"><svg><use href="#i-in"/></svg>LinkedIn</a>
       </div>
       <p class="rstat" id="rstat" aria-live="polite">The PC is switched off.</p>
       <p class="rlive" id="rlive" hidden></p>
@@ -1068,19 +1073,8 @@ kbd{display:inline-block;padding:1px 6px;border:1px solid #57534c;border-bottom-
 <!-- plain view: everything at a glance (short on purpose; details open from the project cards) -->
 <div class="obj" id="plain" tabindex="-1">
   <div class="wrap">
-    <div class="crumb">Everything at a glance · <b>AI Solution Executive</b></div>
-    <h2 class="oname">Idham Hakim</h2>
-    <p class="lead">I put AI models to work inside the systems a business already runs on. People ask in plain language and get answers they can trust, and routine work gets done automatically.</p>
-    <div class="acts">
-      <a class="btn pri" href="#try">Try the AI live <svg><use href="#i-arrow"/></svg></a>
-      <a class="btn" href="#projects">See the projects <svg><use href="#i-down"/></svg></a>
-    </div>
-    <div class="links">
-      <a href="mailto:idhamproaqw98@gmail.com"><svg><use href="#i-mail"/></svg>Email me</a>
-      <a href="assets/Resume_Idham_Hakim.pdf" download="Resume_Idham_Hakim.pdf"><svg><use href="#i-cv"/></svg>Résumé (PDF)</a>
-      <a href="https://github.com/ezzzy01"><svg><use href="#i-gh"/></svg>GitHub</a>
-      <a href="https://www.linkedin.com/in/idham-hakim-29b676270"><svg><use href="#i-in"/></svg>LinkedIn</a>
-    </div>
+    <div class="eyebrow">Everything at a glance</div>
+    <h2 class="oname">My work in numbers</h2>
     <dl class="kpis">
       <div class="kpi"><dt>AI tools</dt><dd><span class="v">55</span><span class="s">each checked against the person's role</span></dd></div>
       <div class="kpi"><dt>One-click reports</dt><dd><span class="v">12</span><span class="s">from sales forecast to who owes us</span></dd></div>
@@ -1089,6 +1083,10 @@ kbd{display:inline-block;padding:1px 6px;border:1px solid #57534c;border-bottom-
       <div class="kpi"><dt>Roles</dt><dd><span class="v">5</span><span class="s">from sales to warehouse, each sees only its own areas</span></dd></div>
     </dl>
     <p class="kpinote">Figures from Pylon AI, my featured project, built and run by me.</p>
+    <div class="acts" style="margin-top:18px">
+      <a class="btn pri" href="#try">Try the AI live <svg><use href="#i-arrow"/></svg></a>
+      <a class="btn" href="#projects">See the projects <svg><use href="#i-down"/></svg></a>
+    </div>
   </div>
 </div>
 
