@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Idham Hakim · AI Integration</title>
-<meta name="description" content="Idham Hakim, AI Solution Executive. I connect AI models to the systems and data a business already uses: assistants, automation and reports people can trust.">
+<meta name="description" content="Idham Hakim, AI Solution Executive. I connect AI models to the systems and data a business already uses. Build a PC on my workbench to explore my projects, experience and skills.">
 <link rel="canonical" href="https://ezzzy01.github.io/">
 <meta name="theme-color" content="#fffefb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#2e2c29" media="(prefers-color-scheme: dark)">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Idham Hakim">
 <meta property="og:title" content="Idham Hakim · AI Integration">
-<meta property="og:description" content="I put AI to work inside the systems a business already uses. Try my live AI assistant demo.">
+<meta property="og:description" content="I put AI to work inside the systems a business already uses. Build a PC on my workbench to explore my work, or try my live AI assistant.">
 <meta property="og:image" content="https://ezzzy01.github.io/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -588,6 +588,10 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
   border-bottom:1px solid #2a2826}
 .rig a{color:var(--ink)}
 .obj:focus{outline:none}
+/* the workbench and display hide things with the hidden attribute; .btn / .cform set display, so make hidden win */
+.rig [hidden],dialog.disp [hidden]{display:none !important}
+picture.later img{aspect-ratio:1024/640;background:var(--sunken)}
+html:not(.js) #openCase,html:not(.js) .pwrbtn{display:none}
 .rgrid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(300px,380px) 1fr;grid-template-areas:"intro scene" "tray scene";
   column-gap:48px;align-items:start;padding-top:44px;padding-bottom:40px}
 .rintro{grid-area:intro}.scene{grid-area:scene}.tray{grid-area:tray}
@@ -1065,7 +1069,7 @@ kbd{display:inline-block;padding:1px 6px;border:1px solid #57534c;border-bottom-
       <div>
         <div class="frame">
           <div class="bar"><i></i><i></i><i></i><span>Pylon AI · asking for a chart</span></div>
-          <picture><source media="(max-width:600px)" srcset="assets/img/hero-phone.webp" width="1162" height="1402"><img src="assets/img/demo-ask.webp" width="1024" height="640" fetchpriority="high" decoding="async" alt="Pylon AI: a question about monthly sales is typed in, and the AI answers with a chart and a short summary."></picture>
+          <picture class="later"><source media="(max-width:600px)" data-srcset="assets/img/hero-phone.webp" width="1162" height="1402"><img data-src="assets/img/demo-ask.webp" width="1024" height="640" decoding="async" alt="Pylon AI: a question about monthly sales is typed in, and the AI answers with a chart and a short summary."></picture><noscript><img src="assets/img/demo-ask.webp" width="1024" height="640" alt="Pylon AI: a question about monthly sales is typed in, and the AI answers with a chart and a short summary."></noscript>
         </div>
         <p class="cap"><span class="dk">Featured project: Pylon AI, an assistant for SAP Business One (live recording, public demo data)</span><span class="ph">Featured project: Pylon AI on a phone (public demo data)</span></p>
       </div>
@@ -2112,6 +2116,14 @@ kbd{display:inline-block;padding:1px 6px;border:1px solid #57534c;border-bottom-
     new IntersectionObserver(function(es){topIn=es[0].isIntersecting;set()},{rootMargin:'-70px 0px 0px 0px'}).observe(top);
     new IntersectionObserver(function(es){ctIn=es[0].isIntersecting;set()}).observe(ct)})();
 
+  // ---- the plain view's big picture (446 KB animation) loads only when the visitor gets near it, not on first load
+  (function(){var p=document.querySelector('picture.later');if(!p)return;
+    function go(){[].forEach.call(p.querySelectorAll('[data-srcset]'),function(x){x.srcset=x.getAttribute('data-srcset')});
+      var i=p.querySelector('img');i.src=i.getAttribute('data-src');p.classList.remove('later')}
+    if(!('IntersectionObserver' in window)){go();return}
+    var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();go()}},{rootMargin:'600px 0px'});
+    io.observe(p)})();
+
   // ---- Build my PC: the workbench. Open the side panel, then click, tap or drag parts into the case;
   //      each part opens its piece of the portfolio on the big display (#disp).
   (function(){var rig=$('rig');if(!rig)return;
@@ -2342,7 +2354,10 @@ kbd{display:inline-block;padding:1px 6px;border:1px solid #57534c;border-bottom-
   // ---- quick menu (Ctrl+K)
   var toast=$('toast'), tt;
   function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},1800)}
-  var CMDS=[['What I build','build','i-wand-sparkles','Section'],['Project: Pylon AI','project','i-target','Section'],['Try the AI live','try','i-circle-play','Section'],
+  var CMDS=[['Build my PC (open the workbench)',function(){var r=$('rig');r.scrollIntoView({behavior:REDUCE?'auto':'smooth'});if(!r.classList.contains('open'))$('openCase').click()},'i-wand-sparkles','Workbench'],
+    ['Build it for me and boot it',function(){var r=$('rig');r.scrollIntoView({behavior:REDUCE?'auto':'smooth'});if(!r.classList.contains('open'))$('openCase').click();
+      if(!r.classList.contains('on')){$('instAll').click();setTimeout(function(){$('powerOn').click()},REDUCE?100:1700)}else $('openBios').click()},'i-circle-play','Workbench'],
+    ['What I build','build','i-wand-sparkles','Section'],['Project: Pylon AI','project','i-target','Section'],['Try the AI live','try','i-circle-play','Section'],
     ['Screens of the app','screens','i-grid','Section'],['How it works','how','i-route','Section'],['Security','trust','i-lock','Section'],
     ['What could AI do for you?','fit','i-sparkles','Section'],['Other work','work','i-grid','Section'],
     ['Project: ClientConnect CRM',function(){openProj('pt-ri')},'i-grid','Section'],['Project: Darnoc IT E-Commerce',function(){openProj('pt-dn')},'i-grid','Section'],['Project: Quotation & Mailer',function(){openProj('pt-tfp')},'i-mail','Section'],
