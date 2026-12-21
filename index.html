@@ -6,8 +6,7 @@
 <title>Idham Hakim · AI Integration</title>
 <meta name="description" content="Idham Hakim, AI Solution Executive. I connect AI models to the systems and data a business already uses. Build a PC on my workbench to explore my projects, experience and skills.">
 <link rel="canonical" href="https://ezzzy01.github.io/">
-<meta name="theme-color" content="#fffefb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#2e2c29" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0d1117">
 <meta name="author" content="Idham Hakim">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Idham Hakim">
@@ -30,44 +29,45 @@
  "knowsAbout":["AI integration","Large language models","LLM tool calling","SAP Business One","Python","FastAPI","SQL Server","Automation"],
  "sameAs":["https://github.com/ezzzy01","https://www.linkedin.com/in/idham-hakim-29b676270"]}
 </script>
-<script>document.documentElement.classList.add("js")</script>
+<script>document.documentElement.classList.add("js");try{document.documentElement.setAttribute("data-theme",localStorage.getItem("theme")||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
 
 <style>
-/* Design tokens: the same as Pylon AI (src/sapb1_ai/ui.css): calm warm neutrals, one accent for the main action,
+/* Design tokens: the same as Pylon AI (src/sapb1_ai/ui.css): "homelab at night": cool graphite, one accent for the main action,
    semantic colours kept apart from the accent. Light and dark. */
 :root{
   color-scheme:light;
-  --page:#f7f5f0; --side:#efece5; --card:#fffefb; --sunken:#ebe7de; --hover:#e9e5dc; --user:#ebe7de;
-  --line:#e3ded3; --line2:#c9c2b5; --ink:#2b2925; --muted:#6e6862; --faint:#8f8981;
-  --accent:#b5532c; --accent-h:#9e4724; --accent-ink:#fff; --accent-soft:#f4e3da; --accent-text:#93401f;
+  --page:#f3f5f8; --side:#e9edf2; --card:#ffffff; --sunken:#e6eaf0; --hover:#e2e7ee; --user:#e6eaf0;
+  --line:#dce2ea; --line2:#c2cbd6; --ink:#16202a; --muted:#55626f; --faint:#7d8b99;
+  --accent:#047857; --accent-h:#065f46; --accent-ink:#fff; --accent-soft:#d1fae5; --accent-text:#065f46;
   --good:#2f7a45; --good-soft:#e3f0e5; --warn:#96590a; --warn-soft:#f8ead2; --bad:#b42318; --bad-soft:#f9e1de;
-  --info:#2f5f8a; --info-soft:#e1eaf3; --none-soft:#ebe7de;
-  --mark:#2b2925; --mark-ink:#fffefb;
+  --info:#2f5f8a; --info-soft:#e1eaf3; --none-soft:#e6eaf0;
+  --mark:#16202a; --mark-ink:#ffffff;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --serif:"Source Serif 4","Source Serif Pro","Iowan Old Style",Charter,"Noto Serif",Georgia,serif;
   --r-sm:6px; --r:10px; --r-lg:14px;
-  --sh1:0 1px 2px rgba(43,41,37,.06),0 0 0 1px var(--line);
-  --sh2:0 8px 24px rgba(43,41,37,.14),0 0 0 1px var(--line);
+  --sh1:0 1px 2px rgba(22,32,42,.06),0 0 0 1px var(--line);
+  --sh2:0 8px 24px rgba(22,32,42,.14),0 0 0 1px var(--line);
   --focus:0 0 0 3px color-mix(in srgb,var(--accent) 28%,transparent);
-  --scrim:rgba(28,26,23,.45);
+  --scrim:rgba(10,14,19,.45);
   --max:1180px;
+  --mono:ui-monospace,"JetBrains Mono","Cascadia Code",Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   color-scheme:dark;
-  --page:#262523; --side:#1f1e1c; --card:#2e2c29; --sunken:#1f1e1c; --hover:#383632; --user:#3a3834;
-  --line:#3d3a36; --line2:#57534c; --ink:#ece8e1; --muted:#a8a299; --faint:#8a847b;
-  --accent:#e07b52; --accent-h:#ea9271; --accent-ink:#1f1e1c; --accent-soft:#4a3329; --accent-text:#f0a583;
+  --page:#0d1117; --side:#0a0e13; --card:#151b23; --sunken:#0a0e13; --hover:#1c2430; --user:#1f2833;
+  --line:#243040; --line2:#36475a; --ink:#e6edf3; --muted:#9aa8b6; --faint:#7d8b99;
+  --accent:#34d399; --accent-h:#6ee7b7; --accent-ink:#04130c; --accent-soft:#0f3428; --accent-text:#6ee7b7;
   --good:#7ccb92; --good-soft:#22362a; --warn:#e3a54a; --warn-soft:#3d3020; --bad:#f08a80; --bad-soft:#452824;
-  --info:#8bb8e8; --info-soft:#24323f; --none-soft:#383632; --mark:#ece8e1; --mark-ink:#1f1e1c;
+  --info:#8bb8e8; --info-soft:#24323f; --none-soft:#1c2430; --mark:#e6edf3; --mark-ink:#0a0e13;
   --sh1:0 0 0 1px var(--line); --sh2:0 10px 28px rgba(0,0,0,.45),0 0 0 1px var(--line2); --scrim:rgba(0,0,0,.55);
 }}
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --page:#262523; --side:#1f1e1c; --card:#2e2c29; --sunken:#1f1e1c; --hover:#383632; --user:#3a3834;
-  --line:#3d3a36; --line2:#57534c; --ink:#ece8e1; --muted:#a8a299; --faint:#8a847b;
-  --accent:#e07b52; --accent-h:#ea9271; --accent-ink:#1f1e1c; --accent-soft:#4a3329; --accent-text:#f0a583;
+  --page:#0d1117; --side:#0a0e13; --card:#151b23; --sunken:#0a0e13; --hover:#1c2430; --user:#1f2833;
+  --line:#243040; --line2:#36475a; --ink:#e6edf3; --muted:#9aa8b6; --faint:#7d8b99;
+  --accent:#34d399; --accent-h:#6ee7b7; --accent-ink:#04130c; --accent-soft:#0f3428; --accent-text:#6ee7b7;
   --good:#7ccb92; --good-soft:#22362a; --warn:#e3a54a; --warn-soft:#3d3020; --bad:#f08a80; --bad-soft:#452824;
-  --info:#8bb8e8; --info-soft:#24323f; --none-soft:#383632; --mark:#ece8e1; --mark-ink:#1f1e1c;
+  --info:#8bb8e8; --info-soft:#24323f; --none-soft:#1c2430; --mark:#e6edf3; --mark-ink:#0a0e13;
   --sh1:0 0 0 1px var(--line); --sh2:0 10px 28px rgba(0,0,0,.45),0 0 0 1px var(--line2); --scrim:rgba(0,0,0,.55);
 }
 *{box-sizing:border-box}
@@ -175,7 +175,7 @@ section{padding:64px 0}
 section.alt{background:var(--card);border-block:1px solid var(--line)}
 section.alt .card,section.alt .kpi{background:var(--page)}
 .sh{max-width:46em;margin-bottom:26px}
-.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.eyebrow{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.1em;color:var(--accent-text) !important;text-transform:uppercase;color:var(--muted)}
 .sh h2{margin:6px 0 8px}
 .sh p{color:var(--muted);font-size:16.5px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -457,7 +457,7 @@ dialog{color:var(--ink)}
 dialog.lb{border:0;padding:0;background:transparent;max-width:min(96vw,1600px);max-height:none;overflow:hidden}
 dialog.lb::backdrop{background:rgba(20,18,16,.85)}
 dialog.lb img{max-width:min(96vw,1600px);max-height:84vh;width:auto;border-radius:var(--r)}
-dialog.lb p{color:#ece8e1;text-align:center;font-size:14px;margin-top:10px}
+dialog.lb p{color:#e6edf3;text-align:center;font-size:14px;margin-top:10px}
 dialog.lb button{position:fixed;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:22px;cursor:pointer}
 dialog.cmdk{width:min(560px,92vw);padding:0;border:0;border-radius:var(--r-lg);background:var(--card);box-shadow:var(--sh2);margin-top:12vh}
 dialog.cmdk::backdrop,dialog.sheet::backdrop{background:var(--scrim)}
@@ -581,11 +581,11 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
 
 /* ---- Build my PC: the workbench. Always dark (a desk at night); it re-uses the page's components by setting the
    theme tokens locally. */
-.rig{--card:#1d1c1b;--page:#141414;--ink:#ece8e1;--muted:#a8a299;--line:#3d3a36;--line2:#57534c;--hover:#2e2c29;
-  --accent:#e07b52;--accent-h:#ea9271;--accent-ink:#1f1e1c;--mono:ui-monospace,"JetBrains Mono","Cascadia Code",Menlo,Consolas,monospace;
+.rig{--card:#11161d;--page:#0a0d12;--ink:#e6edf3;--muted:#9aa8b6;--line:#243040;--line2:#36475a;--hover:#151b23;
+  --accent:#34d399;--accent-h:#6ee7b7;--accent-ink:#04130c;--mono:ui-monospace,"JetBrains Mono","Cascadia Code",Menlo,Consolas,monospace;
   color-scheme:dark;color:var(--ink);position:relative;overflow:hidden;
-  background:radial-gradient(60% 70% at 18% 0%,rgba(224,123,82,.14),transparent 70%),linear-gradient(#121214,#0d0d0f 78%);
-  border-bottom:1px solid #2a2826}
+  background:radial-gradient(60% 70% at 18% 0%,rgba(52,211,153,.14),transparent 70%),linear-gradient(#0b0f14,#070a0d 78%);
+  border-bottom:1px solid #1c242e}
 .rig a{color:var(--ink)}
 .obj:focus{outline:none}
 /* the workbench and display hide things with the hidden attribute; .btn / .cform set display, so make hidden win */
@@ -629,25 +629,25 @@ html:not(.js) #openCase,html:not(.js) .pwrbtn{display:none}
 .rlinks a:hover{color:var(--ink)}
 .rlinks svg{width:16px;height:16px}
 .rstat{font:13px/1.5 var(--mono);color:var(--muted);margin-top:8px}
-.rstat::before{content:"● ";color:#57534c}
+.rstat::before{content:"● ";color:#36475a}
 .rig.open .rstat::before{color:var(--accent)}
 /* the desk: monitor and case stand on it */
 .scene{position:relative;isolation:isolate;display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:end;align-self:start;margin-top:24px;padding-bottom:34px}
 .scene::after{content:"";position:absolute;z-index:-1;left:-28px;right:-400px;bottom:0;height:64px;pointer-events:none;
-  background:linear-gradient(#2b221c,#18130f);border-top:1px solid #4a3a2f;border-radius:8px 0 0 8px;box-shadow:0 -18px 40px rgba(0,0,0,.35)}
+  background:linear-gradient(#17202a,#0c1117);border-top:1px solid #2a3a4a;border-radius:8px 0 0 8px;box-shadow:0 -18px 40px rgba(0,0,0,.35)}
 .scene svg{display:block;width:100%;height:auto}
 .mon,.case{position:relative}
 .mon{margin-bottom:8px}
 .scr{position:absolute;left:5%;top:6%;width:90%;height:64.5%;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:6px;padding:12px;text-align:center;font:13px/1.45 var(--mono);color:#8f8981;overflow:hidden}
-.scr .s1{font-size:15px;font-weight:700;letter-spacing:.12em;color:#c9c2b5}
+  gap:6px;padding:12px;text-align:center;font:13px/1.45 var(--mono);color:#7d8b99;overflow:hidden}
+.scr .s1{font-size:15px;font-weight:700;letter-spacing:.12em;color:#c2cbd6}
 .rig.open .scr .s1{color:var(--accent)}
-.led{fill:#3a3632}
-.pwr{fill:#262422;stroke:#4a453f;stroke-width:2}
+.led{fill:#2a3441}
+.pwr{fill:#161d25;stroke:#334252;stroke-width:2}
 .slot{fill:#0c0e10;stroke:#3a4450;stroke-width:1.5;stroke-dasharray:4 3;transition:stroke .3s}
 .rig.open .slot{stroke:#6b7885}
 .slot.hint{stroke:var(--accent);stroke-dasharray:none;stroke-width:2.5;animation:slotp 1.2s ease-in-out infinite}
-@keyframes slotp{50%{fill:rgba(224,123,82,.22)}}
+@keyframes slotp{50%{fill:rgba(52,211,153,.22)}}
 .board{opacity:.55;transition:opacity .5s}
 .rig.open .board{opacity:1}
 .glass{transform-box:fill-box;transform-origin:left center;transition:transform .7s cubic-bezier(.6,0,.3,1),opacity .7s}
@@ -668,8 +668,8 @@ html:not(.js) #openCase,html:not(.js) .pwrbtn{display:none}
 .part b{font-size:14.5px;line-height:1.25}
 .part span{font-size:13px;color:var(--muted);line-height:1.3}
 .part:hover{background:var(--hover)}
-.part:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(224,123,82,.4);border-color:var(--accent)}
-.part[aria-pressed="true"]{border-color:var(--accent);background:#2a1f1a}
+.part:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(52,211,153,.4);border-color:var(--accent)}
+.part[aria-pressed="true"]{border-color:var(--accent);background:#0e2a21}
 @media (max-width:1000px){.rgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "scene" "tray"}.scene{margin-top:28px;max-width:720px;width:100%}.scene::after{left:-28px;right:-28px;border-radius:0}}
 @media (max-width:600px){
   .rgrid{padding-top:28px;padding-bottom:28px}
@@ -684,12 +684,12 @@ html:not(.js) #openCase,html:not(.js) .pwrbtn{display:none}
   .part svg{width:30px;height:21px}
 }
 /* stage 2: parts going in */
-.lever{fill:#8f8981;transform-box:fill-box;transform-origin:50% 100%;transform:rotate(26deg);transition:transform .35s .35s}
+.lever{fill:#7d8b99;transform-box:fill-box;transform-origin:50% 100%;transform:rotate(26deg);transition:transform .35s .35s}
 .has-cpu .lever{transform:none}
 .inst{visibility:hidden;opacity:0}
 .rig.has-cpu .slot[data-slot="cpu"],.rig.has-ram .slot[data-slot="ram"],.rig.has-gpu .slot[data-slot="gpu"],.rig.has-m2 .slot[data-slot="m2"],.rig.has-psu .slot[data-slot="psu"]{stroke:transparent}
 .rig .inst.on{visibility:visible;opacity:1}
-.rgb{fill:#3a3632}
+.rgb{fill:#2a3441}
 .cable{fill:none;stroke:#1a1918;stroke-width:7;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
 .has-psu .cable{stroke-dashoffset:0;transition:stroke-dashoffset 1s .45s ease-in-out}
 .inst.on[data-inst="cpu"]{animation:in-cpu .45s cubic-bezier(.3,1.4,.5,1)}
@@ -706,13 +706,13 @@ html:not(.js) #openCase,html:not(.js) .pwrbtn{display:none}
 @keyframes in-m2{from{transform:translateX(60px);opacity:0}}
 @keyframes in-psu{from{transform:translateX(-70px);opacity:0}}
 @keyframes spinup{to{transform:rotate(1080deg)}}
-.case.over svg{filter:drop-shadow(0 0 14px rgba(224,123,82,.55))}
+.case.over svg{filter:drop-shadow(0 0 14px rgba(52,211,153,.55))}
 .rig.ready .pwr{stroke:var(--accent);animation:pwrp 1.4s ease-in-out infinite}
-@keyframes pwrp{50%{fill:rgba(224,123,82,.45)}}
+@keyframes pwrp{50%{fill:rgba(52,211,153,.45)}}
 .slab.done{opacity:0 !important}
 .thead{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .pcount{font:600 13px/1.4 var(--mono);color:var(--muted)}
-.prog{height:6px;border-radius:3px;background:#2a2826;margin:8px 0 6px;overflow:hidden}
+.prog{height:6px;border-radius:3px;background:#1c242e;margin:8px 0 6px;overflow:hidden}
 .prog span{display:block;height:100%;width:0;background:var(--accent);border-radius:3px;transition:width .4s ease}
 .tray .ph{display:none}
 .part{user-select:none;-webkit-user-select:none;touch-action:manipulation;position:relative}
@@ -721,7 +721,7 @@ html:not(.js) #openCase,html:not(.js) .pwrbtn{display:none}
 .tfoot{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .tfoot .btn{min-height:40px}
 .ghost-part{position:fixed;left:0;top:0;z-index:60;pointer-events:none;display:flex;align-items:center;gap:8px;padding:8px 12px;
-  border:1px solid #e07b52;border-radius:10px;background:#1d1c1b;color:#ece8e1;font:600 14px/1.2 system-ui,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+  border:1px solid #34d399;border-radius:10px;background:#11161d;color:#e6edf3;font:600 14px/1.2 system-ui,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.5)}
 .ghost-part svg{width:40px;height:28px}
 .ghost-part.back{transition:transform .25s ease,opacity .25s;opacity:0}
 @media (max-width:600px){
@@ -736,13 +736,13 @@ html:not(.js) #openCase,html:not(.js) .pwrbtn{display:none}
   .mon{width:74%;max-width:280px}
 }
 /* stage 3: the big display. Always dark, like the workbench. */
-.scr .scrbtn{margin-top:4px;min-height:36px;padding:0 14px;border:1px solid #e07b52;border-radius:8px;background:rgba(224,123,82,.12);color:#f0a583;font:600 13px/1 var(--mono);cursor:pointer}
-.scr .scrbtn:hover{background:rgba(224,123,82,.25)}
+.scr .scrbtn{margin-top:4px;min-height:36px;padding:0 14px;border:1px solid #34d399;border-radius:8px;background:rgba(52,211,153,.12);color:#6ee7b7;font:600 13px/1 var(--mono);cursor:pointer}
+.scr .scrbtn:hover{background:rgba(52,211,153,.25)}
 .part.done{opacity:1;border-style:solid;cursor:pointer}
-dialog.disp{--card:#1d1c1b;--ink:#ece8e1;--muted:#a8a299;--line:#3d3a36;--line2:#57534c;--hover:#2e2c29;--accent:#e07b52;--accent-h:#ea9271;--accent-ink:#1f1e1c;
+dialog.disp{--card:#11161d;--ink:#e6edf3;--muted:#9aa8b6;--line:#243040;--line2:#36475a;--hover:#151b23;--accent:#34d399;--accent-h:#6ee7b7;--accent-ink:#04130c;
   --mono:ui-monospace,"JetBrains Mono","Cascadia Code",Menlo,Consolas,monospace;color-scheme:dark;
-  width:min(1000px,calc(100% - 32px));max-width:none;height:min(780px,calc(100% - 32px));max-height:none;padding:0;border:10px solid #1b1a19;border-radius:16px;
-  background:#0d0e10;color:var(--ink);box-shadow:0 0 0 1px #3a3632,0 30px 80px rgba(0,0,0,.6)}
+  width:min(1000px,calc(100% - 32px));max-width:none;height:min(780px,calc(100% - 32px));max-height:none;padding:0;border:10px solid #10151b;border-radius:16px;
+  background:#0d0e10;color:var(--ink);box-shadow:0 0 0 1px #2a3441,0 30px 80px rgba(0,0,0,.6)}
 dialog.disp[open]{display:flex;flex-direction:column;animation:dispin .3s ease-out}
 @keyframes dispin{from{opacity:0;transform:scale(.96)}}
 dialog.disp::backdrop{background:rgba(8,8,9,.78)}
@@ -775,7 +775,7 @@ dialog.disp::backdrop{background:rgba(8,8,9,.78)}
 .sticks{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
 .stick{position:relative;padding:14px 16px 14px 22px;border:1px solid var(--line);border-radius:8px;background:#1b1d21}
 .stick::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;border-radius:8px 0 0 8px;background:#2f5f8a}
-.stick.edu::before{background:#7a5c2e}
+.stick.edu::before{background:#6b5a2e}
 .stick .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px}
 .stick .slotn{font:600 13px/1.4 var(--mono);color:var(--muted)}
 .stick .when{font:13px/1.4 var(--mono);color:var(--muted)}
@@ -786,9 +786,9 @@ dialog.disp::backdrop{background:rgba(8,8,9,.78)}
 .qchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .qchips button{min-height:44px;padding:6px 14px;border:1px solid var(--line2);border-radius:999px;background:#1b1d21;color:var(--ink);font:500 14.5px/1.3 system-ui,sans-serif;cursor:pointer;text-align:left}
 .qchips button:hover{border-color:var(--accent)}
-.qchips button[aria-pressed="true"]{border-color:var(--accent);background:#2a1f1a}
+.qchips button[aria-pressed="true"]{border-color:var(--accent);background:#0e2a21}
 .pchat{margin-top:16px;min-height:120px;padding:16px;border:1px solid var(--line);border-radius:10px;background:#111215}
-.pchat .q{margin-left:auto;max-width:80%;width:fit-content;padding:8px 12px;border-radius:12px 12px 2px 12px;background:#2e2c29;font-size:14.5px}
+.pchat .q{margin-left:auto;max-width:80%;width:fit-content;padding:8px 12px;border-radius:12px 12px 2px 12px;background:#151b23;font-size:14.5px}
 .pchat .a{margin-top:12px;font-size:14.5px;display:grid;gap:10px}
 .pchat .a>*{animation:blk .35s ease both}
 @keyframes blk{from{opacity:0;transform:translateY(6px)}}
@@ -811,7 +811,7 @@ dialog.disp::backdrop{background:rgba(8,8,9,.78)}
 .drive img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;background:#fff;border-bottom:1px solid var(--line)}
 .drive .db{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
 .drive .dn{font:600 13px/1.4 var(--mono);color:var(--muted)}
-.drive .tags{font:13px/1.5 var(--mono);color:#f0a583}
+.drive .tags{font:13px/1.5 var(--mono);color:#6ee7b7}
 .drive p{font-size:14.5px}
 .drive .btn{align-self:flex-start;margin-top:auto;min-height:44px}
 .drive .db>.btn{margin-top:10px}
@@ -819,7 +819,7 @@ dialog.disp::backdrop{background:rgba(8,8,9,.78)}
 .rails{display:grid;gap:12px;margin-top:16px}
 .rail{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#1b1d21}
 .rail h4{display:flex;align-items:center;gap:8px;font:600 13px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.rail h4::before{content:"";width:22px;height:4px;border-radius:2px;background:var(--rc,#e07b52)}
+.rail h4::before{content:"";width:22px;height:4px;border-radius:2px;background:var(--rc,#34d399)}
 .rail ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .rail li{padding:5px 10px;border-radius:6px;background:#26282d;font-size:14px}
 @media (max-width:760px){.gkpi{grid-template-columns:repeat(3,1fr)}.drives{grid-template-columns:1fr}}
@@ -833,20 +833,20 @@ dialog.disp::backdrop{background:rgba(8,8,9,.78)}
 }
 /* stage 4: power on, BIOS, benchmark, network */
 .pwrbtn{position:absolute;left:89.4%;top:84.6%;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid transparent;background:transparent;cursor:pointer}
-.pwrbtn:focus-visible{outline:none;border-color:#e07b52;box-shadow:0 0 0 4px rgba(224,123,82,.35)}
-.pwrbtn::after{content:"Power";position:absolute;right:calc(100% + 4px);top:50%;transform:translateY(-50%);font:600 13px/1 var(--mono);color:#e07b52;
-  background:rgba(16,17,19,.9);border:1px solid #e07b52;border-radius:5px;padding:5px 7px;white-space:nowrap;animation:pwrtag 1.4s ease-in-out infinite}
+.pwrbtn:focus-visible{outline:none;border-color:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.35)}
+.pwrbtn::after{content:"Power";position:absolute;right:calc(100% + 4px);top:50%;transform:translateY(-50%);font:600 13px/1 var(--mono);color:#34d399;
+  background:rgba(16,17,19,.9);border:1px solid #34d399;border-radius:5px;padding:5px 7px;white-space:nowrap;animation:pwrtag 1.4s ease-in-out infinite}
 @keyframes pwrtag{50%{opacity:.55}}
 .scr .post{align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end;height:100%;overflow:hidden;text-align:left;color:#9fd8ae}
 .scr .post p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rig.on .led{fill:#7ccb92}
 .rig.on .pwr{fill:#7ccb92;stroke:#7ccb92;filter:drop-shadow(0 0 4px #7ccb92)}
 .rig.on .rgb{animation:rgb 6s linear infinite}
-@keyframes rgb{0%,100%{fill:#e07b52}33%{fill:#8bb8e8}66%{fill:#7ccb92}}
+@keyframes rgb{0%,100%{fill:#34d399}33%{fill:#8bb8e8}66%{fill:#7ccb92}}
 .rig.on .fan{animation:spin .9s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.rig.on .case svg{filter:drop-shadow(0 0 22px rgba(224,123,82,.25))}
-.rig.on .board>rect:first-child{stroke:#e07b52;stroke-opacity:.45}
+.rig.on .case svg{filter:drop-shadow(0 0 22px rgba(52,211,153,.25))}
+.rig.on .board>rect:first-child{stroke:#34d399;stroke-opacity:.45}
 .rig.on .scr .s1{color:#7ccb92}
 .rig.booting .case svg{animation:shake .12s linear 4}
 @keyframes shake{50%{transform:translateY(1px)}}
@@ -859,13 +859,13 @@ dialog.disp.bios .xbody{background:#0f1d33;background-image:linear-gradient(rgba
 .btab td:last-child{width:1%;text-align:right}
 .btab .btn{min-height:36px;background:transparent}
 .bkeys{margin-top:14px;font:13px/1.6 var(--mono);color:#9fb6cc}
-kbd{display:inline-block;padding:1px 6px;border:1px solid #57534c;border-bottom-width:2px;border-radius:4px;font:600 13px/1.4 var(--mono);color:var(--ink)}
+kbd{display:inline-block;padding:1px 6px;border:1px solid #36475a;border-bottom-width:2px;border-radius:4px;font:600 13px/1.4 var(--mono);color:var(--ink)}
 .bench{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px;max-width:760px}
 .bench li{display:grid;grid-template-columns:1fr auto;gap:4px 12px}
 .bench .bl{font-size:14.5px}
 .bench .bv{font:700 16px/1.3 var(--mono);color:var(--accent);text-align:right}
 .bench .bb{grid-column:1/-1;height:8px;border-radius:4px;background:#26282d;overflow:hidden}
-.bench .bb i{display:block;height:100%;width:var(--w);border-radius:4px;background:linear-gradient(90deg,#e07b52,#e3a54a)}
+.bench .bb i{display:block;height:100%;width:var(--w);border-radius:4px;background:linear-gradient(90deg,#34d399,#e3a54a)}
 .bench.run .bb i{animation:bar .9s ease-out both}
 .bench.run li:nth-child(2) i{animation-delay:.26s}.bench.run li:nth-child(3) i{animation-delay:.52s}.bench.run li:nth-child(4) i{animation-delay:.78s}
 .bench.run li:nth-child(5) i{animation-delay:1.04s}.bench.run li:nth-child(6) i{animation-delay:1.3s}.bench.run li:nth-child(7) i{animation-delay:1.56s}
@@ -877,19 +877,19 @@ kbd{display:inline-block;padding:1px 6px;border:1px solid #57534c;border-bottom-
 .nbox .nplug{fill:#2f5f8a}
 .nbox .ncab{transition:transform .6s cubic-bezier(.5,0,.3,1.3)}
 .nbox.up .ncab{transform:translateX(-40px)}
-.nbox .lnk{fill:#3a3632;transition:fill .2s .6s}
+.nbox .lnk{fill:#2a3441;transition:fill .2s .6s}
 .nbox.up .lnk{fill:#7ccb92;animation:blinkl .5s steps(2) .7s 4}
-@keyframes blinkl{50%{fill:#3a3632}}
+@keyframes blinkl{50%{fill:#2a3441}}
 .nstat{font:600 13px/1.5 var(--mono);color:var(--muted);flex:1;min-width:150px}
 .nbox.up .nstat{color:#7ccb92}
 .nbox .btn{min-height:44px}
 .cform{display:grid;gap:12px;max-width:560px;margin-top:16px}
 .cform label{display:grid;gap:4px;font-size:14px;font-weight:600}
 .cform input,.cform textarea{font:15px/1.5 system-ui,sans-serif;padding:10px 12px;border:1px solid var(--line2);border-radius:8px;background:#111215;color:var(--ink);min-height:44px}
-.cform input:focus,.cform textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(224,123,82,.3)}
+.cform input:focus,.cform textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(52,211,153,.3)}
 .cform .btn{justify-self:start;min-height:44px}
-.cerr{font-size:14px;color:#f0a583;min-height:1.2em}
-.xbody .dp a{color:#f0a583}
+.cerr{font-size:14px;color:#6ee7b7;min-height:1.2em}
+.xbody .dp a{color:#6ee7b7}
 @media (max-width:600px){.pwrbtn::after{display:none}
   .btab,.btab tbody{display:block}.btab tr{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;padding:10px 0;border-bottom:1px solid rgba(201,214,224,.18)}
   .btab th,.btab td{display:block;padding:0;border:0;width:auto}.btab th{grid-column:1/-1}.btab td:last-child:empty{display:none}.btab .btn{min-height:44px}}
@@ -903,7 +903,7 @@ kbd{display:inline-block;padding:1px 6px;border:1px solid #57534c;border-bottom-
 .svcs{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;max-width:520px}
 .svcs li{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#1b1d21;font-size:14.5px}
 .svcs b{margin-left:auto;font:600 13px/1.4 var(--mono);color:#7ccb92}
-.svcs li.down .ldot{background:#57534c;box-shadow:none}.svcs li.down b{color:var(--muted)}
+.svcs li.down .ldot{background:#36475a;box-shadow:none}.svcs li.down b{color:var(--muted)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .csent{padding:14px;border-radius:10px;background:#22362a;color:#7ccb92;font-weight:600}
 @media (prefers-reduced-motion:reduce){.rig.open .glass{transform:none;opacity:0}}
@@ -997,9 +997,9 @@ kbd{display:inline-block;padding:1px 6px;border:1px solid #57534c;border-bottom-
     <div class="scene">
       <div class="mon">
         <svg viewBox="0 0 480 400" aria-hidden="true">
-          <rect x="222" y="296" width="36" height="62" fill="#2a2724"/>
-          <rect x="140" y="350" width="200" height="16" rx="8" fill="#2f2b28"/>
-          <rect x="10" y="10" width="460" height="292" rx="14" fill="#1b1a19" stroke="#3a3632" stroke-width="2"/>
+          <rect x="222" y="296" width="36" height="62" fill="#1a212a"/>
+          <rect x="140" y="350" width="200" height="16" rx="8" fill="#1f2833"/>
+          <rect x="10" y="10" width="460" height="292" rx="14" fill="#10151b" stroke="#2a3441" stroke-width="2"/>
           <rect x="24" y="24" width="432" height="258" rx="4" fill="#0a0b0d"/>
           <circle class="led" cx="446" cy="293" r="3"/>
         </svg>
@@ -1011,8 +1011,8 @@ kbd{display:inline-block;padding:1px 6px;border:1px solid #57534c;border-bottom-
             <pattern id="pins" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#3a4450"/></pattern>
             <linearGradient id="glassg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9c2d6" stop-opacity=".16"/><stop offset="1" stop-color="#a9c2d6" stop-opacity=".07"/></linearGradient>
           </defs>
-          <rect x="30" y="510" width="40" height="8" rx="3" fill="#2a2724"/><rect x="290" y="510" width="40" height="8" rx="3" fill="#2a2724"/>
-          <rect x="8" y="8" width="344" height="504" rx="18" fill="#1d1c1b" stroke="#3a3632" stroke-width="2"/>
+          <rect x="30" y="510" width="40" height="8" rx="3" fill="#1a212a"/><rect x="290" y="510" width="40" height="8" rx="3" fill="#1a212a"/>
+          <rect x="8" y="8" width="344" height="504" rx="18" fill="#11161d" stroke="#2a3441" stroke-width="2"/>
           <rect x="22" y="22" width="316" height="476" rx="10" fill="#0f1012"/>
           <g class="board">
             <rect x="40" y="40" width="252" height="310" rx="6" fill="#161c22" stroke="#243039"/>
@@ -1033,16 +1033,16 @@ kbd{display:inline-block;padding:1px 6px;border:1px solid #57534c;border-bottom-
           <rect class="slot" data-slot="psu" x="40" y="394" width="184" height="88" rx="6"/>
           <path class="cable" pathLength="1" d="M206 394C206 362 300 366 300 318V164C300 152 294 150 284 150"/>
           <path class="cable" pathLength="1" d="M58 394C58 370 30 362 30 320V64C30 52 40 48 74 48"/>
-          <g class="inst" data-inst="psu"><rect x="40" y="394" width="184" height="88" rx="6" fill="#2b2927" stroke="#57534c" stroke-width="1.5"/><circle cx="96" cy="438" r="28" fill="#1b1a19" stroke="#57534c"/><path d="M68 438h56M96 410v56M76 418l40 40M116 418l-40 40" stroke="#3a3632" stroke-width="2"/><rect x="146" y="414" width="62" height="10" rx="2" fill="#e07b52" opacity=".85"/><rect x="146" y="432" width="44" height="6" rx="2" fill="#57534c"/><rect x="146" y="446" width="52" height="6" rx="2" fill="#57534c"/></g>
-          <g class="inst" data-inst="cpu"><rect x="110" y="82" width="64" height="64" rx="4" fill="#8f8a82"/><rect x="118" y="90" width="48" height="48" rx="3" fill="#cfcac1"/><path d="M126 108h32M126 116h24M126 124h28" stroke="#9e988f" stroke-width="2"/></g>
+          <g class="inst" data-inst="psu"><rect x="40" y="394" width="184" height="88" rx="6" fill="#1b222b" stroke="#36475a" stroke-width="1.5"/><circle cx="96" cy="438" r="28" fill="#10151b" stroke="#36475a"/><path d="M68 438h56M96 410v56M76 418l40 40M116 418l-40 40" stroke="#2a3441" stroke-width="2"/><rect x="146" y="414" width="62" height="10" rx="2" fill="#34d399" opacity=".85"/><rect x="146" y="432" width="44" height="6" rx="2" fill="#36475a"/><rect x="146" y="446" width="52" height="6" rx="2" fill="#36475a"/></g>
+          <g class="inst" data-inst="cpu"><rect x="110" y="82" width="64" height="64" rx="4" fill="#8b95a1"/><rect x="118" y="90" width="48" height="48" rx="3" fill="#c9d1da"/><path d="M126 108h32M126 116h24M126 124h28" stroke="#98a3af" stroke-width="2"/></g>
           <g class="inst" data-inst="ram"><g><rect x="201" y="56" width="16" height="132" rx="2" fill="#2f5f8a"/><rect class="rgb" x="201" y="56" width="16" height="10" rx="2"/><path d="M204 80h10v14h-10zM204 104h10v14h-10zM204 128h10v14h-10zM204 152h10v14h-10z" fill="#1b2a3a"/></g><g><rect x="219" y="56" width="16" height="132" rx="2" fill="#2f5f8a"/><rect class="rgb" x="219" y="56" width="16" height="10" rx="2"/><path d="M222 80h10v14h-10zM222 104h10v14h-10zM222 128h10v14h-10zM222 152h10v14h-10z" fill="#1b2a3a"/></g></g>
-          <g class="inst" data-inst="m2"><rect x="84" y="247" width="128" height="16" rx="3" fill="#2a4a33"/><rect x="96" y="249" width="96" height="12" rx="2" fill="#3a3632"/><rect x="84" y="291" width="128" height="16" rx="3" fill="#2a4a33"/><rect x="96" y="293" width="96" height="12" rx="2" fill="#3a3632"/></g>
-          <g class="inst" data-inst="gpu"><rect x="50" y="197" width="248" height="42" rx="5" fill="#262422" stroke="#4a453f" stroke-width="1.5"/><rect class="rgb" x="56" y="199" width="236" height="4" rx="2"/><g class="fan"><circle cx="122" cy="220" r="14" fill="#151413" stroke="#57534c"/><path d="M122 207v26M109 220h26M113 211l18 18M131 211l-18 18" stroke="#3a3632" stroke-width="2.5"/></g><g class="fan"><circle cx="212" cy="220" r="14" fill="#151413" stroke="#57534c"/><path d="M212 207v26M199 220h26M203 211l18 18M221 211l-18 18" stroke="#3a3632" stroke-width="2.5"/></g><rect x="66" y="239" width="90" height="4" fill="#b8922e"/></g>
+          <g class="inst" data-inst="m2"><rect x="84" y="247" width="128" height="16" rx="3" fill="#2a4a33"/><rect x="96" y="249" width="96" height="12" rx="2" fill="#2a3441"/><rect x="84" y="291" width="128" height="16" rx="3" fill="#2a4a33"/><rect x="96" y="293" width="96" height="12" rx="2" fill="#2a3441"/></g>
+          <g class="inst" data-inst="gpu"><rect x="50" y="197" width="248" height="42" rx="5" fill="#161d25" stroke="#334252" stroke-width="1.5"/><rect class="rgb" x="56" y="199" width="236" height="4" rx="2"/><g class="fan"><circle cx="122" cy="220" r="14" fill="#0b0f14" stroke="#36475a"/><path d="M122 207v26M109 220h26M113 211l18 18M131 211l-18 18" stroke="#2a3441" stroke-width="2.5"/></g><g class="fan"><circle cx="212" cy="220" r="14" fill="#0b0f14" stroke="#36475a"/><path d="M212 207v26M199 220h26M203 211l18 18M221 211l-18 18" stroke="#2a3441" stroke-width="2.5"/></g><rect x="66" y="239" width="90" height="4" fill="#b8922e"/></g>
           <circle class="pwr" cx="322" cy="440" r="9"/>
           <g class="glass">
             <rect x="8" y="8" width="344" height="504" rx="18" fill="url(#glassg)" stroke="#c9d6e0" stroke-opacity=".22" stroke-width="2"/>
             <path d="M60 8h70L20 300V160Z" fill="#fff" opacity=".05"/>
-            <circle cx="30" cy="30" r="5" fill="#57534c"/><circle cx="330" cy="30" r="5" fill="#57534c"/><circle cx="30" cy="490" r="5" fill="#57534c"/><circle cx="330" cy="490" r="5" fill="#57534c"/>
+            <circle cx="30" cy="30" r="5" fill="#36475a"/><circle cx="330" cy="30" r="5" fill="#36475a"/><circle cx="30" cy="490" r="5" fill="#36475a"/><circle cx="330" cy="490" r="5" fill="#36475a"/>
           </g>
         </svg>
         <span class="slab" aria-hidden="true" style="left:39.4%;top:21.9%">CPU</span>
@@ -1059,11 +1059,11 @@ kbd{display:inline-block;padding:1px 6px;border:1px solid #57534c;border-bottom-
       <div class="prog" aria-hidden="true"><span id="pbar"></span></div>
       <p><span class="dk">Click a part to put it in, or drag it into the case. Click it again to open it.</span><span class="ph">Tap a part to put it in, then tap it again to open it.</span></p>
       <ul>
-        <li><button class="part" type="button" data-part="cpu"><svg viewBox="0 0 40 28"><rect x="10" y="4" width="20" height="20" rx="2" fill="#3a3632" stroke="#8f8981"/><rect x="15" y="9" width="10" height="10" fill="#c9c2b5"/></svg><b>CPU</b><span>About me</span></button></li>
-        <li><button class="part" type="button" data-part="ram"><svg viewBox="0 0 40 28"><rect x="2" y="8" width="36" height="12" rx="1.5" fill="#2f5f8a"/><path d="M6 11h4v6H6zM13 11h4v6h-4zM20 11h4v6h-4zM27 11h4v6h-4z" fill="#1b1a19"/></svg><b>RAM</b><span>Experience</span></button></li>
-        <li><button class="part" type="button" data-part="gpu"><svg viewBox="0 0 40 28"><rect x="2" y="5" width="36" height="16" rx="2" fill="#3a3632"/><circle cx="13" cy="13" r="6" fill="#1b1a19" stroke="#e07b52"/><circle cx="27" cy="13" r="6" fill="#1b1a19" stroke="#e07b52"/><rect x="6" y="21" width="20" height="3" fill="#b8922e"/></svg><b>GPU</b><span>AI work</span></button></li>
-        <li><button class="part" type="button" data-part="m2"><svg viewBox="0 0 40 28"><rect x="3" y="10" width="34" height="8" rx="1.5" fill="#2a4a33"/><rect x="9" y="11.5" width="9" height="5" fill="#1b1a19"/><rect x="21" y="11.5" width="7" height="5" fill="#1b1a19"/></svg><b>M.2 drives</b><span>Projects</span></button></li>
-        <li><button class="part" type="button" data-part="psu"><svg viewBox="0 0 40 28"><rect x="5" y="4" width="30" height="20" rx="2" fill="#3a3632" stroke="#8f8981"/><circle cx="20" cy="14" r="6" fill="none" stroke="#c9c2b5"/><path d="M14 14h12M20 8v12" stroke="#8f8981"/></svg><b>Power supply</b><span>Skills</span></button></li>
+        <li><button class="part" type="button" data-part="cpu"><svg viewBox="0 0 40 28"><rect x="10" y="4" width="20" height="20" rx="2" fill="#2a3441" stroke="#7d8b99"/><rect x="15" y="9" width="10" height="10" fill="#c2cbd6"/></svg><b>CPU</b><span>About me</span></button></li>
+        <li><button class="part" type="button" data-part="ram"><svg viewBox="0 0 40 28"><rect x="2" y="8" width="36" height="12" rx="1.5" fill="#2f5f8a"/><path d="M6 11h4v6H6zM13 11h4v6h-4zM20 11h4v6h-4zM27 11h4v6h-4z" fill="#10151b"/></svg><b>RAM</b><span>Experience</span></button></li>
+        <li><button class="part" type="button" data-part="gpu"><svg viewBox="0 0 40 28"><rect x="2" y="5" width="36" height="16" rx="2" fill="#2a3441"/><circle cx="13" cy="13" r="6" fill="#10151b" stroke="#34d399"/><circle cx="27" cy="13" r="6" fill="#10151b" stroke="#34d399"/><rect x="6" y="21" width="20" height="3" fill="#b8922e"/></svg><b>GPU</b><span>AI work</span></button></li>
+        <li><button class="part" type="button" data-part="m2"><svg viewBox="0 0 40 28"><rect x="3" y="10" width="34" height="8" rx="1.5" fill="#2a4a33"/><rect x="9" y="11.5" width="9" height="5" fill="#10151b"/><rect x="21" y="11.5" width="7" height="5" fill="#10151b"/></svg><b>M.2 drives</b><span>Projects</span></button></li>
+        <li><button class="part" type="button" data-part="psu"><svg viewBox="0 0 40 28"><rect x="5" y="4" width="30" height="20" rx="2" fill="#2a3441" stroke="#7d8b99"/><circle cx="20" cy="14" r="6" fill="none" stroke="#c2cbd6"/><path d="M14 14h12M20 8v12" stroke="#7d8b99"/></svg><b>Power supply</b><span>Skills</span></button></li>
       </ul>
       <div class="tfoot"><button class="btn sm" id="instAll" type="button">Put them all in for me</button><button class="btn sm pri" id="powerOn" type="button" hidden>Press the power button</button><button class="btn sm pri" id="openBios" type="button" hidden>Open the BIOS</button><button class="btn sm ghost" id="instReset" type="button" hidden>Start over</button></div>
     </div>
@@ -1885,7 +1885,7 @@ kbd{display:inline-block;padding:1px 6px;border:1px solid #57534c;border-bottom-
   var tbtn=$('theme');
   function dark(){var t=root.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
   function paint(){var d=dark();tbtn.innerHTML='<svg><use href="#i-'+(d?'sun':'moon')+'"/></svg>';tbtn.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode')}
-  try{var s=localStorage.getItem('theme');if(s)root.setAttribute('data-theme',s)}catch(e){}
+  
   paint();
   tbtn.addEventListener('click',function(){var t=dark()?'light':'dark';root.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}paint()});
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paint);
@@ -2174,7 +2174,7 @@ kbd{display:inline-block;padding:1px 6px;border:1px solid #57534c;border-bottom-
           '<ul class="drives">'+P.map(function(p,i){return '<li class="drive"><img src="assets/img/'+p[1]+'" alt="'+esc(p[0])+' screenshot" loading="lazy" decoding="async">'+
             '<div class="db"><span class="dn">Drive '+(i+1)+'</span><h4>'+esc(p[0])+'</h4><span class="tags">'+esc(p[2])+'</span><p>'+esc(p[3])+'</p>'+
             btn('Open the project','href="#'+p[4]+'" data-go="'+p[4]+'"'+(p[5]?' data-tab="'+p[5]+'"':''))+'</div></li>'}).join('')+'</ul>'},
-      psu:function(){var S=[['Languages','#e07b52',['Python','SQL','PHP','JavaScript','Java','Dart']],['Frameworks','#8bb8e8',['Laravel','FastAPI','pandas','Tkinter','Flutter']],
+      psu:function(){var S=[['Languages','#34d399',['Python','SQL','PHP','JavaScript','Java','Dart']],['Frameworks','#8bb8e8',['Laravel','FastAPI','pandas','Tkinter','Flutter']],
           ['Data & ERP','#7ccb92',['SAP Business One','SQL Server','MySQL','Snowflake','Redshift','Talend','Tableau','UiPath']],
           ['AI & ops','#e3a54a',['AI assistants','LLM tool calling','Local LLMs (Ollama)','Prompt design','Linux','Docker','Caddy','systemd','Tailscale','Git']]];
         return '<div class="dk2">Power supply · Skills</div><h3>What powers the build</h3><p class="dl">One power rail for each area.</p>'+
@@ -2204,7 +2204,7 @@ kbd{display:inline-block;padding:1px 6px;border:1px solid #57534c;border-bottom-
         setTimeout(function(){(function f(ts){if(bench.t!==t)return;t0=t0||ts;var p=REDUCE?1:Math.min(1,(ts-t0)/900);v.textContent=Math.round(to*p);if(p<1)requestAnimationFrame(f)})(performance.now())},dl)});
       setTimeout(function(){if(bench.t===t)res.textContent='Result: PASS. All systems ready for your next project.'},REDUCE?0:BENCH.length*260+1000)}
     RENDER.net=function(){return '<div class="dk2">Network · Contact</div><h3>Get in touch</h3>'+
-      '<div class="nbox'+(plug.done?' up':'')+'"><svg viewBox="0 0 160 40" aria-hidden="true"><rect x="2" y="8" width="44" height="24" rx="3" fill="#2a2826" stroke="#57534c"/><rect x="12" y="14" width="24" height="12" rx="1" fill="#0c0d0f"/>'+
+      '<div class="nbox'+(plug.done?' up':'')+'"><svg viewBox="0 0 160 40" aria-hidden="true"><rect x="2" y="8" width="44" height="24" rx="3" fill="#1c242e" stroke="#36475a"/><rect x="12" y="14" width="24" height="12" rx="1" fill="#0c0d0f"/>'+
       '<circle class="lnk" cx="40" cy="12" r="2.5"/><g class="ncab"><path class="nc" d="M220 20H96"/><rect class="nplug" x="66" y="13" width="30" height="14" rx="2"/></g></svg>'+
       '<p class="nstat" id="nstat">'+(plug.done?'Link up · 1 Gbps':'Link down: no cable')+'</p>'+(plug.done?'':'<button class="btn pri" type="button" data-plug>Plug in the network cable</button>')+'</div>'+
       '<form class="cform" id="cform"'+(plug.done?'':' hidden')+' novalidate><label>Your name<input name="name" autocomplete="name" required maxlength="80"></label>'+
