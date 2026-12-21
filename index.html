@@ -629,7 +629,7 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
   border:1px solid var(--line2);border-radius:5px;padding:4px 6px;opacity:0;transition:opacity .4s .3s;pointer-events:none}
 .rig.open .slab{opacity:1}
 /* parts tray */
-.tray{margin-top:26px;padding:16px;border-radius:var(--r-lg);background:rgba(29,28,27,.86);border:1px solid var(--line);animation:trayin .45s ease both}
+.tray{min-width:0;margin-top:26px;padding:16px;border-radius:var(--r-lg);background:rgba(29,28,27,.86);border:1px solid var(--line);animation:trayin .45s ease both}
 @keyframes trayin{from{opacity:0;transform:translateY(10px)}}
 .tray h2{font:700 13px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 .tray p{font-size:14px;color:var(--muted);margin-top:2px}
@@ -643,7 +643,7 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
 .part:hover{background:var(--hover)}
 .part:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(224,123,82,.4);border-color:var(--accent)}
 .part[aria-pressed="true"]{border-color:var(--accent);background:#2a1f1a}
-@media (max-width:1000px){.rgrid{grid-template-columns:1fr;grid-template-areas:"intro" "scene" "tray"}.scene{margin-top:28px;max-width:720px;width:100%}.scene::after{left:-28px;right:-28px;border-radius:0}}
+@media (max-width:1000px){.rgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "scene" "tray"}.scene{margin-top:28px;max-width:720px;width:100%}.scene::after{left:-28px;right:-28px;border-radius:0}}
 @media (max-width:600px){
   .rgrid{padding-top:28px;padding-bottom:28px}
   .rig h1{font-size:38px}
@@ -655,6 +655,58 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
   .tray{padding:14px 12px}
   .part{grid-template-columns:30px 1fr;column-gap:8px;padding:8px}
   .part svg{width:30px;height:21px}
+}
+/* stage 2: parts going in */
+.lever{fill:#8f8981;transform-box:fill-box;transform-origin:50% 100%;transform:rotate(26deg);transition:transform .35s .35s}
+.has-cpu .lever{transform:none}
+.inst{visibility:hidden;opacity:0}
+.rig.has-cpu .slot[data-slot="cpu"],.rig.has-ram .slot[data-slot="ram"],.rig.has-gpu .slot[data-slot="gpu"],.rig.has-m2 .slot[data-slot="m2"],.rig.has-psu .slot[data-slot="psu"]{stroke:transparent}
+.rig .inst.on{visibility:visible;opacity:1}
+.rgb{fill:#3a3632}
+.cable{fill:none;stroke:#1a1918;stroke-width:7;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.has-psu .cable{stroke-dashoffset:0;transition:stroke-dashoffset 1s .45s ease-in-out}
+.inst.on[data-inst="cpu"]{animation:in-cpu .45s cubic-bezier(.3,1.4,.5,1)}
+.inst.on[data-inst="ram"]>g{animation:in-ram .5s cubic-bezier(.3,1.3,.5,1) both}
+.inst.on[data-inst="ram"]>g+g{animation-delay:.12s}
+.inst.on[data-inst="gpu"]{animation:in-gpu .55s cubic-bezier(.3,1.2,.5,1)}
+.inst.on[data-inst="m2"]{animation:in-m2 .45s ease-out}
+.inst.on[data-inst="psu"]{animation:in-psu .5s ease-out}
+.fan{transform-box:fill-box;transform-origin:center}
+.inst.on .fan{animation:spinup 1.8s .4s cubic-bezier(.2,.6,.4,1)}
+@keyframes in-cpu{from{transform:translateY(-36px);opacity:0}}
+@keyframes in-ram{from{transform:translateY(-80px);opacity:0}}
+@keyframes in-gpu{from{transform:translateX(70px);opacity:0}}
+@keyframes in-m2{from{transform:translateX(60px);opacity:0}}
+@keyframes in-psu{from{transform:translateX(-70px);opacity:0}}
+@keyframes spinup{to{transform:rotate(1080deg)}}
+.case.over svg{filter:drop-shadow(0 0 14px rgba(224,123,82,.55))}
+.rig.ready .pwr{stroke:var(--accent);animation:pwrp 1.4s ease-in-out infinite}
+@keyframes pwrp{50%{fill:rgba(224,123,82,.45)}}
+.slab.done{opacity:0 !important}
+.thead{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.pcount{font:600 13px/1.4 var(--mono);color:var(--muted)}
+.prog{height:6px;border-radius:3px;background:#2a2826;margin:8px 0 6px;overflow:hidden}
+.prog span{display:block;height:100%;width:0;background:var(--accent);border-radius:3px;transition:width .4s ease}
+.tray .ph{display:none}
+.part{user-select:none;-webkit-user-select:none;touch-action:manipulation;position:relative}
+.part.done{opacity:.55;border-style:dashed;cursor:default}
+.part.done::after{content:"✓";position:absolute;right:8px;top:6px;font:700 14px/1 var(--mono);color:#7ccb92}
+.tfoot{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tfoot .btn{min-height:40px}
+.ghost-part{position:fixed;left:0;top:0;z-index:60;pointer-events:none;display:flex;align-items:center;gap:8px;padding:8px 12px;
+  border:1px solid #e07b52;border-radius:10px;background:#1d1c1b;color:#ece8e1;font:600 14px/1.2 system-ui,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.ghost-part svg{width:40px;height:28px}
+.ghost-part.back{transition:transform .25s ease,opacity .25s;opacity:0}
+@media (max-width:600px){
+  .tray .dk{display:none}.tray .ph{display:inline}
+  .tray{position:sticky;bottom:8px;z-index:5;margin-top:18px;background:rgba(22,21,20,.96);backdrop-filter:blur(8px);box-shadow:0 -8px 24px rgba(0,0,0,.45)}
+  .tray>p{display:none}
+  .tray ul{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;padding-bottom:2px;scrollbar-width:none}
+  .tray ul::-webkit-scrollbar{display:none}
+  .tray li{flex:0 0 132px;scroll-snap-align:start}
+  .part{min-height:52px}
+  .tfoot{margin-top:8px}.tfoot .btn{min-height:44px;flex:1}
+  .mon{width:74%;max-width:280px}
 }
 @media (prefers-reduced-motion:reduce){.rig.open .glass{transform:none;opacity:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}html{scroll-behavior:auto}}
@@ -769,6 +821,7 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
             <rect x="232" y="246" width="46" height="46" rx="5" fill="#20262d" stroke="#2c353e"/>
             <rect class="slot" data-slot="cpu" x="104" y="76" width="76" height="76" rx="5"/>
             <rect x="112" y="84" width="60" height="60" fill="url(#pins)"/>
+            <rect class="lever" x="184" y="84" width="4" height="62" rx="2"/>
             <rect class="slot" data-slot="ram" x="204" y="60" width="10" height="124" rx="2"/>
             <rect class="slot" data-slot="ram" x="222" y="60" width="10" height="124" rx="2"/>
             <rect class="slot" data-slot="gpu" x="66" y="204" width="206" height="11" rx="2"/>
@@ -778,6 +831,13 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
           <rect x="306" y="60" width="12" height="44" rx="5" fill="#08090a"/><rect x="306" y="150" width="12" height="44" rx="5" fill="#08090a"/><rect x="306" y="240" width="12" height="44" rx="5" fill="#08090a"/>
           <rect x="22" y="374" width="316" height="124" fill="#141517"/>
           <rect class="slot" data-slot="psu" x="40" y="394" width="184" height="88" rx="6"/>
+          <path class="cable" pathLength="1" d="M206 394C206 362 300 366 300 318V164C300 152 294 150 284 150"/>
+          <path class="cable" pathLength="1" d="M58 394C58 370 30 362 30 320V64C30 52 40 48 74 48"/>
+          <g class="inst" data-inst="psu"><rect x="40" y="394" width="184" height="88" rx="6" fill="#2b2927" stroke="#57534c" stroke-width="1.5"/><circle cx="96" cy="438" r="28" fill="#1b1a19" stroke="#57534c"/><path d="M68 438h56M96 410v56M76 418l40 40M116 418l-40 40" stroke="#3a3632" stroke-width="2"/><rect x="146" y="414" width="62" height="10" rx="2" fill="#e07b52" opacity=".85"/><rect x="146" y="432" width="44" height="6" rx="2" fill="#57534c"/><rect x="146" y="446" width="52" height="6" rx="2" fill="#57534c"/></g>
+          <g class="inst" data-inst="cpu"><rect x="110" y="82" width="64" height="64" rx="4" fill="#8f8a82"/><rect x="118" y="90" width="48" height="48" rx="3" fill="#cfcac1"/><path d="M126 108h32M126 116h24M126 124h28" stroke="#9e988f" stroke-width="2"/></g>
+          <g class="inst" data-inst="ram"><g><rect x="201" y="56" width="16" height="132" rx="2" fill="#2f5f8a"/><rect class="rgb" x="201" y="56" width="16" height="10" rx="2"/><path d="M204 80h10v14h-10zM204 104h10v14h-10zM204 128h10v14h-10zM204 152h10v14h-10z" fill="#1b2a3a"/></g><g><rect x="219" y="56" width="16" height="132" rx="2" fill="#2f5f8a"/><rect class="rgb" x="219" y="56" width="16" height="10" rx="2"/><path d="M222 80h10v14h-10zM222 104h10v14h-10zM222 128h10v14h-10zM222 152h10v14h-10z" fill="#1b2a3a"/></g></g>
+          <g class="inst" data-inst="m2"><rect x="84" y="247" width="128" height="16" rx="3" fill="#2a4a33"/><rect x="96" y="249" width="96" height="12" rx="2" fill="#3a3632"/><rect x="84" y="291" width="128" height="16" rx="3" fill="#2a4a33"/><rect x="96" y="293" width="96" height="12" rx="2" fill="#3a3632"/></g>
+          <g class="inst" data-inst="gpu"><rect x="50" y="197" width="248" height="42" rx="5" fill="#262422" stroke="#4a453f" stroke-width="1.5"/><rect class="rgb" x="56" y="199" width="236" height="4" rx="2"/><g class="fan"><circle cx="122" cy="220" r="14" fill="#151413" stroke="#57534c"/><path d="M122 207v26M109 220h26M113 211l18 18M131 211l-18 18" stroke="#3a3632" stroke-width="2.5"/></g><g class="fan"><circle cx="212" cy="220" r="14" fill="#151413" stroke="#57534c"/><path d="M212 207v26M199 220h26M203 211l18 18M221 211l-18 18" stroke="#3a3632" stroke-width="2.5"/></g><rect x="66" y="239" width="90" height="4" fill="#b8922e"/></g>
           <circle class="pwr" cx="322" cy="440" r="9"/>
           <g class="glass">
             <rect x="8" y="8" width="344" height="504" rx="18" fill="url(#glassg)" stroke="#c9d6e0" stroke-opacity=".22" stroke-width="2"/>
@@ -794,15 +854,17 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
     </div>
 
     <div class="tray" id="tray" hidden>
-      <h2>Parts tray</h2>
-      <p>Pick a part to see where it goes.</p>
+      <div class="thead"><h2>Parts tray</h2><span class="pcount" id="pcount">0 of 5 in</span></div>
+      <div class="prog" aria-hidden="true"><span id="pbar"></span></div>
+      <p><span class="dk">Click a part to put it in, or drag it into the case.</span><span class="ph">Tap a part to put it in.</span></p>
       <ul>
-        <li><button class="part" type="button" data-part="cpu" aria-pressed="false"><svg viewBox="0 0 40 28"><rect x="10" y="4" width="20" height="20" rx="2" fill="#3a3632" stroke="#8f8981"/><rect x="15" y="9" width="10" height="10" fill="#c9c2b5"/></svg><b>CPU</b><span>About me</span></button></li>
-        <li><button class="part" type="button" data-part="ram" aria-pressed="false"><svg viewBox="0 0 40 28"><rect x="2" y="8" width="36" height="12" rx="1.5" fill="#2f5f8a"/><path d="M6 11h4v6H6zM13 11h4v6h-4zM20 11h4v6h-4zM27 11h4v6h-4z" fill="#1b1a19"/></svg><b>RAM</b><span>Experience</span></button></li>
-        <li><button class="part" type="button" data-part="gpu" aria-pressed="false"><svg viewBox="0 0 40 28"><rect x="2" y="5" width="36" height="16" rx="2" fill="#3a3632"/><circle cx="13" cy="13" r="6" fill="#1b1a19" stroke="#e07b52"/><circle cx="27" cy="13" r="6" fill="#1b1a19" stroke="#e07b52"/><rect x="6" y="21" width="20" height="3" fill="#b8922e"/></svg><b>GPU</b><span>AI work</span></button></li>
-        <li><button class="part" type="button" data-part="m2" aria-pressed="false"><svg viewBox="0 0 40 28"><rect x="3" y="10" width="34" height="8" rx="1.5" fill="#2a4a33"/><rect x="9" y="11.5" width="9" height="5" fill="#1b1a19"/><rect x="21" y="11.5" width="7" height="5" fill="#1b1a19"/></svg><b>M.2 drives</b><span>Projects</span></button></li>
-        <li><button class="part" type="button" data-part="psu" aria-pressed="false"><svg viewBox="0 0 40 28"><rect x="5" y="4" width="30" height="20" rx="2" fill="#3a3632" stroke="#8f8981"/><circle cx="20" cy="14" r="6" fill="none" stroke="#c9c2b5"/><path d="M14 14h12M20 8v12" stroke="#8f8981"/></svg><b>Power supply</b><span>Skills</span></button></li>
+        <li><button class="part" type="button" data-part="cpu"><svg viewBox="0 0 40 28"><rect x="10" y="4" width="20" height="20" rx="2" fill="#3a3632" stroke="#8f8981"/><rect x="15" y="9" width="10" height="10" fill="#c9c2b5"/></svg><b>CPU</b><span>About me</span></button></li>
+        <li><button class="part" type="button" data-part="ram"><svg viewBox="0 0 40 28"><rect x="2" y="8" width="36" height="12" rx="1.5" fill="#2f5f8a"/><path d="M6 11h4v6H6zM13 11h4v6h-4zM20 11h4v6h-4zM27 11h4v6h-4z" fill="#1b1a19"/></svg><b>RAM</b><span>Experience</span></button></li>
+        <li><button class="part" type="button" data-part="gpu"><svg viewBox="0 0 40 28"><rect x="2" y="5" width="36" height="16" rx="2" fill="#3a3632"/><circle cx="13" cy="13" r="6" fill="#1b1a19" stroke="#e07b52"/><circle cx="27" cy="13" r="6" fill="#1b1a19" stroke="#e07b52"/><rect x="6" y="21" width="20" height="3" fill="#b8922e"/></svg><b>GPU</b><span>AI work</span></button></li>
+        <li><button class="part" type="button" data-part="m2"><svg viewBox="0 0 40 28"><rect x="3" y="10" width="34" height="8" rx="1.5" fill="#2a4a33"/><rect x="9" y="11.5" width="9" height="5" fill="#1b1a19"/><rect x="21" y="11.5" width="7" height="5" fill="#1b1a19"/></svg><b>M.2 drives</b><span>Projects</span></button></li>
+        <li><button class="part" type="button" data-part="psu"><svg viewBox="0 0 40 28"><rect x="5" y="4" width="30" height="20" rx="2" fill="#3a3632" stroke="#8f8981"/><circle cx="20" cy="14" r="6" fill="none" stroke="#c9c2b5"/><path d="M14 14h12M20 8v12" stroke="#8f8981"/></svg><b>Power supply</b><span>Skills</span></button></li>
       </ul>
+      <div class="tfoot"><button class="btn sm" id="instAll" type="button">Put them all in for me</button><button class="btn sm ghost" id="instReset" type="button" hidden>Start over</button></div>
     </div>
   </div>
 </div>
@@ -1870,28 +1932,63 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
     new IntersectionObserver(function(es){topIn=es[0].isIntersecting;set()},{rootMargin:'-70px 0px 0px 0px'}).observe(top);
     new IntersectionObserver(function(es){ctIn=es[0].isIntersecting;set()}).observe(ct)})();
 
-  // ---- Build my PC: the workbench (open the side panel, pick a part to see where it goes)
+  // ---- Build my PC: the workbench. Open the side panel, then click, tap or drag parts into the case.
   (function(){var rig=$('rig');if(!rig)return;
-    var ob=$('openCase'),tray=$('tray'),scr=$('scr'),st=$('rstat');
+    var ob=$('openCase'),tray=$('tray'),scr=$('scr'),st=$('rstat'),caseEl=rig.querySelector('.case'),all=$('instAll'),reset=$('instReset');
+    var ORDER=['cpu','ram','gpu','m2','psu'];
     var PARTS={cpu:['CPU','About me','the socket in the middle of the board'],
       ram:['RAM','Experience','the two long slots next to the CPU'],
       gpu:['Graphics card','AI work','the long slot across the board'],
       m2:['M.2 drives','Projects','the two flat slots under the graphics card'],
       psu:['Power supply','Skills','the bay at the bottom of the case']};
+    var LAB={cpu:0,ram:1,gpu:2,m2:3,psu:4},labs=rig.querySelectorAll('.slab'),have={};
+    function each(sel,f){[].forEach.call(rig.querySelectorAll(sel),f)}
     function say(h,t){scr.innerHTML='<p class="s1">'+esc(h)+'</p><p>'+esc(t)+'</p>'}
-    function clear(){[].forEach.call(rig.querySelectorAll('.hint'),function(e){e.classList.remove('hint')});
-      [].forEach.call(tray.querySelectorAll('.part'),function(b){b.setAttribute('aria-pressed','false')})}
+    function n(){return ORDER.filter(function(k){return have[k]}).length}
+    function hint(k,on){each('[data-slot="'+k+'"]',function(s){s.classList.toggle('hint',on&&!have[k])})}
+    function sync(){var c=n();$('pcount').textContent=c+' of 5 in';$('pbar').style.width=(c*20)+'%';
+      rig.classList.toggle('ready',c===5);all.hidden=c===5;reset.hidden=c===0}
+    function put(k,quiet){if(have[k]||!PARTS[k])return;have[k]=true;var p=PARTS[k];hint(k,false);
+      rig.classList.add('has-'+k);rig.querySelector('[data-inst="'+k+'"]').classList.add('on');labs[LAB[k]].classList.add('done');
+      var b=tray.querySelector('[data-part="'+k+'"]');b.classList.add('done');b.setAttribute('aria-disabled','true');
+      b.setAttribute('aria-label',p[0]+', '+p[1]+': installed');sync();if(quiet)return;var c=n();
+      if(c===5){say('ALL 5 PARTS IN','Press the power button on the case to boot it.');st.textContent='All five parts are in. The PC is ready to boot.'}
+      else{say(p[0].toUpperCase()+' IN · '+p[1],c+' of 5 parts in.');st.textContent=p[0]+' ('+p[1]+') is in. '+c+' of 5 parts in.'}}
+    function startOver(){have={};ORDER.forEach(function(k){rig.classList.remove('has-'+k)});
+      each('.inst',function(g){g.classList.remove('on')});each('.slab',function(l){l.classList.remove('done')});
+      each('.part',function(b){b.classList.remove('done');b.removeAttribute('aria-disabled');b.removeAttribute('aria-label')});
+      sync();say('SIDE PANEL OFF','0 of 5 parts in. Pick a part from the tray.');st.textContent='All parts taken out. 0 of 5 parts in.'}
     ob.addEventListener('click',function(){var o=!rig.classList.contains('open');
-      rig.classList.toggle('open',o);ob.setAttribute('aria-expanded',String(o));ob.textContent=o?'Close the side panel':'Open the side panel';
-      tray.hidden=!o;clear();
-      if(o){say('SIDE PANEL OFF','0 of 5 parts in. Pick a part from the tray.');st.textContent='Side panel open. Pick a part from the tray to see where it goes.'}
-      else{say('NO SIGNAL','Build the PC to boot it up');st.textContent='The PC is switched off.'}});
-    tray.addEventListener('click',function(e){var b=e.target.closest('.part');if(!b)return;var k=b.getAttribute('data-part'),p=PARTS[k];
-      clear();b.setAttribute('aria-pressed','true');
-      [].forEach.call(rig.querySelectorAll('[data-slot="'+k+'"]'),function(s){s.classList.add('hint')});
-      say(p[0].toUpperCase()+' · '+p[1],'Goes in '+p[2]+'.');st.textContent=p[0]+' ('+p[1]+') goes in '+p[2]+'.'});
+      rig.classList.toggle('open',o);ob.setAttribute('aria-expanded',String(o));ob.textContent=o?'Close the side panel':'Open the side panel';tray.hidden=!o;
+      if(o){var c=n();say(c===5?'ALL 5 PARTS IN':'SIDE PANEL OFF',c===5?'Press the power button on the case to boot it.':c+' of 5 parts in. Pick a part from the tray.');
+        st.textContent='Side panel open. Put the parts from the tray into the case.'}
+      else{say('NO SIGNAL','Build the PC to boot it up');st.textContent='Side panel closed. '+n()+' of 5 parts in.'}});
+    all.addEventListener('click',function(){var i=0;ORDER.forEach(function(k){if(!have[k]){var d=REDUCE?0:(i++)*260;setTimeout(function(){put(k)},d)}})});
+    reset.addEventListener('click',startOver);
+    // click / tap / keyboard: put the part in
+    var dragged=false;
+    tray.addEventListener('click',function(e){var b=e.target.closest('.part');if(!b)return;if(dragged){dragged=false;return}put(b.getAttribute('data-part'))});
+    // show where a part goes while pointing at it
+    tray.addEventListener('pointerover',function(e){var b=e.target.closest('.part');if(b&&e.pointerType==='mouse')hint(b.getAttribute('data-part'),true)});
+    tray.addEventListener('pointerout',function(e){var b=e.target.closest('.part');if(b&&!(e.relatedTarget&&b.contains(e.relatedTarget)))hint(b.getAttribute('data-part'),false)});
+    tray.addEventListener('focusin',function(e){var b=e.target.closest('.part');if(b)hint(b.getAttribute('data-part'),true)});
+    tray.addEventListener('focusout',function(e){var b=e.target.closest('.part');if(b)hint(b.getAttribute('data-part'),false)});
+    // drag with a mouse or pen (touch keeps tap, so the page still scrolls)
+    tray.addEventListener('pointerdown',function(e){var b=e.target.closest('.part');if(!b||e.pointerType==='touch'||e.button!==0)return;
+      var k=b.getAttribute('data-part');if(have[k])return;var x0=e.clientX,y0=e.clientY,gh=null;
+      function over(x,y){var r=caseEl.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom}
+      function mv(ev){if(!gh){if(Math.abs(ev.clientX-x0)+Math.abs(ev.clientY-y0)<6)return;
+          gh=document.createElement('div');gh.className='ghost-part';gh.innerHTML=b.querySelector('svg').outerHTML+'<span>'+esc(PARTS[k][0])+'</span>';
+          document.body.appendChild(gh);hint(k,true);rig.classList.add('dragging')}
+        gh.style.transform='translate('+(ev.clientX-30)+'px,'+(ev.clientY-22)+'px)';caseEl.classList.toggle('over',over(ev.clientX,ev.clientY))}
+      function up(ev){removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
+        if(!gh)return;dragged=true;setTimeout(function(){dragged=false},0);caseEl.classList.remove('over');rig.classList.remove('dragging');
+        if(ev.type==='pointerup'&&over(ev.clientX,ev.clientY)){gh.remove();put(k)}
+        else{var r=b.getBoundingClientRect();gh.classList.add('back');gh.style.transform='translate('+r.left+'px,'+r.top+'px)';hint(k,false);setTimeout(function(){gh.remove()},260)}}
+      addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
     $('skipBuild').addEventListener('click',function(e){e.preventDefault();var t=$('plain');
-      t.scrollIntoView({behavior:REDUCE?'auto':'smooth'});t.focus({preventScroll:true})})})();
+      t.scrollIntoView({behavior:REDUCE?'auto':'smooth'});t.focus({preventScroll:true})});
+    sync()})();
 
   // ---- the section in view is marked in the top bar
   (function(){if(!('IntersectionObserver' in window))return;var links={};
