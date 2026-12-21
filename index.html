@@ -593,10 +593,7 @@ canvas.circuit{position:absolute;inset:0;width:100%;height:100%;pointer-events:n
 canvas.circuit.page{position:fixed;z-index:-1}
 .rig>.wrap{position:relative;z-index:1}
 section.alt,.obj{background:color-mix(in srgb,var(--card) 84%,transparent)}
-/* light mode: the board stays out of the reading column (only the side margins show it) and panels are solid */
-:root[data-theme="light"] section.alt,:root[data-theme="light"] .obj{background:var(--card)}
-:root[data-theme="light"] canvas.circuit.page{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(50% - 660px),transparent calc(50% - 590px),transparent calc(50% + 590px),#000 calc(50% + 660px));
-  mask-image:linear-gradient(90deg,#000 0,#000 calc(50% - 660px),transparent calc(50% - 590px),transparent calc(50% + 590px),#000 calc(50% + 660px))}
+/* light mode: the page board is only laid out in the side margins (see pageBoard avoid) */
 .rig a{color:var(--ink)}
 .obj:focus{outline:none}
 /* the workbench and display hide things with the hidden attribute; .btn / .cform set display, so make hidden win */
@@ -2148,11 +2145,13 @@ kbd{display:inline-block;padding:1px 6px;border:1px solid #36475a;border-bottom-
     return Board})();
   var rigBoard=new Board($('rigBoard'),{dark:true,density:38,rate:.6,avoid:function(){var c=$('rigBoard').getBoundingClientRect();
     return [].map.call(document.querySelectorAll('#rig .case svg,#rig .mon,#rig .rintro>*:not(.tray)'),function(e){var r=e.getBoundingClientRect();return [r.left-c.left-8,r.top-c.top-8,r.right-c.left+8,r.bottom-c.top+8]})},
-    made:function(){['cpu','ram','gpu','m2','psu'].forEach(function(k){if($('rig').classList.contains('has-'+k))litPart(k,true)})}}),pageBoard=new Board($('pageBoard'),{density:70,rate:.35});
+    made:function(){['cpu','ram','gpu','m2','psu'].forEach(function(k){if($('rig').classList.contains('has-'+k))litPart(k,true)})}}),pageBoard=new Board($('pageBoard'),{density:70,rate:.35,
+    // light mode: traces are only laid out in the side margins (so each one ends on a pad instead of being cut off)
+    avoid:function(){if(document.documentElement.getAttribute('data-theme')!=='light')return [];var w=innerWidth,h=Math.min(w,1180)/2+28;return [[w/2-h,-10,w/2+h,1e6]]}});
   if('IntersectionObserver' in window)new IntersectionObserver(function(es){rigBoard.visible=es[0].isIntersecting}).observe($('rig'));
   var rsz;addEventListener('resize',function(){clearTimeout(rsz);rsz=setTimeout(function(){rigBoard.size();pageBoard.size()},200)});
   if('ResizeObserver' in window)new ResizeObserver(function(){clearTimeout(rsz);rsz=setTimeout(function(){rigBoard.size()},200)}).observe($('rig'));
-  new MutationObserver(function(){pageBoard.paint();pageBoard.frame()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  new MutationObserver(function(){pageBoard.T=null;pageBoard.size()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   function litPart(k,quiet){var s=document.querySelector('#rig .slot[data-slot="'+k+'"]'),cr=$('rigBoard').getBoundingClientRect();if(!s||!rigBoard)return;
     var r=s.getBoundingClientRect();rigBoard.part(k,r.left+r.width/2-cr.left,r.top+r.height/2-cr.top,quiet);rigBoard.rate=$('rig').classList.contains('on')?2.6:.6+Object.keys(rigBoard.lit).length*.45}
   document.addEventListener('pc:part',function(e){litPart(e.detail)});
