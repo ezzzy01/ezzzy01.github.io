@@ -143,7 +143,7 @@ kbd{font:600 11.5px/1 var(--sans);padding:4px 6px;border-radius:5px;border:1px s
 .objgrid{display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:center}
 .crumb{font-size:13.5px;color:var(--muted);margin-bottom:12px}
 .crumb b{color:var(--ink);font-weight:600}
-.obj h1{font-size:clamp(34px,4.2vw,48px);letter-spacing:-.03em}
+.obj .oname{font-size:clamp(34px,4.2vw,48px);letter-spacing:-.03em}
 .who{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:10px 0 14px;color:var(--muted);font-size:15.5px}
 .who span{display:inline-flex;align-items:center;gap:6px}
 .who svg{width:15px;height:15px}
@@ -528,7 +528,7 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
   .sh{margin-bottom:20px}
   .sh p{font-size:16px}
   .obj .wrap{padding-top:24px;padding-bottom:24px}
-  .obj h1{font-size:36px}
+  .obj .oname{font-size:36px}
   .brand small{display:none}
   .lead{font-size:16.5px;margin:12px 0 18px}
   .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -578,6 +578,85 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
   .card{padding:18px}
 }
 @media (max-width:370px){.acts .btn{font-size:14px;padding:0 6px}}
+
+/* ---- Build my PC: the workbench. Always dark (a desk at night); it re-uses the page's components by setting the
+   theme tokens locally. */
+.rig{--card:#1d1c1b;--page:#141414;--ink:#ece8e1;--muted:#a8a299;--line:#3d3a36;--line2:#57534c;--hover:#2e2c29;
+  --accent:#e07b52;--accent-h:#ea9271;--accent-ink:#1f1e1c;--mono:ui-monospace,"JetBrains Mono","Cascadia Code",Menlo,Consolas,monospace;
+  color-scheme:dark;color:var(--ink);position:relative;overflow:hidden;
+  background:radial-gradient(60% 70% at 18% 0%,rgba(224,123,82,.14),transparent 70%),linear-gradient(#121214,#0d0d0f 78%);
+  border-bottom:1px solid #2a2826}
+.rig a{color:var(--ink)}
+.obj:focus{outline:none}
+.rgrid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(300px,380px) 1fr;grid-template-areas:"intro scene" "tray scene";
+  column-gap:48px;align-items:start;padding-top:44px;padding-bottom:40px}
+.rintro{grid-area:intro}.scene{grid-area:scene}.tray{grid-area:tray}
+.reye{font:600 13px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.rig h1{font-size:clamp(36px,4.4vw,52px);letter-spacing:-.03em;margin-top:10px}
+.rlead{font-size:19px;font-weight:600;margin-top:10px}
+.rsub{color:var(--muted);margin-top:10px}
+.racts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.racts .btn{min-height:44px}
+.rlinks{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px}
+.rlinks a{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:var(--muted);font-size:14.5px;font-weight:550;text-decoration:none}
+.rlinks a:hover{color:var(--ink)}
+.rlinks svg{width:16px;height:16px}
+.rstat{font:13px/1.5 var(--mono);color:var(--muted);margin-top:8px}
+.rstat::before{content:"● ";color:#57534c}
+.rig.open .rstat::before{color:var(--accent)}
+/* the desk: monitor and case stand on it */
+.scene{position:relative;isolation:isolate;display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:end;align-self:start;margin-top:24px;padding-bottom:34px}
+.scene::after{content:"";position:absolute;z-index:-1;left:-28px;right:-400px;bottom:0;height:64px;pointer-events:none;
+  background:linear-gradient(#2b221c,#18130f);border-top:1px solid #4a3a2f;border-radius:8px 0 0 8px;box-shadow:0 -18px 40px rgba(0,0,0,.35)}
+.scene svg{display:block;width:100%;height:auto}
+.mon,.case{position:relative}
+.mon{margin-bottom:8px}
+.scr{position:absolute;left:5%;top:6%;width:90%;height:64.5%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:6px;padding:12px;text-align:center;font:13px/1.45 var(--mono);color:#8f8981;overflow:hidden}
+.scr .s1{font-size:15px;font-weight:700;letter-spacing:.12em;color:#c9c2b5}
+.rig.open .scr .s1{color:var(--accent)}
+.led{fill:#3a3632}
+.pwr{fill:#262422;stroke:#4a453f;stroke-width:2}
+.slot{fill:#0c0e10;stroke:#3a4450;stroke-width:1.5;stroke-dasharray:4 3;transition:stroke .3s}
+.rig.open .slot{stroke:#6b7885}
+.slot.hint{stroke:var(--accent);stroke-dasharray:none;stroke-width:2.5;animation:slotp 1.2s ease-in-out infinite}
+@keyframes slotp{50%{fill:rgba(224,123,82,.22)}}
+.board{opacity:.55;transition:opacity .5s}
+.rig.open .board{opacity:1}
+.glass{transform-box:fill-box;transform-origin:left center;transition:transform .7s cubic-bezier(.6,0,.3,1),opacity .7s}
+.rig.open .glass{transform:translateX(70%) skewY(-4deg);opacity:0}
+.slab{position:absolute;transform:translate(-50%,-50%);font:600 13px/1 var(--mono);color:var(--ink);background:rgba(16,17,19,.86);
+  border:1px solid var(--line2);border-radius:5px;padding:4px 6px;opacity:0;transition:opacity .4s .3s;pointer-events:none}
+.rig.open .slab{opacity:1}
+/* parts tray */
+.tray{margin-top:26px;padding:16px;border-radius:var(--r-lg);background:rgba(29,28,27,.86);border:1px solid var(--line);animation:trayin .45s ease both}
+@keyframes trayin{from{opacity:0;transform:translateY(10px)}}
+.tray h2{font:700 13px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.tray p{font-size:14px;color:var(--muted);margin-top:2px}
+.tray ul{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tray li:last-child{grid-column:1/-1}
+.part{width:100%;display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;
+  min-height:56px;padding:8px 10px;border:1px solid var(--line2);border-radius:var(--r);background:#161514;color:var(--ink);font:inherit;cursor:pointer}
+.part svg{grid-row:1/3;width:40px;height:28px}
+.part b{font-size:14.5px;line-height:1.25}
+.part span{font-size:13px;color:var(--muted);line-height:1.3}
+.part:hover{background:var(--hover)}
+.part:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(224,123,82,.4);border-color:var(--accent)}
+.part[aria-pressed="true"]{border-color:var(--accent);background:#2a1f1a}
+@media (max-width:1000px){.rgrid{grid-template-columns:1fr;grid-template-areas:"intro" "scene" "tray"}.scene{margin-top:28px;max-width:720px;width:100%}.scene::after{left:-28px;right:-28px;border-radius:0}}
+@media (max-width:600px){
+  .rgrid{padding-top:28px;padding-bottom:28px}
+  .rig h1{font-size:38px}
+  .racts .btn{width:100%}
+  .scene{grid-template-columns:1fr;gap:18px;justify-items:center;padding-bottom:24px}
+  .scene::after{height:48px}
+  .mon{width:88%;max-width:320px}.case{width:66%;max-width:250px}
+  .slab{display:none}
+  .tray{padding:14px 12px}
+  .part{grid-template-columns:30px 1fr;column-gap:8px;padding:8px}
+  .part svg{width:30px;height:21px}
+}
+@media (prefers-reduced-motion:reduce){.rig.open .glass{transform:none;opacity:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -644,13 +723,97 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
 </header>
 
 <main id="top" tabindex="-1">
-<!-- object header -->
-<div class="obj">
+<!-- Build my PC: the workbench (the plain view starts at #plain) -->
+<div class="rig" id="rig" role="region" aria-label="Build my PC">
+  <div class="wrap rgrid">
+    <div class="rintro">
+      <div class="reye">Portfolio · Build my PC</div>
+      <h1>Idham Hakim</h1>
+      <p class="rlead">I build AI that works inside business systems.</p>
+      <p class="rsub">This page is a PC on my workbench. Open it up and put the parts in: each part shows you a piece of my work. In a hurry? Skip straight to everything.</p>
+      <div class="racts">
+        <button class="btn pri" id="openCase" type="button" aria-expanded="false" aria-controls="tray">Open the side panel</button>
+        <a class="btn" href="#plain" id="skipBuild">Skip the build, show me everything <svg><use href="#i-down"/></svg></a>
+      </div>
+      <div class="rlinks">
+        <a href="mailto:idhamproaqw98@gmail.com"><svg><use href="#i-mail"/></svg>Email me</a>
+        <a href="assets/Resume_Idham_Hakim.pdf" download="Resume_Idham_Hakim.pdf"><svg><use href="#i-cv"/></svg>Résumé (PDF)</a>
+      </div>
+      <p class="rstat" id="rstat" aria-live="polite">The PC is switched off.</p>
+    </div>
+
+    <div class="scene" aria-hidden="true">
+      <div class="mon">
+        <svg viewBox="0 0 480 400">
+          <rect x="222" y="296" width="36" height="62" fill="#2a2724"/>
+          <rect x="140" y="350" width="200" height="16" rx="8" fill="#2f2b28"/>
+          <rect x="10" y="10" width="460" height="292" rx="14" fill="#1b1a19" stroke="#3a3632" stroke-width="2"/>
+          <rect x="24" y="24" width="432" height="258" rx="4" fill="#0a0b0d"/>
+          <circle class="led" cx="446" cy="293" r="3"/>
+        </svg>
+        <div class="scr" id="scr"><p class="s1">NO SIGNAL</p><p>Build the PC to boot it up</p></div>
+      </div>
+      <div class="case">
+        <svg viewBox="0 0 360 520">
+          <defs>
+            <pattern id="pins" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#3a4450"/></pattern>
+            <linearGradient id="glassg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9c2d6" stop-opacity=".16"/><stop offset="1" stop-color="#a9c2d6" stop-opacity=".07"/></linearGradient>
+          </defs>
+          <rect x="30" y="510" width="40" height="8" rx="3" fill="#2a2724"/><rect x="290" y="510" width="40" height="8" rx="3" fill="#2a2724"/>
+          <rect x="8" y="8" width="344" height="504" rx="18" fill="#1d1c1b" stroke="#3a3632" stroke-width="2"/>
+          <rect x="22" y="22" width="316" height="476" rx="10" fill="#0f1012"/>
+          <g class="board">
+            <rect x="40" y="40" width="252" height="310" rx="6" fill="#161c22" stroke="#243039"/>
+            <path d="M70 330V230M120 60h60M250 160v80h-30M60 180h40v-40M150 330v-20h90M270 60v60" stroke="#22303a" stroke-width="2" fill="none"/>
+            <rect x="40" y="40" width="26" height="96" rx="2" fill="#262c33"/>
+            <rect x="232" y="246" width="46" height="46" rx="5" fill="#20262d" stroke="#2c353e"/>
+            <rect class="slot" data-slot="cpu" x="104" y="76" width="76" height="76" rx="5"/>
+            <rect x="112" y="84" width="60" height="60" fill="url(#pins)"/>
+            <rect class="slot" data-slot="ram" x="204" y="60" width="10" height="124" rx="2"/>
+            <rect class="slot" data-slot="ram" x="222" y="60" width="10" height="124" rx="2"/>
+            <rect class="slot" data-slot="gpu" x="66" y="204" width="206" height="11" rx="2"/>
+            <rect class="slot" data-slot="m2" x="84" y="248" width="128" height="14" rx="3"/>
+            <rect class="slot" data-slot="m2" x="84" y="292" width="128" height="14" rx="3"/>
+          </g>
+          <rect x="306" y="60" width="12" height="44" rx="5" fill="#08090a"/><rect x="306" y="150" width="12" height="44" rx="5" fill="#08090a"/><rect x="306" y="240" width="12" height="44" rx="5" fill="#08090a"/>
+          <rect x="22" y="374" width="316" height="124" fill="#141517"/>
+          <rect class="slot" data-slot="psu" x="40" y="394" width="184" height="88" rx="6"/>
+          <circle class="pwr" cx="322" cy="440" r="9"/>
+          <g class="glass">
+            <rect x="8" y="8" width="344" height="504" rx="18" fill="url(#glassg)" stroke="#c9d6e0" stroke-opacity=".22" stroke-width="2"/>
+            <path d="M60 8h70L20 300V160Z" fill="#fff" opacity=".05"/>
+            <circle cx="30" cy="30" r="5" fill="#57534c"/><circle cx="330" cy="30" r="5" fill="#57534c"/><circle cx="30" cy="490" r="5" fill="#57534c"/><circle cx="330" cy="490" r="5" fill="#57534c"/>
+          </g>
+        </svg>
+        <span class="slab" style="left:39.4%;top:21.9%">CPU</span>
+        <span class="slab" style="left:61.4%;top:7%">RAM</span>
+        <span class="slab" style="left:47%;top:36.4%">GPU</span>
+        <span class="slab" style="left:41%;top:61%">M.2</span>
+        <span class="slab" style="left:34%;top:83.5%">PSU</span>
+      </div>
+    </div>
+
+    <div class="tray" id="tray" hidden>
+      <h2>Parts tray</h2>
+      <p>Pick a part to see where it goes.</p>
+      <ul>
+        <li><button class="part" type="button" data-part="cpu" aria-pressed="false"><svg viewBox="0 0 40 28"><rect x="10" y="4" width="20" height="20" rx="2" fill="#3a3632" stroke="#8f8981"/><rect x="15" y="9" width="10" height="10" fill="#c9c2b5"/></svg><b>CPU</b><span>About me</span></button></li>
+        <li><button class="part" type="button" data-part="ram" aria-pressed="false"><svg viewBox="0 0 40 28"><rect x="2" y="8" width="36" height="12" rx="1.5" fill="#2f5f8a"/><path d="M6 11h4v6H6zM13 11h4v6h-4zM20 11h4v6h-4zM27 11h4v6h-4z" fill="#1b1a19"/></svg><b>RAM</b><span>Experience</span></button></li>
+        <li><button class="part" type="button" data-part="gpu" aria-pressed="false"><svg viewBox="0 0 40 28"><rect x="2" y="5" width="36" height="16" rx="2" fill="#3a3632"/><circle cx="13" cy="13" r="6" fill="#1b1a19" stroke="#e07b52"/><circle cx="27" cy="13" r="6" fill="#1b1a19" stroke="#e07b52"/><rect x="6" y="21" width="20" height="3" fill="#b8922e"/></svg><b>GPU</b><span>AI work</span></button></li>
+        <li><button class="part" type="button" data-part="m2" aria-pressed="false"><svg viewBox="0 0 40 28"><rect x="3" y="10" width="34" height="8" rx="1.5" fill="#2a4a33"/><rect x="9" y="11.5" width="9" height="5" fill="#1b1a19"/><rect x="21" y="11.5" width="7" height="5" fill="#1b1a19"/></svg><b>M.2 drives</b><span>Projects</span></button></li>
+        <li><button class="part" type="button" data-part="psu" aria-pressed="false"><svg viewBox="0 0 40 28"><rect x="5" y="4" width="30" height="20" rx="2" fill="#3a3632" stroke="#8f8981"/><circle cx="20" cy="14" r="6" fill="none" stroke="#c9c2b5"/><path d="M14 14h12M20 8v12" stroke="#8f8981"/></svg><b>Power supply</b><span>Skills</span></button></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- plain view: everything at a glance -->
+<div class="obj" id="plain" tabindex="-1">
   <div class="wrap">
     <div class="objgrid">
       <div>
-        <div class="crumb">Portfolio · <b>AI Solution Executive</b></div>
-        <h1>Idham Hakim</h1>
+        <div class="crumb">Everything at a glance · <b>AI Solution Executive</b></div>
+        <h2 class="oname">Idham Hakim</h2>
         <div class="who"><span><svg><use href="#i-pin"/></svg>Kuala Lumpur, Malaysia</span><span><svg><use href="#i-plug"/></svg>AI for ERP, databases, spreadsheets, email and documents</span></div>
         <p class="lead">I put AI models to work inside the systems a business already runs on. People ask in plain language and get answers they can trust, and routine work gets done automatically.</p>
         <div class="acts">
@@ -1701,11 +1864,34 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
   function swipeAll(){rows.forEach(function(f){f()})}
 
   // ---- bottom contact bar on phones: between the top of the page and Contact
-  (function(){var bar=$('mbar'),top=document.querySelector('.obj'),ct=$('contact');
+  (function(){var bar=$('mbar'),top=$('rig'),ct=$('contact');
     if(!('IntersectionObserver' in window))return;var topIn=true,ctIn=false;
     function set(){var on=!topIn&&!ctIn;bar.classList.toggle('on',on);bar.inert=!on}
     new IntersectionObserver(function(es){topIn=es[0].isIntersecting;set()},{rootMargin:'-70px 0px 0px 0px'}).observe(top);
     new IntersectionObserver(function(es){ctIn=es[0].isIntersecting;set()}).observe(ct)})();
+
+  // ---- Build my PC: the workbench (open the side panel, pick a part to see where it goes)
+  (function(){var rig=$('rig');if(!rig)return;
+    var ob=$('openCase'),tray=$('tray'),scr=$('scr'),st=$('rstat');
+    var PARTS={cpu:['CPU','About me','the socket in the middle of the board'],
+      ram:['RAM','Experience','the two long slots next to the CPU'],
+      gpu:['Graphics card','AI work','the long slot across the board'],
+      m2:['M.2 drives','Projects','the two flat slots under the graphics card'],
+      psu:['Power supply','Skills','the bay at the bottom of the case']};
+    function say(h,t){scr.innerHTML='<p class="s1">'+esc(h)+'</p><p>'+esc(t)+'</p>'}
+    function clear(){[].forEach.call(rig.querySelectorAll('.hint'),function(e){e.classList.remove('hint')});
+      [].forEach.call(tray.querySelectorAll('.part'),function(b){b.setAttribute('aria-pressed','false')})}
+    ob.addEventListener('click',function(){var o=!rig.classList.contains('open');
+      rig.classList.toggle('open',o);ob.setAttribute('aria-expanded',String(o));ob.textContent=o?'Close the side panel':'Open the side panel';
+      tray.hidden=!o;clear();
+      if(o){say('SIDE PANEL OFF','0 of 5 parts in. Pick a part from the tray.');st.textContent='Side panel open. Pick a part from the tray to see where it goes.'}
+      else{say('NO SIGNAL','Build the PC to boot it up');st.textContent='The PC is switched off.'}});
+    tray.addEventListener('click',function(e){var b=e.target.closest('.part');if(!b)return;var k=b.getAttribute('data-part'),p=PARTS[k];
+      clear();b.setAttribute('aria-pressed','true');
+      [].forEach.call(rig.querySelectorAll('[data-slot="'+k+'"]'),function(s){s.classList.add('hint')});
+      say(p[0].toUpperCase()+' · '+p[1],'Goes in '+p[2]+'.');st.textContent=p[0]+' ('+p[1]+') goes in '+p[2]+'.'});
+    $('skipBuild').addEventListener('click',function(e){e.preventDefault();var t=$('plain');
+      t.scrollIntoView({behavior:REDUCE?'auto':'smooth'});t.focus({preventScroll:true})})})();
 
   // ---- the section in view is marked in the top bar
   (function(){if(!('IntersectionObserver' in window))return;var links={};
