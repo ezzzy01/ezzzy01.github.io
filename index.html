@@ -593,6 +593,11 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
 /* plain view: short header and project cards */
 .obj .oname{font-size:clamp(28px,3vw,36px) !important}
 .obj .lead{max-width:62ch}
+.fold.folded{display:none}
+.foldbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.foldbar .btn svg{transform:rotate(180deg)}
+.foldnote{font-size:14px;color:var(--muted)}
+html:not(.js) .foldbar{display:none}
 .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .pcard{display:flex;flex-direction:column;padding:0;overflow:hidden}
 .pcard img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;background:var(--sunken);border-bottom:1px solid var(--line)}
@@ -1103,8 +1108,9 @@ kbd{display:inline-block;padding:1px 6px;border:1px solid #57534c;border-bottom-
 </section>
 
 <!-- the project, as a record page -->
-<section class="alt" id="project">
+<section class="alt fold" id="project">
   <div class="wrap">
+    <div class="foldbar"><button type="button" class="btn sm" data-fold-back><svg><use href="#i-arrow"/></svg> Back to all projects</button><span class="foldnote">Full write-up: Pylon AI</span></div>
     <div class="sh">
       <div class="eyebrow">Featured project</div>
       <h2>An AI assistant for a company's ERP</h2>
@@ -1289,12 +1295,13 @@ kbd{display:inline-block;padding:1px 6px;border:1px solid #57534c;border-bottom-
 </section>
 
 <!-- other work: each project opens as a record page, like Pylon AI -->
-<section id="work">
+<section class="fold" id="work">
   <div class="wrap">
+    <div class="foldbar"><button type="button" class="btn sm" data-fold-back><svg><use href="#i-arrow"/></svg> Back to all projects</button><span class="foldnote">Full write-ups: my other projects</span></div>
     <div class="sh">
       <div class="eyebrow">Other work</div>
       <h2>More things I've built</h2>
-      <p>Pick a project. Each one opens like Pylon above: what it does, real screens where I can show them, and how it's built.</p>
+      <p>Pick a project: what it does, real screens where I can show them, and how it's built.</p>
     </div>
 
     <div class="psel" role="tablist" aria-label="Projects">
@@ -1927,7 +1934,7 @@ kbd{display:inline-block;padding:1px 6px;border:1px solid #57534c;border-bottom-
       rec.querySelectorAll('.chipsel').forEach(function(c){tabset(c,function(){swipeAll()})});
       rec.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(){var t=$(b.getAttribute('data-open'));if(t&&pick){pick(t);tl.scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'nearest'})}})})})}
   // a link to a part inside a tab (e.g. #try) opens that tab first
-  function reveal(id){var el=$(id);if(!el)return null;var tp=el.closest('.tp');
+  function reveal(id){var el=$(id);if(!el)return null;unfoldFor(id);var tp=el.closest('.tp');
     if(tp&&tp.hidden){var t=document.querySelector('[aria-controls="'+tp.id+'"]');if(t)pickProject(t)}return el}
   function go(id){var el=reveal(id);if(!el)return;var tp=el.closest('.tp');var target=tp?document.querySelector('.rec'):el;
     target.scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'start'})}
@@ -2030,6 +2037,20 @@ kbd{display:inline-block;padding:1px 6px;border:1px solid #57534c;border-bottom-
     new IntersectionObserver(function(es){topIn=es[0].isIntersecting;set()},{rootMargin:'-70px 0px 0px 0px'}).observe(top);
     new IntersectionObserver(function(es){ctIn=es[0].isIntersecting;set()}).observe(ct)})();
 
+  // ---- shorter page: the long write-ups (#project, #work) stay folded until a visitor asks for them.
+  //      Without JavaScript nothing is folded, and the text is always in the page for search engines.
+  var FOLDS=[].slice.call(document.querySelectorAll('section.fold'));
+  FOLDS.forEach(function(f){f.classList.add('folded')});
+  function unfold(el){var f=el&&el.closest&&el.closest('section.fold');if(!f)return;
+    FOLDS.forEach(function(o){o.classList.toggle('folded',o!==f)})}
+  window.unfoldFor=function(id){unfold(document.getElementById(id))};
+  // any in-page link (menu, Ctrl+K, buttons) to something inside a folded write-up opens it first
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)unfoldFor(a.getAttribute('href').slice(1))},true);
+  if(location.hash)unfoldFor(location.hash.slice(1));
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-fold-back]');if(!b)return;
+    FOLDS.forEach(function(o){o.classList.add('folded')});var p=document.getElementById('projects');
+    p.scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'start'});history.replaceState(null,'',location.pathname+location.search)});
+
   // ---- Build my PC: the workbench. Open the side panel, then click, tap or drag parts into the case;
   //      each part opens its piece of the portfolio on the big display (#disp).
   (function(){var rig=$('rig');if(!rig)return;
@@ -2110,7 +2131,7 @@ kbd{display:inline-block;padding:1px 6px;border:1px solid #57534c;border-bottom-
         if(ev.type==='pointerup'&&over(ev.clientX,ev.clientY)){gh.remove();put(k)}
         else{var r=b.getBoundingClientRect();gh.classList.add('back');gh.style.transform='translate('+r.left+'px,'+r.top+'px)';hint(k,false);setTimeout(function(){gh.remove()},260)}}
       addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
-    function goPlain(id,tab){if(d.open)d.close();if(tab&&$(tab))$(tab).click();var t=$(id);
+    function goPlain(id,tab){if(d.open)d.close();unfoldFor(tab||id);if(tab&&$(tab))$(tab).click();var t=$(id);
       t.scrollIntoView({behavior:REDUCE?'auto':'smooth'});t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}
     $('skipBuild').addEventListener('click',function(e){e.preventDefault();goPlain('plain')});
 
@@ -2277,7 +2298,7 @@ kbd{display:inline-block;padding:1px 6px;border:1px solid #57534c;border-bottom-
     ['GitHub',function(){location.href='https://github.com/ezzzy01'},'i-arrow','Link'],
     ['LinkedIn',function(){location.href='https://www.linkedin.com/in/idham-hakim-29b676270'},'i-arrow','Link']];
   document.addEventListener('click',function(e){var a=e.target.closest('a[data-proj]');if(!a||a.closest('dialog'))return;e.preventDefault();openProj(a.getAttribute('data-proj'))});
-  function openProj(id){var t=$(id);if(!t)return;t.click();document.querySelector('.psel').scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'start'})}
+  function openProj(id){var t=$(id);if(!t)return;unfoldFor(id);t.click();document.querySelector('.psel').scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'start'})}
   var kd=$('cmdk'), kq=$('kq'), kl=$('klist'), shown=[], sel=0;
   function kdraw(){var q=kq.value.trim().toLowerCase();shown=CMDS.filter(function(c){return !q||c[0].toLowerCase().indexOf(q)>=0||c[3].toLowerCase().indexOf(q)>=0});sel=Math.min(sel,Math.max(0,shown.length-1));
     kl.innerHTML=shown.length?shown.map(function(c,i){return '<li role="option" id="ko'+i+'" aria-selected="'+(i===sel)+'" data-i="'+i+'"><svg><use href="#'+c[2]+'"/></svg>'+esc(c[0])+'<small>'+c[3]+'</small></li>'}).join(''):'<li class="none">Nothing matches.</li>';
