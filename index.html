@@ -4,19 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Idham Hakim · AI Integration</title>
-<meta name="description" content="Idham Hakim, AI Solution Executive. I connect AI models to the systems and data a business already uses: assistants, automation and reports people can trust.">
+<meta name="description" content="Idham Hakim, AI Solution Executive. I connect AI models to the systems and data a business already uses. Build a PC on my workbench to explore my projects, experience and skills.">
 <link rel="canonical" href="https://ezzzy01.github.io/">
-<meta name="theme-color" content="#fffefb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#2e2c29" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0d1117">
 <meta name="author" content="Idham Hakim">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Idham Hakim">
 <meta property="og:title" content="Idham Hakim · AI Integration">
-<meta property="og:description" content="I put AI to work inside the systems a business already uses. Try my live AI assistant demo.">
+<meta property="og:description" content="I put AI to work inside the systems a business already uses. Build a PC on my workbench to explore my work, or try my live AI assistant.">
 <meta property="og:image" content="https://ezzzy01.github.io/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Idham Hakim, AI integration for business systems, beside a screenshot of the Pylon AI dashboard">
+<meta property="og:image:alt" content="Idham Hakim, I build AI that works inside business systems: a built PC on a workbench, its monitor showing questions to an AI and the answers">
 <meta property="og:url" content="https://ezzzy01.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://ezzzy01.github.io/assets/og.png">
@@ -30,44 +29,45 @@
  "knowsAbout":["AI integration","Large language models","LLM tool calling","SAP Business One","Python","FastAPI","SQL Server","Automation"],
  "sameAs":["https://github.com/ezzzy01","https://www.linkedin.com/in/idham-hakim-29b676270"]}
 </script>
-<script>document.documentElement.classList.add("js")</script>
+<script>document.documentElement.classList.add("js");try{document.documentElement.setAttribute("data-theme",localStorage.getItem("theme")||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
 
 <style>
-/* Design tokens: the same as Pylon AI (src/sapb1_ai/ui.css): calm warm neutrals, one accent for the main action,
+/* Design tokens: the same as Pylon AI (src/sapb1_ai/ui.css): "homelab at night": cool graphite, one accent for the main action,
    semantic colours kept apart from the accent. Light and dark. */
 :root{
   color-scheme:light;
-  --page:#f7f5f0; --side:#efece5; --card:#fffefb; --sunken:#ebe7de; --hover:#e9e5dc; --user:#ebe7de;
-  --line:#e3ded3; --line2:#c9c2b5; --ink:#2b2925; --muted:#6e6862; --faint:#8f8981;
-  --accent:#b5532c; --accent-h:#9e4724; --accent-ink:#fff; --accent-soft:#f4e3da; --accent-text:#93401f;
+  --page:#f3f5f8; --side:#e9edf2; --card:#ffffff; --sunken:#e6eaf0; --hover:#e2e7ee; --user:#e6eaf0;
+  --line:#dce2ea; --line2:#c2cbd6; --ink:#16202a; --muted:#55626f; --faint:#7d8b99;
+  --accent:#047857; --accent-h:#065f46; --accent-ink:#fff; --accent-soft:#d1fae5; --accent-text:#065f46;
   --good:#2f7a45; --good-soft:#e3f0e5; --warn:#96590a; --warn-soft:#f8ead2; --bad:#b42318; --bad-soft:#f9e1de;
-  --info:#2f5f8a; --info-soft:#e1eaf3; --none-soft:#ebe7de;
-  --mark:#2b2925; --mark-ink:#fffefb;
+  --info:#2f5f8a; --info-soft:#e1eaf3; --none-soft:#e6eaf0;
+  --mark:#16202a; --mark-ink:#ffffff;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --serif:"Source Serif 4","Source Serif Pro","Iowan Old Style",Charter,"Noto Serif",Georgia,serif;
   --r-sm:6px; --r:10px; --r-lg:14px;
-  --sh1:0 1px 2px rgba(43,41,37,.06),0 0 0 1px var(--line);
-  --sh2:0 8px 24px rgba(43,41,37,.14),0 0 0 1px var(--line);
+  --sh1:0 1px 2px rgba(22,32,42,.06),0 0 0 1px var(--line);
+  --sh2:0 8px 24px rgba(22,32,42,.14),0 0 0 1px var(--line);
   --focus:0 0 0 3px color-mix(in srgb,var(--accent) 28%,transparent);
-  --scrim:rgba(28,26,23,.45);
+  --scrim:rgba(10,14,19,.45);
   --max:1180px;
+  --mono:ui-monospace,"JetBrains Mono","Cascadia Code",Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   color-scheme:dark;
-  --page:#262523; --side:#1f1e1c; --card:#2e2c29; --sunken:#1f1e1c; --hover:#383632; --user:#3a3834;
-  --line:#3d3a36; --line2:#57534c; --ink:#ece8e1; --muted:#a8a299; --faint:#8a847b;
-  --accent:#e07b52; --accent-h:#ea9271; --accent-ink:#1f1e1c; --accent-soft:#4a3329; --accent-text:#f0a583;
+  --page:#0d1117; --side:#0a0e13; --card:#151b23; --sunken:#0a0e13; --hover:#1c2430; --user:#1f2833;
+  --line:#243040; --line2:#36475a; --ink:#e6edf3; --muted:#9aa8b6; --faint:#7d8b99;
+  --accent:#34d399; --accent-h:#6ee7b7; --accent-ink:#04130c; --accent-soft:#0f3428; --accent-text:#6ee7b7;
   --good:#7ccb92; --good-soft:#22362a; --warn:#e3a54a; --warn-soft:#3d3020; --bad:#f08a80; --bad-soft:#452824;
-  --info:#8bb8e8; --info-soft:#24323f; --none-soft:#383632; --mark:#ece8e1; --mark-ink:#1f1e1c;
+  --info:#8bb8e8; --info-soft:#24323f; --none-soft:#1c2430; --mark:#e6edf3; --mark-ink:#0a0e13;
   --sh1:0 0 0 1px var(--line); --sh2:0 10px 28px rgba(0,0,0,.45),0 0 0 1px var(--line2); --scrim:rgba(0,0,0,.55);
 }}
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --page:#262523; --side:#1f1e1c; --card:#2e2c29; --sunken:#1f1e1c; --hover:#383632; --user:#3a3834;
-  --line:#3d3a36; --line2:#57534c; --ink:#ece8e1; --muted:#a8a299; --faint:#8a847b;
-  --accent:#e07b52; --accent-h:#ea9271; --accent-ink:#1f1e1c; --accent-soft:#4a3329; --accent-text:#f0a583;
+  --page:#0d1117; --side:#0a0e13; --card:#151b23; --sunken:#0a0e13; --hover:#1c2430; --user:#1f2833;
+  --line:#243040; --line2:#36475a; --ink:#e6edf3; --muted:#9aa8b6; --faint:#7d8b99;
+  --accent:#34d399; --accent-h:#6ee7b7; --accent-ink:#04130c; --accent-soft:#0f3428; --accent-text:#6ee7b7;
   --good:#7ccb92; --good-soft:#22362a; --warn:#e3a54a; --warn-soft:#3d3020; --bad:#f08a80; --bad-soft:#452824;
-  --info:#8bb8e8; --info-soft:#24323f; --none-soft:#383632; --mark:#ece8e1; --mark-ink:#1f1e1c;
+  --info:#8bb8e8; --info-soft:#24323f; --none-soft:#1c2430; --mark:#e6edf3; --mark-ink:#0a0e13;
   --sh1:0 0 0 1px var(--line); --sh2:0 10px 28px rgba(0,0,0,.45),0 0 0 1px var(--line2); --scrim:rgba(0,0,0,.55);
 }
 *{box-sizing:border-box}
@@ -143,7 +143,7 @@ kbd{font:600 11.5px/1 var(--sans);padding:4px 6px;border-radius:5px;border:1px s
 .objgrid{display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:center}
 .crumb{font-size:13.5px;color:var(--muted);margin-bottom:12px}
 .crumb b{color:var(--ink);font-weight:600}
-.obj h1{font-size:clamp(34px,4.2vw,48px);letter-spacing:-.03em}
+.obj .oname{font-size:clamp(34px,4.2vw,48px);letter-spacing:-.03em}
 .who{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:10px 0 14px;color:var(--muted);font-size:15.5px}
 .who span{display:inline-flex;align-items:center;gap:6px}
 .who svg{width:15px;height:15px}
@@ -175,7 +175,7 @@ section{padding:64px 0}
 section.alt{background:var(--card);border-block:1px solid var(--line)}
 section.alt .card,section.alt .kpi{background:var(--page)}
 .sh{max-width:46em;margin-bottom:26px}
-.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.eyebrow{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.1em;color:var(--accent-text) !important;text-transform:uppercase;color:var(--muted)}
 .sh h2{margin:6px 0 8px}
 .sh p{color:var(--muted);font-size:16.5px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -457,7 +457,7 @@ dialog{color:var(--ink)}
 dialog.lb{border:0;padding:0;background:transparent;max-width:min(96vw,1600px);max-height:none;overflow:hidden}
 dialog.lb::backdrop{background:rgba(20,18,16,.85)}
 dialog.lb img{max-width:min(96vw,1600px);max-height:84vh;width:auto;border-radius:var(--r)}
-dialog.lb p{color:#ece8e1;text-align:center;font-size:14px;margin-top:10px}
+dialog.lb p{color:#e6edf3;text-align:center;font-size:14px;margin-top:10px}
 dialog.lb button{position:fixed;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:22px;cursor:pointer}
 dialog.cmdk{width:min(560px,92vw);padding:0;border:0;border-radius:var(--r-lg);background:var(--card);box-shadow:var(--sh2);margin-top:12vh}
 dialog.cmdk::backdrop,dialog.sheet::backdrop{background:var(--scrim)}
@@ -528,7 +528,7 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
   .sh{margin-bottom:20px}
   .sh p{font-size:16px}
   .obj .wrap{padding-top:24px;padding-bottom:24px}
-  .obj h1{font-size:36px}
+  .obj .oname{font-size:36px}
   .brand small{display:none}
   .lead{font-size:16.5px;margin:12px 0 18px}
   .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -578,6 +578,367 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
   .card{padding:18px}
 }
 @media (max-width:370px){.acts .btn{font-size:14px;padding:0 6px}}
+
+/* ---- Build my PC: the workbench. Always dark (a desk at night); it re-uses the page's components by setting the
+   theme tokens locally. */
+.rig{--card:#11161d;--page:#0a0d12;--ink:#e6edf3;--muted:#9aa8b6;--line:#243040;--line2:#36475a;--hover:#151b23;
+  --accent:#34d399;--accent-h:#6ee7b7;--accent-ink:#04130c;--mono:ui-monospace,"JetBrains Mono","Cascadia Code",Menlo,Consolas,monospace;
+  color-scheme:dark;color:var(--ink);position:relative;overflow:hidden;
+  background:radial-gradient(60% 70% at 18% 0%,rgba(52,211,153,.14),transparent 70%),linear-gradient(#0b0f14,#070a0d 78%);
+  border-bottom:1px solid #1c242e}
+/* circuit board behind the page: faint traces, light pulses run along them (see "circuit board" in the script) */
+html{background:var(--page)}
+body{background:transparent}
+canvas.circuit{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+canvas.circuit.page{position:fixed;z-index:-1}
+.rig>.wrap{position:relative;z-index:1}
+section.alt,.obj{background:color-mix(in srgb,var(--card) 84%,transparent)}
+/* light mode: the page board is only laid out in the side margins (see pageBoard avoid) */
+.rig a{color:var(--ink)}
+.obj:focus{outline:none}
+/* the workbench and display hide things with the hidden attribute; .btn / .cform set display, so make hidden win */
+.rig [hidden],dialog.disp [hidden]{display:none !important}
+/* plain view: short header and project cards */
+.obj .oname{font-size:clamp(28px,3vw,36px) !important}
+.obj .lead{max-width:62ch}
+.fold.folded{display:none}
+.foldbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.foldbar .btn svg{transform:rotate(180deg)}
+.foldnote{font-size:14px;color:var(--muted)}
+html:not(.js) .foldbar{display:none}
+/* monitor while the PC is off: example questions to Pylon AI and the lookup behind each (demo data) */
+.tick{position:absolute;left:5%;top:6%;width:90%;padding:12px 14px 0;font:13px/1.5 var(--mono);color:rgba(110,231,183,.5);text-align:left;pointer-events:none}
+.tick p{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tick .q{color:rgba(230,237,243,.62)}
+.tick .r{color:rgba(110,231,183,.75)}
+.tick i{display:inline-block;width:.6em;height:1em;vertical-align:-2px;background:rgba(110,231,183,.6);animation:tcur 1s steps(1) infinite}
+@keyframes tcur{50%{opacity:0}}
+.rig:not(.open):not(.on):not(.booting) .scr{justify-content:flex-end;padding-bottom:16px}
+.rig.open .tick,.rig.on .tick,.rig.booting .tick{display:none}
+@media (max-width:600px){.tick{padding:8px 10px 0}.tick p:nth-child(2){display:none}.rig:not(.open):not(.on):not(.booting) .scr{padding-bottom:8px;gap:2px}}
+/* projects: how the systems and the AI fit together */
+.phead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:center;margin-bottom:26px}
+.phead .sh{margin:0}
+.phead .sh p{margin-top:8px;color:var(--muted)}
+.sysflow{display:block;width:100%;height:auto}
+.sysflow .nd{fill:var(--card);stroke:var(--line2);stroke-width:1.5}
+.sysflow .ai{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+.sysflow text{fill:var(--ink);font:600 17px var(--sans)}
+.sysflow .sfs{fill:var(--muted);font:500 14px var(--mono)}
+.sysflow .wire{fill:none;stroke:var(--line2);stroke-width:1.5;stroke-dasharray:4 5}
+.sysflow .pk{fill:var(--accent)}
+.sysflow .pk.back{fill:var(--info)}
+@media (prefers-reduced-motion:reduce){.sysflow .pk{display:none}.tick i{animation:none}}
+@media (max-width:1000px){.phead{grid-template-columns:minmax(0,1fr);gap:18px}}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pcard{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.pcard img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;background:var(--sunken);border-bottom:1px solid var(--line)}
+.pcb{display:flex;flex-direction:column;gap:4px;padding:14px 16px 16px;flex:1}
+.pcb h3{font-size:17px}
+.ptags{font-size:13px;color:var(--accent-text);font-weight:600}
+.pcb p{font-size:14.5px;color:var(--muted)}
+.pcb .btn{align-self:flex-start;margin-top:auto}
+.pcb p+.btn{margin-top:10px}
+@media (max-width:1000px){.pgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.pcb .btn{min-height:44px}}
+
+picture.later img{aspect-ratio:1024/640;background:var(--sunken)}
+html:not(.js) #openCase,html:not(.js) .pwrbtn{display:none}
+.rgrid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(300px,380px) 1fr;grid-template-areas:"intro scene" "tray scene";
+  column-gap:48px;align-items:start;padding-top:44px;padding-bottom:40px}
+.rintro{grid-area:intro}.scene{grid-area:scene}.tray{grid-area:tray}
+.reye{font:600 13px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.rig h1{font-size:clamp(36px,4.4vw,52px);letter-spacing:-.03em;margin-top:10px}
+.rlead{font-size:19px;font-weight:600;margin-top:10px}
+.rsub{color:var(--muted);margin-top:10px}
+.racts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.racts .btn{min-height:44px}
+.rlinks{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px}
+.rlinks{gap:0 14px}
+@media (pointer:fine){.rlinks a{min-height:32px}}
+@media (max-width:600px){.rlinks{display:grid;grid-template-columns:1fr 1fr}}
+.rlinks a{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:var(--muted);font-size:14.5px;font-weight:550;text-decoration:none}
+.rlinks a:hover{color:var(--ink)}
+.rlinks svg{width:16px;height:16px}
+.rstat{font:13px/1.5 var(--mono);color:var(--muted);margin-top:8px}
+.rstat::before{content:"● ";color:#36475a}
+.rig.open .rstat::before{color:var(--accent)}
+/* the desk: monitor and case stand on it */
+.scene{position:relative;isolation:isolate;display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:end;align-self:start;margin-top:24px;padding-bottom:34px}
+.scene::after{content:"";position:absolute;z-index:-1;left:-28px;right:-400px;bottom:0;height:64px;pointer-events:none;
+  background:linear-gradient(#17202a,#0c1117);border-top:1px solid #2a3a4a;border-radius:8px 0 0 8px;box-shadow:0 -18px 40px rgba(0,0,0,.35)}
+.scene svg{display:block;width:100%;height:auto}
+.mon,.case{position:relative}
+.mon{margin-bottom:8px}
+.scr{position:absolute;left:5%;top:6%;width:90%;height:64.5%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:6px;padding:12px;text-align:center;font:13px/1.45 var(--mono);color:#7d8b99;overflow:hidden}
+.scr .s1{font-size:15px;font-weight:700;letter-spacing:.12em;color:#c2cbd6}
+.rig.open .scr .s1{color:var(--accent)}
+.led{fill:#2a3441}
+.pwr{fill:#161d25;stroke:#334252;stroke-width:2}
+.slot{fill:#0c0e10;stroke:#3a4450;stroke-width:1.5;stroke-dasharray:4 3;transition:stroke .3s}
+.rig.open .slot{stroke:#6b7885}
+.slot.hint{stroke:var(--accent);stroke-dasharray:none;stroke-width:2.5;animation:slotp 1.2s ease-in-out infinite}
+@keyframes slotp{50%{fill:rgba(52,211,153,.22)}}
+.board{opacity:.55;transition:opacity .5s}
+.rig.open .board{opacity:1}
+.glass{transform-box:fill-box;transform-origin:left center;transition:transform .7s cubic-bezier(.6,0,.3,1),opacity .7s}
+.rig.open .glass{transform:translateX(70%) skewY(-4deg);opacity:0}
+.slab{position:absolute;transform:translate(-50%,-50%);font:600 13px/1 var(--mono);color:var(--ink);background:rgba(16,17,19,.86);
+  border:1px solid var(--line2);border-radius:5px;padding:4px 6px;opacity:0;transition:opacity .4s .3s;pointer-events:none}
+.rig.open .slab{opacity:1}
+/* parts tray */
+.tray{min-width:0;margin-top:26px;padding:16px;border-radius:var(--r-lg);background:rgba(29,28,27,.86);border:1px solid var(--line);animation:trayin .45s ease both}
+@keyframes trayin{from{opacity:0;transform:translateY(10px)}}
+.tray h2{font:700 13px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.tray p{font-size:14px;color:var(--muted);margin-top:2px}
+.tray ul{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tray li:last-child{grid-column:1/-1}
+.part{width:100%;display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;
+  min-height:56px;padding:8px 10px;border:1px solid var(--line2);border-radius:var(--r);background:#161514;color:var(--ink);font:inherit;cursor:pointer}
+.part svg{grid-row:1/3;width:40px;height:28px}
+.part b{font-size:14.5px;line-height:1.25}
+.part span{font-size:13px;color:var(--muted);line-height:1.3}
+.part:hover{background:var(--hover)}
+.part:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(52,211,153,.4);border-color:var(--accent)}
+.part[aria-pressed="true"]{border-color:var(--accent);background:#0e2a21}
+@media (max-width:1000px){.rgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "scene" "tray"}.scene{margin-top:28px;max-width:720px;width:100%}.scene::after{left:-28px;right:-28px;border-radius:0}}
+@media (max-width:600px){
+  .rgrid{padding-top:28px;padding-bottom:28px}
+  .rig h1{font-size:38px}
+  .racts .btn{width:100%}
+  .scene{grid-template-columns:1fr;gap:18px;justify-items:center;padding-bottom:24px}
+  .scene::after{height:48px}
+  .mon{width:88%;max-width:320px}.case{width:66%;max-width:250px}
+  .slab{display:none}
+  .tray{padding:14px 12px}
+  .part{grid-template-columns:30px 1fr;column-gap:8px;padding:8px}
+  .part svg{width:30px;height:21px}
+}
+/* stage 2: parts going in */
+.lever{fill:#7d8b99;transform-box:fill-box;transform-origin:50% 100%;transform:rotate(26deg);transition:transform .35s .35s}
+.has-cpu .lever{transform:none}
+.inst{visibility:hidden;opacity:0}
+.rig.has-cpu .slot[data-slot="cpu"],.rig.has-ram .slot[data-slot="ram"],.rig.has-gpu .slot[data-slot="gpu"],.rig.has-m2 .slot[data-slot="m2"],.rig.has-psu .slot[data-slot="psu"]{stroke:transparent}
+.rig .inst.on{visibility:visible;opacity:1}
+.rgb{fill:#2a3441}
+.cable{fill:none;stroke:#1a1918;stroke-width:7;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.has-psu .cable{stroke-dashoffset:0;transition:stroke-dashoffset 1s .45s ease-in-out}
+.inst.on[data-inst="cpu"]{animation:in-cpu .45s cubic-bezier(.3,1.4,.5,1)}
+.inst.on[data-inst="ram"]>g{animation:in-ram .5s cubic-bezier(.3,1.3,.5,1) both}
+.inst.on[data-inst="ram"]>g+g{animation-delay:.12s}
+.inst.on[data-inst="gpu"]{animation:in-gpu .55s cubic-bezier(.3,1.2,.5,1)}
+.inst.on[data-inst="m2"]{animation:in-m2 .45s ease-out}
+.inst.on[data-inst="psu"]{animation:in-psu .5s ease-out}
+.fan{transform-box:fill-box;transform-origin:center}
+.inst.on .fan{animation:spinup 1.8s .4s cubic-bezier(.2,.6,.4,1)}
+@keyframes in-cpu{from{transform:translateY(-36px);opacity:0}}
+@keyframes in-ram{from{transform:translateY(-80px);opacity:0}}
+@keyframes in-gpu{from{transform:translateX(70px);opacity:0}}
+@keyframes in-m2{from{transform:translateX(60px);opacity:0}}
+@keyframes in-psu{from{transform:translateX(-70px);opacity:0}}
+@keyframes spinup{to{transform:rotate(1080deg)}}
+.case.over svg{filter:drop-shadow(0 0 14px rgba(52,211,153,.55))}
+.rig.ready .pwr{stroke:var(--accent);animation:pwrp 1.4s ease-in-out infinite}
+@keyframes pwrp{50%{fill:rgba(52,211,153,.45)}}
+.slab.done{opacity:0 !important}
+.thead{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.pcount{font:600 13px/1.4 var(--mono);color:var(--muted)}
+.prog{height:6px;border-radius:3px;background:#1c242e;margin:8px 0 6px;overflow:hidden}
+.prog span{display:block;height:100%;width:0;background:var(--accent);border-radius:3px;transition:width .4s ease}
+.tray .ph{display:none}
+.part{user-select:none;-webkit-user-select:none;touch-action:manipulation;position:relative}
+.part.done{opacity:.55;border-style:dashed;cursor:default}
+.part.done::after{content:"✓";position:absolute;right:8px;top:6px;font:700 14px/1 var(--mono);color:#7ccb92}
+.tfoot{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tfoot .btn{min-height:40px}
+.ghost-part{position:fixed;left:0;top:0;z-index:60;pointer-events:none;display:flex;align-items:center;gap:8px;padding:8px 12px;
+  border:1px solid #34d399;border-radius:10px;background:#11161d;color:#e6edf3;font:600 14px/1.2 system-ui,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.ghost-part svg{width:40px;height:28px}
+.ghost-part.back{transition:transform .25s ease,opacity .25s;opacity:0}
+@media (max-width:600px){
+  .tray .dk{display:none}.tray .ph{display:inline}
+  .tray{position:sticky;bottom:8px;z-index:5;margin-top:18px;background:rgba(22,21,20,.96);backdrop-filter:blur(8px);box-shadow:0 -8px 24px rgba(0,0,0,.45)}
+  .tray>p{display:none}
+  .tray ul{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;padding-bottom:2px;scrollbar-width:none}
+  .tray ul::-webkit-scrollbar{display:none}
+  .tray li{flex:0 0 132px;scroll-snap-align:start}
+  .part{min-height:52px}
+  .tfoot{margin-top:8px}.tfoot .btn{min-height:44px;flex:1}
+  .mon{width:74%;max-width:280px}
+}
+/* stage 3: the big display. Always dark, like the workbench. */
+.scr .scrbtn{margin-top:4px;min-height:36px;padding:0 14px;border:1px solid #34d399;border-radius:8px;background:rgba(52,211,153,.12);color:#6ee7b7;font:600 13px/1 var(--mono);cursor:pointer}
+.scr .scrbtn:hover{background:rgba(52,211,153,.25)}
+.part.done{opacity:1;border-style:solid;cursor:pointer}
+dialog.disp{--card:#11161d;--ink:#e6edf3;--muted:#9aa8b6;--line:#243040;--line2:#36475a;--hover:#151b23;--accent:#34d399;--accent-h:#6ee7b7;--accent-ink:#04130c;
+  --mono:ui-monospace,"JetBrains Mono","Cascadia Code",Menlo,Consolas,monospace;color-scheme:dark;
+  width:min(1000px,calc(100% - 32px));max-width:none;height:min(780px,calc(100% - 32px));max-height:none;padding:0;border:10px solid #10151b;border-radius:16px;
+  background:#0d0e10;color:var(--ink);box-shadow:0 0 0 1px #2a3441,0 30px 80px rgba(0,0,0,.6)}
+dialog.disp[open]{display:flex;flex-direction:column;animation:dispin .3s ease-out}
+@keyframes dispin{from{opacity:0;transform:scale(.96)}}
+dialog.disp::backdrop{background:rgba(8,8,9,.78)}
+.xbar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);font:600 13px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.xbar b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xbar .btn{min-height:40px}
+.xled{width:9px;height:9px;border-radius:50%;background:#7ccb92;box-shadow:0 0 8px #7ccb92;flex:none}
+.xtabs{display:flex;gap:6px;padding:10px 14px 0;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.xtabs::-webkit-scrollbar{display:none}
+.xtabs button{flex:none;min-height:42px;padding:0 14px;border:1px solid transparent;border-bottom:0;border-radius:8px 8px 0 0;background:none;color:var(--muted);font:600 14px/1 system-ui,sans-serif;cursor:pointer}
+.xtabs button:hover{color:var(--ink)}
+.xtabs button[aria-current="true"]{background:#17181b;border-color:var(--line);color:var(--ink);box-shadow:inset 0 2px 0 var(--accent)}
+.xbody{flex:1;overflow:auto;padding:24px 26px 30px;background:#17181b;outline:none}
+.xbody h3{font-size:24px;letter-spacing:-.02em}
+.xbody h4{font-size:16px}
+.xbody .dk2{font:600 13px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.xbody .dl{color:var(--muted);margin-top:6px}
+.xbody .dp{margin-top:12px;max-width:68ch}
+.dacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.dacts .btn{min-height:44px}
+.xfoot{display:flex;justify-content:space-between;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:#0d0e10}
+.xfoot .btn{min-height:44px}
+.xfoot .btn:only-child{margin-left:auto}
+/* CPU: spec sheet */
+.spec{display:grid;grid-template-columns:max-content 1fr;gap:0;margin:18px 0 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;max-width:720px}
+.spec dt,.spec dd{margin:0;padding:10px 14px;border-top:1px solid var(--line)}
+.spec dt:first-of-type,.spec dd:first-of-type{border-top:0}
+.spec dt{font:600 13px/1.5 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;background:#131416}
+/* RAM: sticks */
+.sticks{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.stick{position:relative;padding:14px 16px 14px 22px;border:1px solid var(--line);border-radius:8px;background:#1b1d21}
+.stick::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;border-radius:8px 0 0 8px;background:#2f5f8a}
+.stick.edu::before{background:#6b5a2e}
+.stick .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px}
+.stick .slotn{font:600 13px/1.4 var(--mono);color:var(--muted)}
+.stick .when{font:13px/1.4 var(--mono);color:var(--muted)}
+.stick .org{color:var(--muted);font-size:14.5px}
+.stick p{font-size:14.5px;margin-top:6px}
+.stick .now{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#22362a;color:#7ccb92;font:600 13px/1.5 var(--mono)}
+/* GPU: Ask Pylon */
+.qchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.qchips button{min-height:44px;padding:6px 14px;border:1px solid var(--line2);border-radius:999px;background:#1b1d21;color:var(--ink);font:500 14.5px/1.3 system-ui,sans-serif;cursor:pointer;text-align:left}
+.qchips button:hover{border-color:var(--accent)}
+.qchips button[aria-pressed="true"]{border-color:var(--accent);background:#0e2a21}
+.pchat{margin-top:16px;min-height:120px;padding:16px;border:1px solid var(--line);border-radius:10px;background:#111215}
+.pchat .q{margin-left:auto;max-width:80%;width:fit-content;padding:8px 12px;border-radius:12px 12px 2px 12px;background:#151b23;font-size:14.5px}
+.pchat .a{margin-top:12px;font-size:14.5px;display:grid;gap:10px}
+.pchat .a>*{animation:blk .35s ease both}
+@keyframes blk{from{opacity:0;transform:translateY(6px)}}
+.pchat .look{color:var(--muted)}
+.pchat .rtw{overflow-x:auto}
+.pchat table{border-collapse:collapse;font-size:13.5px;min-width:100%}
+.pchat th,.pchat td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.pchat th{color:var(--muted);font-weight:600}
+.pchat td.r{text-align:right;font-variant-numeric:tabular-nums}
+.pchat img{border-radius:8px;width:100%;height:auto;max-width:620px;background:#fff}
+.pchat ul{margin:0;padding-left:20px}
+.pchat .wait{color:var(--muted);font:13px/1.5 var(--mono)}
+.gkpi{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:18px 0 0;padding:0}
+.gkpi div{padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#1b1d21}
+.gkpi dt{font-size:13px;color:var(--muted)}
+.gkpi dd{margin:0;font:700 22px/1.3 var(--mono);color:var(--accent)}
+/* M.2: drives */
+.drives{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.drive{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#1b1d21}
+.drive img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;background:#fff;border-bottom:1px solid var(--line)}
+.drive .db{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.drive .dn{font:600 13px/1.4 var(--mono);color:var(--muted)}
+.drive .tags{font:13px/1.5 var(--mono);color:#6ee7b7}
+.drive p{font-size:14.5px}
+.drive .btn{align-self:flex-start;margin-top:auto;min-height:44px}
+.drive .db>.btn{margin-top:10px}
+/* PSU: rails */
+.rails{display:grid;gap:12px;margin-top:16px}
+.rail{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#1b1d21}
+.rail h4{display:flex;align-items:center;gap:8px;font:600 13px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.rail h4::before{content:"";width:22px;height:4px;border-radius:2px;background:var(--rc,#34d399)}
+.rail ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.rail li{padding:5px 10px;border-radius:6px;background:#26282d;font-size:14px}
+@media (max-width:760px){.gkpi{grid-template-columns:repeat(3,1fr)}.drives{grid-template-columns:1fr}}
+@media (max-width:600px){
+  dialog.disp{width:100%;height:100%;border-width:0;border-radius:0}
+  .xbody{padding:18px 16px 24px}
+  .spec{grid-template-columns:1fr}.spec dt{border-top:1px solid var(--line);padding-bottom:2px}.spec dd{border-top:0;padding-top:2px}
+  .gkpi{grid-template-columns:1fr 1fr}
+  .scr .scrbtn{min-height:44px}
+  .xfoot .btn{flex:1}
+}
+/* stage 4: power on, BIOS, benchmark, network */
+.pwrbtn{position:absolute;left:89.4%;top:84.6%;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid transparent;background:transparent;cursor:pointer}
+.pwrbtn:focus-visible{outline:none;border-color:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.35)}
+.pwrbtn::after{content:"Power";position:absolute;right:calc(100% + 4px);top:50%;transform:translateY(-50%);font:600 13px/1 var(--mono);color:#34d399;
+  background:rgba(16,17,19,.9);border:1px solid #34d399;border-radius:5px;padding:5px 7px;white-space:nowrap;animation:pwrtag 1.4s ease-in-out infinite}
+@keyframes pwrtag{50%{opacity:.55}}
+.scr .post{align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end;height:100%;overflow:hidden;text-align:left;color:#9fd8ae}
+.scr .post p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rig.on .led{fill:#7ccb92}
+.rig.on .pwr{fill:#7ccb92;stroke:#7ccb92;filter:drop-shadow(0 0 4px #7ccb92)}
+.rig.on .rgb{animation:rgb 6s linear infinite}
+@keyframes rgb{0%,100%{fill:#34d399}33%{fill:#8bb8e8}66%{fill:#7ccb92}}
+.rig.on .fan{animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rig.on .case svg{filter:drop-shadow(0 0 22px rgba(52,211,153,.25))}
+.rig.on .board>rect:first-child{stroke:#34d399;stroke-opacity:.45}
+.rig.on .scr .s1{color:#7ccb92}
+.rig.booting .case svg{animation:shake .12s linear 4}
+@keyframes shake{50%{transform:translateY(1px)}}
+dialog.disp.bios .xbody{background:#0f1d33;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px);background-size:100% 3px}
+.bhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin:-4px 0 14px;padding:8px 12px;border-radius:6px;background:#c9d6e0;color:#0f1d33;font:700 13px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.btw{overflow-x:auto;margin-top:14px}
+.btab{border-collapse:collapse;width:100%;max-width:860px;font-size:14.5px}
+.btab th,.btab td{padding:9px 10px;border-bottom:1px solid rgba(201,214,224,.18);text-align:left;vertical-align:top}
+.btab th{font:600 13px/1.6 var(--mono);color:#9fb6cc;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;width:1%}
+.btab td:last-child{width:1%;text-align:right}
+.btab .btn{min-height:36px;background:transparent}
+.bkeys{margin-top:14px;font:13px/1.6 var(--mono);color:#9fb6cc}
+kbd{display:inline-block;padding:1px 6px;border:1px solid #36475a;border-bottom-width:2px;border-radius:4px;font:600 13px/1.4 var(--mono);color:var(--ink)}
+.bench{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px;max-width:760px}
+.bench li{display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+.bench .bl{font-size:14.5px}
+.bench .bv{font:700 16px/1.3 var(--mono);color:var(--accent);text-align:right}
+.bench .bb{grid-column:1/-1;height:8px;border-radius:4px;background:#26282d;overflow:hidden}
+.bench .bb i{display:block;height:100%;width:var(--w);border-radius:4px;background:linear-gradient(90deg,#34d399,#e3a54a)}
+.bench.run .bb i{animation:bar .9s ease-out both}
+.bench.run li:nth-child(2) i{animation-delay:.26s}.bench.run li:nth-child(3) i{animation-delay:.52s}.bench.run li:nth-child(4) i{animation-delay:.78s}
+.bench.run li:nth-child(5) i{animation-delay:1.04s}.bench.run li:nth-child(6) i{animation-delay:1.3s}.bench.run li:nth-child(7) i{animation-delay:1.56s}
+@keyframes bar{from{width:0}}
+.bres{margin-top:14px;font:600 14px/1.5 var(--mono);color:#7ccb92;min-height:1.5em}
+.nbox{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:10px;background:#1b1d21}
+.nbox svg{width:160px;height:40px;flex:none}
+.nbox .nc{stroke:#2f5f8a;stroke-width:6;stroke-linecap:round;fill:none}
+.nbox .nplug{fill:#2f5f8a}
+.nbox .ncab{transition:transform .6s cubic-bezier(.5,0,.3,1.3)}
+.nbox.up .ncab{transform:translateX(-40px)}
+.nbox .lnk{fill:#2a3441;transition:fill .2s .6s}
+.nbox.up .lnk{fill:#7ccb92;animation:blinkl .5s steps(2) .7s 4}
+@keyframes blinkl{50%{fill:#2a3441}}
+.nstat{font:600 13px/1.5 var(--mono);color:var(--muted);flex:1;min-width:150px}
+.nbox.up .nstat{color:#7ccb92}
+.nbox .btn{min-height:44px}
+.cform{display:grid;gap:12px;max-width:560px;margin-top:16px}
+.cform label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.cform input,.cform textarea{font:15px/1.5 system-ui,sans-serif;padding:10px 12px;border:1px solid var(--line2);border-radius:8px;background:#111215;color:var(--ink);min-height:44px}
+.cform input:focus,.cform textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(52,211,153,.3)}
+.cform .btn{justify-self:start;min-height:44px}
+.cerr{font-size:14px;color:#6ee7b7;min-height:1.2em}
+.xbody .dp a{color:#6ee7b7}
+@media (max-width:600px){.pwrbtn::after{display:none}
+  .btab,.btab tbody{display:block}.btab tr{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;padding:10px 0;border-bottom:1px solid rgba(201,214,224,.18)}
+  .btab th,.btab td{display:block;padding:0;border:0;width:auto}.btab th{grid-column:1/-1}.btab td:last-child:empty{display:none}.btab .btn{min-height:44px}}
+.rlive{font:13px/1.5 var(--mono);color:#7ccb92;margin-top:2px}
+.rlive::before{content:"● "}
+.livebox{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:14px;padding:12px 14px;border:1px solid #2f5a3c;border-radius:10px;background:#162019}
+.livebox p{flex:1;min-width:220px;font-size:14.5px}
+.livebox .btn{min-height:44px}
+.ldot{width:9px;height:9px;border-radius:50%;background:#7ccb92;box-shadow:0 0 8px #7ccb92;flex:none;display:inline-block}
+.svch{margin-top:20px}
+.svcs{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;max-width:520px}
+.svcs li{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#1b1d21;font-size:14.5px}
+.svcs b{margin-left:auto;font:600 13px/1.4 var(--mono);color:#7ccb92}
+.svcs li.down .ldot{background:#36475a;box-shadow:none}.svcs li.down b{color:var(--muted)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.csent{padding:14px;border-radius:10px;background:#22362a;color:#7ccb92;font-weight:600}
+@media (prefers-reduced-motion:reduce){.rig.open .glass{transform:none;opacity:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -629,10 +990,9 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
   <div class="wrap">
     <a class="brand" href="#top"><span class="mark">IH</span>Idham Hakim<small>AI integration</small></a>
     <nav aria-label="Sections">
-      <a href="#build">What I build</a>
-      <a href="#project">Project</a>
-      <a href="#fit">For you</a>
-      <a href="#work">Other work</a>
+      <a href="#rig">Build my PC</a>
+      <a href="#projects">Projects</a>
+      <a href="#project">Pylon AI</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
@@ -643,35 +1003,113 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
   </div>
 </header>
 
+<canvas class="circuit page" id="pageBoard" aria-hidden="true"></canvas>
 <main id="top" tabindex="-1">
-<!-- object header -->
-<div class="obj">
-  <div class="wrap">
-    <div class="objgrid">
-      <div>
-        <div class="crumb">Portfolio · <b>AI Solution Executive</b></div>
-        <h1>Idham Hakim</h1>
-        <div class="who"><span><svg><use href="#i-pin"/></svg>Kuala Lumpur, Malaysia</span><span><svg><use href="#i-plug"/></svg>AI for ERP, databases, spreadsheets, email and documents</span></div>
-        <p class="lead">I put AI models to work inside the systems a business already runs on. People ask in plain language and get answers they can trust, and routine work gets done automatically.</p>
-        <div class="acts">
-          <a class="btn pri" href="#try">Try the AI live <svg><use href="#i-arrow"/></svg></a>
-          <a class="btn" href="#project">See the project <svg><use href="#i-down"/></svg></a>
-        </div>
-        <div class="links">
-          <a href="mailto:idhamproaqw98@gmail.com"><svg><use href="#i-mail"/></svg>Email me</a>
-          <a href="assets/Resume_Idham_Hakim.pdf" download="Resume_Idham_Hakim.pdf"><svg><use href="#i-cv"/></svg>Résumé (PDF)</a>
-          <a href="https://github.com/ezzzy01"><svg><use href="#i-gh"/></svg>GitHub</a>
-          <a href="https://www.linkedin.com/in/idham-hakim-29b676270"><svg><use href="#i-in"/></svg>LinkedIn</a>
-        </div>
+<!-- Build my PC: the workbench (the plain view starts at #plain) -->
+<div class="rig" id="rig" role="region" aria-label="Build my PC">
+  <canvas class="circuit" id="rigBoard" aria-hidden="true"></canvas>
+  <div class="wrap rgrid">
+    <div class="rintro">
+      <div class="reye">Portfolio · Build my PC</div>
+      <h1>Idham Hakim</h1>
+      <p class="rlead">I build AI that works inside business systems.</p>
+      <p class="rsub">This page is a PC on my workbench. Open it up and put the parts in: each part shows you a piece of my work. In a hurry? Skip straight to everything.</p>
+      <div class="racts">
+        <button class="btn pri" id="openCase" type="button" aria-expanded="false" aria-controls="tray">Open the side panel</button>
+        <a class="btn" href="#plain" id="skipBuild">Skip the build, show me everything <svg><use href="#i-down"/></svg></a>
       </div>
-      <div>
-        <div class="frame">
-          <div class="bar"><i></i><i></i><i></i><span>Pylon AI · asking for a chart</span></div>
-          <picture><source media="(max-width:600px)" srcset="assets/img/hero-phone.webp" width="1162" height="1402"><img src="assets/img/demo-ask.webp" width="1024" height="640" fetchpriority="high" decoding="async" alt="Pylon AI: a question about monthly sales is typed in, and the AI answers with a chart and a short summary."></picture>
-        </div>
-        <p class="cap"><span class="dk">Featured project: Pylon AI, an assistant for SAP Business One (live recording, public demo data)</span><span class="ph">Featured project: Pylon AI on a phone (public demo data)</span></p>
+      <div class="rlinks">
+        <a href="mailto:idhamproaqw98@gmail.com"><svg><use href="#i-mail"/></svg>Email me</a>
+        <a href="assets/Resume_Idham_Hakim.pdf" download="Resume_Idham_Hakim.pdf"><svg><use href="#i-cv"/></svg aria-label="Résumé (PDF)">Résumé</a>
+        <a href="https://github.com/ezzzy01"><svg><use href="#i-gh"/></svg>GitHub</a>
+        <a href="https://www.linkedin.com/in/idham-hakim-29b676270"><svg><use href="#i-in"/></svg>LinkedIn</a>
+      </div>
+      <p class="rstat" id="rstat" aria-live="polite">The PC is switched off.</p>
+      <p class="rlive" id="rlive" hidden></p>
+    </div>
+
+    <div class="scene">
+      <div class="mon">
+        <svg viewBox="0 0 480 400" aria-hidden="true">
+          <rect x="222" y="296" width="36" height="62" fill="#1a212a"/>
+          <rect x="140" y="350" width="200" height="16" rx="8" fill="#1f2833"/>
+          <rect x="10" y="10" width="460" height="292" rx="14" fill="#10151b" stroke="#2a3441" stroke-width="2"/>
+          <rect x="24" y="24" width="432" height="258" rx="4" fill="#0a0b0d"/>
+          <circle class="led" cx="446" cy="293" r="3"/>
+        </svg>
+        <div class="tick" id="tick" aria-hidden="true"></div>
+        <div class="scr" id="scr"><p class="s1">NO SIGNAL</p><p>Build the PC to boot it up</p></div>
+      </div>
+      <div class="case">
+        <svg viewBox="0 0 360 520" aria-hidden="true">
+          <defs>
+            <pattern id="pins" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#3a4450"/></pattern>
+            <linearGradient id="glassg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9c2d6" stop-opacity=".16"/><stop offset="1" stop-color="#a9c2d6" stop-opacity=".07"/></linearGradient>
+          </defs>
+          <rect x="30" y="510" width="40" height="8" rx="3" fill="#1a212a"/><rect x="290" y="510" width="40" height="8" rx="3" fill="#1a212a"/>
+          <rect x="8" y="8" width="344" height="504" rx="18" fill="#11161d" stroke="#2a3441" stroke-width="2"/>
+          <rect x="22" y="22" width="316" height="476" rx="10" fill="#0f1012"/>
+          <g class="board">
+            <rect x="40" y="40" width="252" height="310" rx="6" fill="#161c22" stroke="#243039"/>
+            <path d="M70 330V230M120 60h60M250 160v80h-30M60 180h40v-40M150 330v-20h90M270 60v60" stroke="#22303a" stroke-width="2" fill="none"/>
+            <rect x="40" y="40" width="26" height="96" rx="2" fill="#262c33"/>
+            <rect x="232" y="246" width="46" height="46" rx="5" fill="#20262d" stroke="#2c353e"/>
+            <rect class="slot" data-slot="cpu" x="104" y="76" width="76" height="76" rx="5"/>
+            <rect x="112" y="84" width="60" height="60" fill="url(#pins)"/>
+            <rect class="lever" x="184" y="84" width="4" height="62" rx="2"/>
+            <rect class="slot" data-slot="ram" x="204" y="60" width="10" height="124" rx="2"/>
+            <rect class="slot" data-slot="ram" x="222" y="60" width="10" height="124" rx="2"/>
+            <rect class="slot" data-slot="gpu" x="66" y="204" width="206" height="11" rx="2"/>
+            <rect class="slot" data-slot="m2" x="84" y="248" width="128" height="14" rx="3"/>
+            <rect class="slot" data-slot="m2" x="84" y="292" width="128" height="14" rx="3"/>
+          </g>
+          <rect x="306" y="60" width="12" height="44" rx="5" fill="#08090a"/><rect x="306" y="150" width="12" height="44" rx="5" fill="#08090a"/><rect x="306" y="240" width="12" height="44" rx="5" fill="#08090a"/>
+          <rect x="22" y="374" width="316" height="124" fill="#141517"/>
+          <rect class="slot" data-slot="psu" x="40" y="394" width="184" height="88" rx="6"/>
+          <path class="cable" pathLength="1" d="M206 394C206 362 300 366 300 318V164C300 152 294 150 284 150"/>
+          <path class="cable" pathLength="1" d="M58 394C58 370 30 362 30 320V64C30 52 40 48 74 48"/>
+          <g class="inst" data-inst="psu"><rect x="40" y="394" width="184" height="88" rx="6" fill="#1b222b" stroke="#36475a" stroke-width="1.5"/><circle cx="96" cy="438" r="28" fill="#10151b" stroke="#36475a"/><path d="M68 438h56M96 410v56M76 418l40 40M116 418l-40 40" stroke="#2a3441" stroke-width="2"/><rect x="146" y="414" width="62" height="10" rx="2" fill="#34d399" opacity=".85"/><rect x="146" y="432" width="44" height="6" rx="2" fill="#36475a"/><rect x="146" y="446" width="52" height="6" rx="2" fill="#36475a"/></g>
+          <g class="inst" data-inst="cpu"><rect x="110" y="82" width="64" height="64" rx="4" fill="#8b95a1"/><rect x="118" y="90" width="48" height="48" rx="3" fill="#c9d1da"/><path d="M126 108h32M126 116h24M126 124h28" stroke="#98a3af" stroke-width="2"/></g>
+          <g class="inst" data-inst="ram"><g><rect x="201" y="56" width="16" height="132" rx="2" fill="#2f5f8a"/><rect class="rgb" x="201" y="56" width="16" height="10" rx="2"/><path d="M204 80h10v14h-10zM204 104h10v14h-10zM204 128h10v14h-10zM204 152h10v14h-10z" fill="#1b2a3a"/></g><g><rect x="219" y="56" width="16" height="132" rx="2" fill="#2f5f8a"/><rect class="rgb" x="219" y="56" width="16" height="10" rx="2"/><path d="M222 80h10v14h-10zM222 104h10v14h-10zM222 128h10v14h-10zM222 152h10v14h-10z" fill="#1b2a3a"/></g></g>
+          <g class="inst" data-inst="m2"><rect x="84" y="247" width="128" height="16" rx="3" fill="#2a4a33"/><rect x="96" y="249" width="96" height="12" rx="2" fill="#2a3441"/><rect x="84" y="291" width="128" height="16" rx="3" fill="#2a4a33"/><rect x="96" y="293" width="96" height="12" rx="2" fill="#2a3441"/></g>
+          <g class="inst" data-inst="gpu"><rect x="50" y="197" width="248" height="42" rx="5" fill="#161d25" stroke="#334252" stroke-width="1.5"/><rect class="rgb" x="56" y="199" width="236" height="4" rx="2"/><g class="fan"><circle cx="122" cy="220" r="14" fill="#0b0f14" stroke="#36475a"/><path d="M122 207v26M109 220h26M113 211l18 18M131 211l-18 18" stroke="#2a3441" stroke-width="2.5"/></g><g class="fan"><circle cx="212" cy="220" r="14" fill="#0b0f14" stroke="#36475a"/><path d="M212 207v26M199 220h26M203 211l18 18M221 211l-18 18" stroke="#2a3441" stroke-width="2.5"/></g><rect x="66" y="239" width="90" height="4" fill="#b8922e"/></g>
+          <circle class="pwr" cx="322" cy="440" r="9"/>
+          <g class="glass">
+            <rect x="8" y="8" width="344" height="504" rx="18" fill="url(#glassg)" stroke="#c9d6e0" stroke-opacity=".22" stroke-width="2"/>
+            <path d="M60 8h70L20 300V160Z" fill="#fff" opacity=".05"/>
+            <circle cx="30" cy="30" r="5" fill="#36475a"/><circle cx="330" cy="30" r="5" fill="#36475a"/><circle cx="30" cy="490" r="5" fill="#36475a"/><circle cx="330" cy="490" r="5" fill="#36475a"/>
+          </g>
+        </svg>
+        <span class="slab" aria-hidden="true" style="left:39.4%;top:21.9%">CPU</span>
+        <span class="slab" aria-hidden="true" style="left:61.4%;top:7%">RAM</span>
+        <span class="slab" aria-hidden="true" style="left:47%;top:36.4%">GPU</span>
+        <span class="slab" aria-hidden="true" style="left:41%;top:61%">M.2</span>
+        <span class="slab" aria-hidden="true" style="left:34%;top:83.5%">PSU</span>
+        <button class="pwrbtn" id="pwrBtn" type="button" aria-label="Press the power button to boot the PC" hidden></button>
       </div>
     </div>
+
+    <div class="tray" id="tray" hidden>
+      <div class="thead"><h2>Parts tray</h2><span class="pcount" id="pcount">0 of 5 in</span></div>
+      <div class="prog" aria-hidden="true"><span id="pbar"></span></div>
+      <p><span class="dk">Click a part to put it in, or drag it into the case. Click it again to open it.</span><span class="ph">Tap a part to put it in, then tap it again to open it.</span></p>
+      <ul>
+        <li><button class="part" type="button" data-part="cpu"><svg viewBox="0 0 40 28"><rect x="10" y="4" width="20" height="20" rx="2" fill="#2a3441" stroke="#7d8b99"/><rect x="15" y="9" width="10" height="10" fill="#c2cbd6"/></svg><b>CPU</b><span>About me</span></button></li>
+        <li><button class="part" type="button" data-part="ram"><svg viewBox="0 0 40 28"><rect x="2" y="8" width="36" height="12" rx="1.5" fill="#2f5f8a"/><path d="M6 11h4v6H6zM13 11h4v6h-4zM20 11h4v6h-4zM27 11h4v6h-4z" fill="#10151b"/></svg><b>RAM</b><span>Experience</span></button></li>
+        <li><button class="part" type="button" data-part="gpu"><svg viewBox="0 0 40 28"><rect x="2" y="5" width="36" height="16" rx="2" fill="#2a3441"/><circle cx="13" cy="13" r="6" fill="#10151b" stroke="#34d399"/><circle cx="27" cy="13" r="6" fill="#10151b" stroke="#34d399"/><rect x="6" y="21" width="20" height="3" fill="#b8922e"/></svg><b>GPU</b><span>AI work</span></button></li>
+        <li><button class="part" type="button" data-part="m2"><svg viewBox="0 0 40 28"><rect x="3" y="10" width="34" height="8" rx="1.5" fill="#2a4a33"/><rect x="9" y="11.5" width="9" height="5" fill="#10151b"/><rect x="21" y="11.5" width="7" height="5" fill="#10151b"/></svg><b>M.2 drives</b><span>Projects</span></button></li>
+        <li><button class="part" type="button" data-part="psu"><svg viewBox="0 0 40 28"><rect x="5" y="4" width="30" height="20" rx="2" fill="#2a3441" stroke="#7d8b99"/><circle cx="20" cy="14" r="6" fill="none" stroke="#c2cbd6"/><path d="M14 14h12M20 8v12" stroke="#7d8b99"/></svg><b>Power supply</b><span>Skills</span></button></li>
+      </ul>
+      <div class="tfoot"><button class="btn sm" id="instAll" type="button">Put them all in for me</button><button class="btn sm pri" id="powerOn" type="button" hidden>Press the power button</button><button class="btn sm pri" id="openBios" type="button" hidden>Open the BIOS</button><button class="btn sm ghost" id="instReset" type="button" hidden>Start over</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- plain view: everything at a glance (short on purpose; details open from the project cards) -->
+<div class="obj" id="plain" tabindex="-1">
+  <div class="wrap">
+    <div class="eyebrow">Everything at a glance</div>
+    <h2 class="oname">My work in numbers</h2>
     <dl class="kpis">
       <div class="kpi"><dt>AI tools</dt><dd><span class="v">55</span><span class="s">each checked against the person's role</span></dd></div>
       <div class="kpi"><dt>One-click reports</dt><dd><span class="v">12</span><span class="s">from sales forecast to who owes us</span></dd></div>
@@ -680,46 +1118,36 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
       <div class="kpi"><dt>Roles</dt><dd><span class="v">5</span><span class="s">from sales to warehouse, each sees only its own areas</span></dd></div>
     </dl>
     <p class="kpinote">Figures from Pylon AI, my featured project, built and run by me.</p>
+    <div class="acts" style="margin-top:18px">
+      <a class="btn pri" href="#try">Try the AI live <svg><use href="#i-arrow"/></svg></a>
+      <a class="btn" href="#projects">See the projects <svg><use href="#i-down"/></svg></a>
+    </div>
   </div>
 </div>
 
-<!-- what I build -->
-<section id="build">
+<!-- projects: one card each; Details opens the full write-up -->
+<section id="projects">
   <div class="wrap">
-    <div class="sh">
-      <div class="eyebrow">What I build</div>
-      <h2>AI that fits the way a business already works</h2>
-      <p>Not a chatbot bolted on the side: AI connected to the real data and tools, with the checks a company needs before it trusts the answers.</p>
+    <div class="phead">
+      <div class="sh"><div class="eyebrow">Projects</div><h2>What I've built</h2>
+        <p>Most of my work connects AI to the systems a business already has. It reads them read-only, checks every figure, and answers in plain language.</p></div>
+      <svg class="sysflow" viewBox="0 0 640 250" role="img" aria-label="How my AI work fits together: it reads SAP Business One, SQL databases, Excel files and Outlook email (read-only), checks the figures, and answers with a table, chart, Excel report or email draft."><path class="wire" id="sw0" d="M190 50 C 240 50, 240 120, 268 120"/><path class="wire" id="sw1" d="M190 105 C 240 105, 240 120, 268 120"/><path class="wire" id="sw2" d="M190 160 C 240 160, 240 120, 268 120"/><path class="wire" id="sw3" d="M190 215 C 240 215, 240 120, 268 120"/><path class="wire" id="swo" d="M412 120 H 470"/><rect class="nd" x="10" y="30" width="180" height="40" rx="9"/><text x="24" y="56">SAP Business One</text><rect class="nd" x="10" y="85" width="180" height="40" rx="9"/><text x="24" y="111">SQL database</text><rect class="nd" x="10" y="140" width="180" height="40" rx="9"/><text x="24" y="166">Excel files</text><rect class="nd" x="10" y="195" width="180" height="40" rx="9"/><text x="24" y="221">Outlook email</text><rect class="ai" x="268" y="78" width="144" height="84" rx="12"/><text x="340" y="114" text-anchor="middle">Local AI</text><text class="sfs" x="340" y="140" text-anchor="middle">checks figures</text><rect class="nd" x="470" y="58" width="160" height="124" rx="12"/><text x="486" y="88">The answer</text><text class="sfs" x="486" y="116">table · chart</text><text class="sfs" x="486" y="140">Excel report</text><text class="sfs" x="486" y="164">email draft</text><circle class="pk" r="4"><animateMotion dur="2.4s" begin="0.0s" repeatCount="indefinite"><mpath href="#sw0"/></animateMotion></circle><circle class="pk" r="4"><animateMotion dur="2.4s" begin="0.6s" repeatCount="indefinite"><mpath href="#sw1"/></animateMotion></circle><circle class="pk" r="4"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#sw2"/></animateMotion></circle><circle class="pk" r="4"><animateMotion dur="2.4s" begin="1.8s" repeatCount="indefinite"><mpath href="#sw3"/></animateMotion></circle><circle class="pk" r="4"><animateMotion dur="1.2s" begin="1.2s" repeatCount="indefinite"><mpath href="#swo"/></animateMotion></circle></svg>
     </div>
-    <div class="grid3 swipe-m" aria-label="What I build">
-      <div class="card"><span class="ic"><svg><use href="#i-chat"/></svg></span><h3>Assistants on your own data</h3><p>Ask a database, ERP or set of spreadsheets in plain language and get exact figures, tables, charts or an Excel file back.</p></div>
-      <div class="card"><span class="ic"><svg><use href="#i-usercheck"/></svg></span><h3>AI that acts, with a person in charge</h3><p>The AI looks things up and prepares work; anything that changes data waits for a person to review and say yes.</p></div>
-      <div class="card"><span class="ic"><svg><use href="#i-server"/></svg></span><h3>Private and self-hosted</h3><p>Models that run on the company's own server, so sensitive data never leaves the building. Read-only access and roles by default.</p></div>
-      <div class="card"><span class="ic"><svg><use href="#i-clock"/></svg></span><h3>Automation and reports</h3><p>Scheduled data syncs, forecasts, alerts, PDF and Excel reports, and emails drafted for a person to send.</p></div>
-      <div class="card"><span class="ic"><svg><use href="#i-grid"/></svg></span><h3>Dashboards and internal tools</h3><p>Web pages and desktop apps people actually use, on a PC or a phone, in light or dark.</p></div>
-      <div class="card"><span class="ic"><svg><use href="#i-plug"/></svg></span><h3>Works with what you have</h3><p>SQL Server, MySQL, Snowflake, SAP Business One, Excel, Word, Outlook and web APIs.</p></div>
-    </div>
-    <div class="card ba" id="ba">
-      <div class="bahead">
-        <h3>Before and after</h3>
-        <div class="seg" role="tablist" aria-label="Compare">
-          <button type="button" role="tab" id="baB" aria-selected="true" aria-controls="baPane">Without AI</button>
-          <button type="button" role="tab" id="baA" aria-selected="false" aria-controls="baPane">With AI</button>
-        </div>
-      </div>
-      <div class="bapane" id="baPane" role="tabpanel" aria-live="polite"></div>
-    </div>
-    <div class="steps">
-      <div class="card"><span class="n">1</span><h3>Understand the need</h3><p>Which questions take too long to answer, and which work is repeated every day.</p></div>
-      <div class="card"><span class="n">2</span><h3>Connect AI to the data</h3><p>Safe, read-only access first, with tools the model can call and checks on every figure.</p></div>
-      <div class="card"><span class="n">3</span><h3>Ship and improve</h3><p>Put it in people's hands early, watch how it is used, and fix what gets in their way.</p></div>
+    <div class="pgrid swipe-m" aria-label="Projects">
+      <article class="card pcard"><img src="assets/img/02-answer-table-960.webp" alt="Pylon AI screenshot" loading="lazy" decoding="async" width="960" height="540"><div class="pcb"><h3>Pylon AI</h3><span class="ptags">SAP Business One · Local AI · In daily use</span><p>A self-hosted AI assistant for SAP Business One: ask in plain language, get exact figures, tables and charts.</p><a class="btn sm" href="#project">Details <svg><use href="#i-arrow"/></svg></a></div></article>
+      <article class="card pcard"><img src="assets/img/cc-dashboard-960.webp" alt="ClientConnect CRM screenshot" loading="lazy" decoding="async" width="960" height="540"><div class="pcb"><h3>ClientConnect CRM</h3><span class="ptags">Laravel 13 · MySQL · 144 tests</span><p>A CRM and helpdesk built as a one-week take-home: tickets, reports, three roles and a local AI helper.</p><a class="btn sm" href="#work" data-proj="pt-ri">Details <svg><use href="#i-arrow"/></svg></a></div></article>
+      <article class="card pcard"><img src="assets/img/dn-pcbuild-960.webp" alt="Darnoc IT E-Commerce screenshot" loading="lazy" decoding="async" width="960" height="540"><div class="pcb"><h3>Darnoc IT E-Commerce</h3><span class="ptags">PHP · MySQL · Final year</span><p>One store for customers, staff and admins: shop, build a PC, trade in old parts, get support.</p><a class="btn sm" href="#work" data-proj="pt-dn">Details <svg><use href="#i-arrow"/></svg></a></div></article>
+      <article class="card pcard"><img src="assets/img/qt-quotation-960.webp" alt="Quotation &amp; Mailer screenshot" loading="lazy" decoding="async" width="960" height="540"><div class="pcb"><h3>Quotation &amp; Mailer</h3><span class="ptags">Desktop app · At work</span><p>A year of SAP maintenance quotations in one run, sent through Outlook, with replies tracked.</p><a class="btn sm" href="#work" data-proj="pt-tfp">Details <svg><use href="#i-arrow"/></svg></a></div></article>
+      <article class="card pcard"><img src="assets/img/rc-home-960.webp" alt="Riing Catering screenshot" loading="lazy" decoding="async" width="960" height="540"><div class="pcb"><h3>Riing Catering</h3><span class="ptags">Website · Group project</span><p>A catering site with a photo menu and a free-quote form saved to MySQL.</p><a class="btn sm" href="#work" data-proj="pt-rc">Details <svg><use href="#i-arrow"/></svg></a></div></article>
+      <article class="card pcard"><img src="assets/img/zen-welcome.webp" alt="Zen Birthday screenshot" loading="lazy" decoding="async" width="960" height="540"><div class="pcb"><h3>Zen Birthday</h3><span class="ptags">Mobile app · Academic</span><p>Book a hall, pick a package, work out the payment and rate the service.</p><a class="btn sm" href="#work" data-proj="pt-zen">Details <svg><use href="#i-arrow"/></svg></a></div></article>
     </div>
   </div>
 </section>
 
 <!-- the project, as a record page -->
-<section class="alt" id="project">
+<section class="alt fold" id="project">
   <div class="wrap">
+    <div class="foldbar"><button type="button" class="btn sm" data-fold-back><svg><use href="#i-arrow"/></svg> Back to all projects</button><span class="foldnote">Full write-up: Pylon AI</span></div>
     <div class="sh">
       <div class="eyebrow">Featured project</div>
       <h2>An AI assistant for a company's ERP</h2>
@@ -903,44 +1331,14 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
   </div>
 </section>
 
-<!-- what could AI do for you -->
-<section id="fit">
-  <div class="wrap">
-    <div class="sh">
-      <div class="eyebrow">For your business</div>
-      <h2>What could AI do for you?</h2>
-      <p>Pick what you use and what you want. You'll get a sketch of what I'd build, based on what I've already built.</p>
-    </div>
-    <div class="fit">
-      <div class="card">
-        <h4 class="sub">1 · What do you use today?</h4>
-        <div class="opts" id="fitSys" role="group" aria-label="Systems you use">
-          <button type="button" class="opt" aria-pressed="false" data-k="excel">Excel or spreadsheets</button>
-          <button type="button" class="opt" aria-pressed="false" data-k="sql">A SQL database</button>
-          <button type="button" class="opt" aria-pressed="true" data-k="erp">An ERP (SAP B1 or similar)</button>
-          <button type="button" class="opt" aria-pressed="false" data-k="email">Outlook or email</button>
-          <button type="button" class="opt" aria-pressed="false" data-k="docs">PDFs and Word files</button>
-        </div>
-        <h4 class="sub" style="margin-top:22px">2 · What do you want?</h4>
-        <div class="opts" id="fitGoal" role="radiogroup" aria-label="What you want">
-          <button type="button" class="opt" role="radio" aria-checked="true" data-k="ask">Answers without waiting</button>
-          <button type="button" class="opt" role="radio" aria-checked="false" data-k="reports">Reports that build themselves</button>
-          <button type="button" class="opt" role="radio" aria-checked="false" data-k="alerts">Spot problems early</button>
-          <button type="button" class="opt" role="radio" aria-checked="false" data-k="drafts">Less typing and data entry</button>
-        </div>
-      </div>
-      <div class="fita card" id="fitOut" aria-live="polite"></div>
-    </div>
-  </div>
-</section>
-
 <!-- other work: each project opens as a record page, like Pylon AI -->
-<section class="alt" id="work">
+<section class="fold" id="work">
   <div class="wrap">
+    <div class="foldbar"><button type="button" class="btn sm" data-fold-back><svg><use href="#i-arrow"/></svg> Back to all projects</button><span class="foldnote">Full write-ups: my other projects</span></div>
     <div class="sh">
       <div class="eyebrow">Other work</div>
       <h2>More things I've built</h2>
-      <p>Pick a project. Each one opens like Pylon above: what it does, real screens where I can show them, and how it's built.</p>
+      <p>Pick a project: what it does, real screens where I can show them, and how it's built.</p>
     </div>
 
     <div class="psel" role="tablist" aria-label="Projects">
@@ -1423,7 +1821,7 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
 </section>
 
 <!-- experience -->
-<section id="experience">
+<section class="alt" id="experience">
   <div class="wrap">
     <div class="sh"><div class="eyebrow">Experience and education</div><h2>Where I've worked and studied</h2></div>
     <div class="grid2">
@@ -1447,12 +1845,12 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
 </section>
 
 <!-- skills -->
-<section class="alt" id="skills">
+<section id="skills">
   <div class="wrap">
     <div class="sh"><div class="eyebrow">Skills</div><h2>What I work with</h2></div>
     <div class="card skills">
       <div><h3>Languages</h3><div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Java</span><span class="tag">PHP</span><span class="tag">JavaScript</span><span class="tag">Dart</span></div></div>
-      <div><h3>Frameworks</h3><div class="tags"><span class="tag">FastAPI</span><span class="tag">pandas</span><span class="tag">Tkinter</span><span class="tag">Flutter</span></div></div>
+      <div><h3>Frameworks</h3><div class="tags"><span class="tag">Laravel</span><span class="tag">FastAPI</span><span class="tag">pandas</span><span class="tag">Tkinter</span><span class="tag">Flutter</span></div></div>
       <div><h3>Data &amp; ERP</h3><div class="tags"><span class="tag">SAP Business One</span><span class="tag">SQL Server</span><span class="tag">MySQL</span><span class="tag">Snowflake</span><span class="tag">Redshift</span><span class="tag">Talend</span><span class="tag">Tableau</span><span class="tag">UiPath</span></div></div>
       <div><h3>AI &amp; ops</h3><div class="tags"><span class="tag">AI assistants</span><span class="tag">LLM tool calling</span><span class="tag">Local LLMs (Ollama)</span><span class="tag">Prompt design</span><span class="tag">Linux</span><span class="tag">Docker</span><span class="tag">Caddy</span><span class="tag">systemd</span><span class="tag">Tailscale</span><span class="tag">Git</span></div></div>
     </div>
@@ -1482,11 +1880,10 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
 <dialog class="sheet" id="sheet" aria-label="Menu">
   <div class="shead"><span class="brand"><span class="mark">IH</span>Idham Hakim</span><button type="button" class="iconbtn" id="sheetX" aria-label="Close the menu"><svg><use href="#i-x"/></svg></button></div>
   <nav aria-label="Sections">
-    <a href="#build">What I build</a>
-    <a href="#project">Featured project</a>
+    <a href="#rig">Build my PC</a>
+    <a href="#projects">Projects</a>
+    <a href="#project">Pylon AI (featured project)</a>
     <a href="#try">Try the AI live</a>
-    <a href="#fit">What could AI do for you?</a>
-    <a href="#work">Other work</a>
     <a href="#experience">Experience and education</a>
     <a href="#skills">Skills</a>
     <a href="#contact">Contact</a>
@@ -1508,11 +1905,18 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
   <div class="kfoot"><span><kbd>↑</kbd><kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to choose</span></div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog class="disp" id="disp" aria-labelledby="dispT">
+  <div class="xbar"><span class="xled" aria-hidden="true"></span><b id="dispT">Display</b><button class="btn sm" id="dispX" type="button">Close</button></div>
+  <div class="xtabs" id="dispTabs" aria-label="Installed parts"></div>
+  <div class="xbody" id="dispB" tabindex="-1"></div>
+  <div class="xfoot" id="dispF"></div>
+</dialog>
 <dialog class="lb" id="lb" aria-label="Screenshot"><button type="button" aria-label="Close">×</button><img alt=""><p></p></dialog>
 <script>
 (function(){
   var root=document.documentElement, $=function(id){return document.getElementById(id)};
   var REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var API=/^(127\.0\.0\.1|localhost)$/.test(location.hostname)?'http://172.17.0.1:8095/portfolio-api':'https://archlinux.taila38d1a.ts.net:8443/portfolio-api';
   var EMAIL='idhamproaqw98@gmail.com', GUEST='https://archlinux.taila38d1a.ts.net:8443/portal/guest', TRY='https://archlinux.taila38d1a.ts.net:8443/sapb1/try';
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 
@@ -1520,7 +1924,7 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
   var tbtn=$('theme');
   function dark(){var t=root.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
   function paint(){var d=dark();tbtn.innerHTML='<svg><use href="#i-'+(d?'sun':'moon')+'"/></svg>';tbtn.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode')}
-  try{var s=localStorage.getItem('theme');if(s)root.setAttribute('data-theme',s)}catch(e){}
+  
   paint();
   tbtn.addEventListener('click',function(){var t=dark()?'light':'dark';root.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}paint()});
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paint);
@@ -1567,7 +1971,7 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
       rec.querySelectorAll('.chipsel').forEach(function(c){tabset(c,function(){swipeAll()})});
       rec.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(){var t=$(b.getAttribute('data-open'));if(t&&pick){pick(t);tl.scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'nearest'})}})})})}
   // a link to a part inside a tab (e.g. #try) opens that tab first
-  function reveal(id){var el=$(id);if(!el)return null;var tp=el.closest('.tp');
+  function reveal(id){var el=$(id);if(!el)return null;unfoldFor(id);var tp=el.closest('.tp');
     if(tp&&tp.hidden){var t=document.querySelector('[aria-controls="'+tp.id+'"]');if(t)pickProject(t)}return el}
   function go(id){var el=reveal(id);if(!el)return;var tp=el.closest('.tp');var target=tp?document.querySelector('.rec'):el;
     target.scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'start'})}
@@ -1580,19 +1984,6 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
   document.querySelectorAll('[data-zoom]').forEach(function(b){var im=b.querySelector('img');b.setAttribute('aria-label','Enlarge: '+im.alt);
     b.addEventListener('click',function(){li.src=im.getAttribute('src');li.alt=im.alt;lp.textContent=im.alt;lb.showModal()})});
   lb.addEventListener('click',function(e){if(e.target!==li)lb.close()});
-
-  // ---- before / after
-  (function(){
-    var P={b:['“Who owes us the most overdue money?”',['Ask the one person who knows how to run the ageing report','Wait until they have time','Export it to Excel','Sort, filter and total it by hand','Copy the result into an email or a slide'],'Hours or days','and already out of date when it arrives'],
-           a:['“Who owes us the most overdue money?”',['Type the question, on a PC or a phone','Get the names, amounts and a table back, checked against SAP','Ask for a chart or an Excel file if needed'],'About 15 seconds','with live figures from SAP']};
-    var pane=$('baPane'), bB=$('baB'), bA=$('baA');
-    function draw(k){var d=P[k];bB.setAttribute('aria-selected',k==='b');bA.setAttribute('aria-selected',k==='a');
-      pane.className='bapane'+(k==='a'?' after':'');
-      pane.innerHTML='<div><h4>'+d[0]+'</h4><ol>'+d[1].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol></div><div class="batime"><b>'+d[2]+'</b><span>'+d[3]+'</span></div>'}
-    bB.addEventListener('click',function(){draw('b')}); bA.addEventListener('click',function(){draw('a')});
-    bB.parentNode.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){bA.focus();draw('a')}else if(e.key==='ArrowLeft'){bB.focus();draw('b')}});
-    draw('b');
-  })();
 
   // ---- follow a question through the architecture
   (function(){
@@ -1656,30 +2047,6 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
   dbody.addEventListener('click',function(e){var b=e.target.closest('button.dchip');if(!b)return;var i=+b.getAttribute('data-i');dreset.hidden=false;
     statusP.then(function(){if(liveOK)showLive(REP[i].short);else showReplay(i)})});
 
-  // ---- what could AI do for you
-  var SYS={excel:['Excel and spreadsheets','reads your workbooks and files people upload, and gives figures back as tables, charts or a new Excel file'],
-    sql:['Your SQL database','connects with a read-only login; the AI calls safe, ready-made lookups instead of guessing queries'],
-    erp:['Your ERP','reads it read-only; anything that would create a document goes through the ERP’s own interface, only after a person says yes'],
-    email:['Outlook and email','prepares emails (reminders, orders, summaries) for a person to check and send'],
-    docs:['PDFs and Word files','reads them and pulls out the text and figures needed, so nobody retypes them']};
-  var GOAL={ask:['An assistant your team can ask','People ask in plain language, on a PC or a phone, and get exact figures, tables and charts in seconds, with every amount checked against the data.','Proven in Pylon AI: Ask in plain language, Business data.'],
-    reports:['Reports that build themselves','Scheduled reports (Excel or PDF), built every night or week from your data, with a short summary of what changed and what needs attention.','Proven in Pylon AI: Reports in one click, the management report pack.'],
-    alerts:['Problems spotted early','Daily checks that flag what needs action, such as late payments, low stock or unusual transactions, sent as alerts before they become problems.','Proven in Pylon AI: stock alerts and unusual-transaction checks.'],
-    drafts:['Less typing, fewer mistakes','The AI prepares documents and emails from your data and shows a preview; nothing is saved or sent until a person approves it.','Proven in Pylon AI: SAP drafts after a yes, payment reminder emails.']};
-  var fitSys=$('fitSys'), fitGoal=$('fitGoal'), fitOut=$('fitOut');
-  function drawFit(){
-    var sys=[].slice.call(fitSys.querySelectorAll('[aria-pressed="true"]')).map(function(b){return b.getAttribute('data-k')});
-    var G=GOAL[fitGoal.querySelector('[aria-checked="true"]').getAttribute('data-k')];
-    var items=sys.length?sys.map(function(k){return '<li><svg><use href="#i-route"/></svg><span><b>'+SYS[k][0]+':</b> '+SYS[k][1]+'.</span></li>'}).join(''):'<li><svg><use href="#i-route"/></svg><span>Pick at least one system.</span></li>';
-    items+='<li><svg><use href="#i-lock"/></svg><span><b>Safe by default:</b> read-only access first, roles for who sees what, and the AI model can run on your own server.</span></li>';
-    var names=sys.map(function(k){return SYS[k][0]}).join(', ')||'(not chosen yet)';
-    var mail='mailto:'+EMAIL+'?subject='+encodeURIComponent('AI for my business: '+G[0])+'&body='+encodeURIComponent('Hi Idham,\n\nWe use: '+names+'.\nWhat we want: '+G[0]+'.\n\nA bit about our business:\n\n');
-    fitOut.innerHTML='<div class="eyebrow">What I’d build</div><h3>'+esc(G[0])+'</h3><p class="lead2">'+esc(G[1])+'</p><ul>'+items+'</ul><p class="proven">'+esc(G[2])+'</p><a class="btn pri" href="'+mail+'"><svg><use href="#i-mail"/></svg> Email me about this</a>'}
-  fitSys.addEventListener('click',function(e){var b=e.target.closest('.opt');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');drawFit()});
-  fitGoal.addEventListener('click',function(e){var b=e.target.closest('.opt');if(!b)return;fitGoal.querySelectorAll('.opt').forEach(function(x){x.setAttribute('aria-checked',x===b?'true':'false')});drawFit()});
-  fitGoal.addEventListener('keydown',function(e){var k=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0;if(!k)return;e.preventDefault();var o=[].slice.call(fitGoal.querySelectorAll('.opt')),i=o.indexOf(document.activeElement);var n=o[(i+k+o.length)%o.length];n.focus();n.click()});
-  drawFit();
-
   // ---- "Show all 12 tools" on phones
   var mt=$('moreTools'), lg=$('logos');
   mt.addEventListener('click',function(){var open=lg.classList.toggle('clip')===false;mt.setAttribute('aria-expanded',open);mt.textContent=open?'Show fewer':'Show all 12 tools'});
@@ -1701,11 +2068,335 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
   function swipeAll(){rows.forEach(function(f){f()})}
 
   // ---- bottom contact bar on phones: between the top of the page and Contact
-  (function(){var bar=$('mbar'),top=document.querySelector('.obj'),ct=$('contact');
+  (function(){var bar=$('mbar'),top=$('rig'),ct=$('contact');
     if(!('IntersectionObserver' in window))return;var topIn=true,ctIn=false;
     function set(){var on=!topIn&&!ctIn;bar.classList.toggle('on',on);bar.inert=!on}
     new IntersectionObserver(function(es){topIn=es[0].isIntersecting;set()},{rootMargin:'-70px 0px 0px 0px'}).observe(top);
     new IntersectionObserver(function(es){ctIn=es[0].isIntersecting;set()}).observe(ct)})();
+
+  // ---- shorter page: the long write-ups (#project, #work) stay folded until a visitor asks for them.
+  //      Without JavaScript nothing is folded, and the text is always in the page for search engines.
+  var FOLDS=[].slice.call(document.querySelectorAll('section.fold'));
+  FOLDS.forEach(function(f){f.classList.add('folded')});
+  function unfold(el){var f=el&&el.closest&&el.closest('section.fold');if(!f)return;
+    FOLDS.forEach(function(o){o.classList.toggle('folded',o!==f)})}
+  window.unfoldFor=function(id){unfold(document.getElementById(id))};
+  // any in-page link (menu, Ctrl+K, buttons) to something inside a folded write-up opens it first
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)unfoldFor(a.getAttribute('href').slice(1))},true);
+  if(location.hash)unfoldFor(location.hash.slice(1));
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-fold-back]');if(!b)return;
+    FOLDS.forEach(function(o){o.classList.add('folded')});var p=document.getElementById('projects');
+    p.scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'start'});history.replaceState(null,'',location.pathname+location.search)});
+
+  // ---- circuit board: faint PCB traces behind the page, with pulses of light running along them.
+  //      Two boards: one inside the workbench (parts light up their own traces) and one behind the
+  //      rest of the page. Boot sends a burst through both. Reduced motion: still traces, no pulses.
+  var Board=(function(){
+    var DIRS=[[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];
+    function Board(cv,o){this.cv=cv;this.o=o;this.ctx=cv.getContext('2d');this.pulses=[];this.glow={};this.lit={};this.acc=0;this.rate=o.rate||.5;
+      this.base=document.createElement('canvas');this.size();this.run=this.run.bind(this);this.last=0;this.visible=true;
+      if(!REDUCE)requestAnimationFrame(this.run)}
+    Board.prototype.size=function(){var r=this.cv.getBoundingClientRect(),w=Math.round(r.width),h=Math.round(r.height);if(!w||!h)return;
+      if(w===this.w&&Math.abs(h-(this.h||0))<90&&this.T)return;
+      this.w=w;this.h=h;var px=this.px=Math.min(window.devicePixelRatio||1,1.5);this.cv.width=this.base.width=w*px;this.cv.height=this.base.height=h*px;
+      this.make();this.lit={};this.glow={};this.pulses=[];this.paint();if(this.o.made)this.o.made();this.frame()};
+    Board.prototype.make=function(){var g=this.g=this.o.grid||22,C=Math.ceil(this.w/g),R=Math.ceil(this.h/g),occ=new Uint8Array(C*R),T=[];
+      var want=Math.round(C*R/(this.o.density||55)),tries=want*6;
+      (this.o.avoid?this.o.avoid():[]).forEach(function(r){for(var yy=Math.max(0,r[1]/g|0);yy<Math.min(R,Math.ceil(r[3]/g));yy++)for(var xx=Math.max(0,r[0]/g|0);xx<Math.min(C,Math.ceil(r[2]/g));xx++)occ[yy*C+xx]=1});
+      while(T.length<want&&tries--){var x=Math.random()*C|0,y=Math.random()*R|0;if(occ[y*C+x])continue;
+        var d=(Math.random()*4|0)*2,cells=[[x,y]],segs=2+(Math.random()*4|0);occ[y*C+x]=1;
+        for(var sg=0;sg<segs;sg++){var len=2+(Math.random()*6|0);for(var i=0;i<len;i++){var nx=x+DIRS[d][0],ny=y+DIRS[d][1];
+            if(nx<0||ny<0||nx>=C||ny>=R||occ[ny*C+nx]){sg=segs;break}x=nx;y=ny;occ[y*C+x]=1;cells.push([x,y])}
+          d=(d+(Math.random()<.5?1:7))%8}
+        if(cells.length<5)continue;
+        var pts=[],L=[0];cells.forEach(function(c,i){var p=[c[0]*g+g/2,c[1]*g+g/2];if(i)L.push(L[i-1]+Math.hypot(p[0]-pts[i-1][0],p[1]-pts[i-1][1]));pts.push(p)});
+        T.push({p:pts,L:L,len:L[L.length-1]})}
+      this.T=T};
+    Board.prototype.col=function(){var dark=this.o.dark||document.documentElement.getAttribute('data-theme')!=='light';
+      return dark?{line:'rgba(140,175,205,.085)',pad:'rgba(140,175,205,.13)',hot:'52,211,153'}:{line:'rgba(4,120,87,.13)',pad:'rgba(4,120,87,.2)',hot:'4,120,87'}};
+    Board.prototype.path=function(c,t){c.beginPath();t.p.forEach(function(p,i){i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])})};
+    Board.prototype.paint=function(){var c=this.base.getContext('2d'),k=this.col(),self=this;c.setTransform(this.px,0,0,this.px,0,0);c.clearRect(0,0,this.w,this.h);
+      c.lineWidth=1.4;c.lineJoin='round';c.strokeStyle=k.line;this.T.forEach(function(t){self.path(c,t);c.stroke()});
+      c.strokeStyle=k.pad;this.T.forEach(function(t){[t.p[0],t.p[t.p.length-1]].forEach(function(p){c.beginPath();c.arc(p[0],p[1],2.6,0,7);c.stroke()})})};
+    Board.prototype.at=function(t,d){var L=t.L,i=1;while(i<L.length-1&&L[i]<d)i++;var a=t.p[i-1],b=t.p[i],f=(d-L[i-1])/((L[i]-L[i-1])||1);
+      return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]};
+    Board.prototype.pulse=function(t,rev){if(this.pulses.length>80||REDUCE)return;this.pulses.push({t:t,d:0,rev:!!rev,v:110+Math.random()*120})};
+    Board.prototype.near=function(x,y,n){var T=this.T;return T.map(function(t,i){var a=t.p[0],b=t.p[t.p.length-1],da=Math.hypot(a[0]-x,a[1]-y),db=Math.hypot(b[0]-x,b[1]-y);
+        return {i:i,d:Math.min(da,db),rev:db<da}}).sort(function(a,b){return a.d-b.d}).slice(0,n)};
+    // a part went in: its nearest traces stay lit while it's installed, and pulses run out from it
+    Board.prototype.part=function(k,x,y,quiet){var self=this,N=this.near(x,y,6);this.lit[k]=N.map(function(o){return o.i});
+      if(!quiet)N.forEach(function(o){self.glow[o.i]=1;self.pulse(self.T[o.i],o.rev)});this.frame()};
+    Board.prototype.burst=function(share){var self=this;this.T.forEach(function(t,i){self.glow[i]=Math.max(self.glow[i]||0,.8);if(Math.random()<share)self.pulse(t,Math.random()<.5)});this.frame()};
+    Board.prototype.clear=function(){this.lit={};this.glow={};this.pulses=[];this.frame()};
+    Board.prototype.frame=function(dt){var c=this.ctx,k=this.col(),self=this;if(!this.T)return;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,this.cv.width,this.cv.height);
+      c.drawImage(this.base,0,0);c.setTransform(this.px,0,0,this.px,0,0);c.lineWidth=1.6;c.lineJoin='round';
+      var on={};Object.keys(this.lit).forEach(function(p){self.lit[p].forEach(function(i){on[i]=1})});
+      Object.keys(on).forEach(function(i){c.strokeStyle='rgba('+k.hot+',.28)';self.path(c,self.T[i]);c.stroke()});
+      Object.keys(this.glow).forEach(function(i){var a=self.glow[i];c.strokeStyle='rgba('+k.hot+','+(a*.55).toFixed(3)+')';self.path(c,self.T[i]);c.stroke();
+        if(dt){a-=dt*.9;if(a<=0)delete self.glow[i];else self.glow[i]=a}});
+      this.pulses=this.pulses.filter(function(q){if(dt)q.d+=q.v*dt;if(q.d>q.t.len+60)return false;
+        for(var j=0;j<10;j++){var d=q.d-j*5;if(d<0||d>q.t.len)continue;var p=self.at(q.t,q.rev?q.t.len-d:d);
+          c.fillStyle='rgba('+k.hot+','+((1-j/10)*.85).toFixed(3)+')';c.beginPath();c.arc(p[0],p[1],j?1.6:2.4,0,7);c.fill()}
+        return true})};
+    Board.prototype.run=function(now){requestAnimationFrame(this.run);if(document.hidden||!this.visible||!this.T){this.last=now;return}
+      if(now-this.last<30)return;var dt=Math.min(.06,(now-(this.last||now))/1000);this.last=now;
+      this.acc+=dt*this.rate;while(this.acc>=1){this.acc--;this.pulse(this.T[Math.random()*this.T.length|0],Math.random()<.5)}
+      this.frame(dt)};
+    return Board})();
+  var rigBoard=new Board($('rigBoard'),{dark:true,density:38,rate:.6,avoid:function(){var c=$('rigBoard').getBoundingClientRect();
+    return [].map.call(document.querySelectorAll('#rig .case svg,#rig .mon,#rig .rintro>*:not(.tray)'),function(e){var r=e.getBoundingClientRect();return [r.left-c.left-8,r.top-c.top-8,r.right-c.left+8,r.bottom-c.top+8]})},
+    made:function(){['cpu','ram','gpu','m2','psu'].forEach(function(k){if($('rig').classList.contains('has-'+k))litPart(k,true)})}}),pageBoard=new Board($('pageBoard'),{density:70,rate:.35,
+    // light mode: traces are only laid out in the side margins (so each one ends on a pad instead of being cut off)
+    avoid:function(){if(document.documentElement.getAttribute('data-theme')!=='light')return [];var w=innerWidth,h=Math.min(w,1180)/2+28;return [[w/2-h,-10,w/2+h,1e6]]}});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){rigBoard.visible=es[0].isIntersecting}).observe($('rig'));
+  var rsz;addEventListener('resize',function(){clearTimeout(rsz);rsz=setTimeout(function(){rigBoard.size();pageBoard.size()},200)});
+  if('ResizeObserver' in window)new ResizeObserver(function(){clearTimeout(rsz);rsz=setTimeout(function(){rigBoard.size()},200)}).observe($('rig'));
+  new MutationObserver(function(){pageBoard.T=null;pageBoard.size()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  function litPart(k,quiet){var s=document.querySelector('#rig .slot[data-slot="'+k+'"]'),cr=$('rigBoard').getBoundingClientRect();if(!s||!rigBoard)return;
+    var r=s.getBoundingClientRect();rigBoard.part(k,r.left+r.width/2-cr.left,r.top+r.height/2-cr.top,quiet);rigBoard.rate=$('rig').classList.contains('on')?2.6:.6+Object.keys(rigBoard.lit).length*.45}
+  document.addEventListener('pc:part',function(e){litPart(e.detail)});
+  document.addEventListener('pc:boot',function(){rigBoard.burst(.6);pageBoard.burst(.25);rigBoard.rate=2.6;pageBoard.rate=.9});
+  document.addEventListener('pc:reset',function(){rigBoard.clear();rigBoard.rate=.6;pageBoard.rate=.35});
+
+  // ---- monitor while the PC is off: types example questions to Pylon AI and the real tool it calls (demo data)
+  (function(){var el=$('tick'),rig=$('rig');if(!el)return;
+    var Q=[['Who owes us the most money?','receivables()','11 customers · $10.63M overdue'],
+           ['What do I need to reorder?','reorder_report()','13 items below their minimum'],
+           ['How many sales orders are open?','open_sales_orders()','257 open orders'],
+           ['Show sales this year as a chart','sales_trend_chart()','chart ready · $2.33M so far']];
+    function lines(q,n){var a=['<p class="q">&gt; '+esc(q[0].slice(0,n[0]))+'</p>'];
+      if(n[1]>0)a.push('<p>  '+esc(q[1].slice(0,n[1]))+'</p>');if(n[2]>0)a.push('<p class="r">  '+esc(q[2].slice(0,n[2]))+'</p>');return a.join('')}
+    if(REDUCE){el.innerHTML=lines(Q[0],[99,99,99]);return}
+    var qi=0,part=0,ch=0;
+    function idle(){return !document.hidden&&!rig.classList.contains('open')&&!rig.classList.contains('on')&&!rig.classList.contains('booting')&&(!rigBoard||rigBoard.visible)}
+    function step(){var q=Q[qi],wait=part===0?55:28;
+      if(!idle()){setTimeout(step,600);return}
+      ch++;var n=[part>0?99:ch,part>1?99:(part===1?ch:0),part===2?ch:0];
+      el.innerHTML=lines(q,n)+(part<3?'':'');if(part<3)el.lastChild.insertAdjacentHTML('beforeend','<i></i>');
+      if(ch>=q[part].length){part++;ch=0;wait=part===1?500:350;if(part===3){part=0;qi=(qi+1)%Q.length;wait=2600}}
+      setTimeout(step,wait)}
+    setTimeout(step,900)})();
+
+  // ---- Build my PC: the workbench. Open the side panel, then click, tap or drag parts into the case;
+  //      each part opens its piece of the portfolio on the big display (#disp).
+  (function(){var rig=$('rig');if(!rig)return;
+    var ob=$('openCase'),tray=$('tray'),scr=$('scr'),st=$('rstat'),caseEl=rig.querySelector('.case'),all=$('instAll'),reset=$('instReset');
+    var ORDER=['cpu','ram','gpu','m2','psu'];
+    var PARTS={cpu:['CPU','About me','the socket in the middle of the board'],
+      ram:['RAM','Experience','the two long slots next to the CPU'],
+      gpu:['Graphics card','AI work','the long slot across the board'],
+      m2:['M.2 drives','Projects','the two flat slots under the graphics card'],
+      psu:['Power supply','Skills','the bay at the bottom of the case']};
+    var LAB={cpu:0,ram:1,gpu:2,m2:3,psu:4},labs=rig.querySelectorAll('.slab'),have={},on=false,booting=false;
+    var EXTRA={bios:['BIOS','Summary'],bench:['Benchmark','Benchmark'],net:['Network','Contact'],rig:['This rig','The real PC']};
+    var TABS=['bios','cpu','ram','gpu','m2','psu','bench','net','rig'];
+    // ---- the homelab API (Laravel, on my own PC): live status, the build counter and the contact form.
+    //      Everything still works when it can't be reached (my PC is off): the page just says so.
+    var live=null,builtSent=false;
+    function api(path,opt){var c=window.AbortController?new AbortController():null;setTimeout(function(){if(c)c.abort()},opt&&opt.method?8000:3500);
+      return fetch(API+path,Object.assign({cache:'no-store',signal:c?c.signal:undefined,headers:{'Accept':'application/json','Content-Type':'application/json'}},opt||{}))}
+    function showLive(){var el=$('rlive');if(!live){el.hidden=true;return}
+      el.textContent='Live from my homelab · '+live.builds+' PC'+(live.builds===1?'':'s')+' built by visitors so far';el.hidden=false}
+    api('/status').then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.ok){live=j;showLive()}}).catch(function(){});
+    var pwrB=$('pwrBtn'),powerOn=$('powerOn'),openBios=$('openBios');
+    function avail(k){return EXTRA[k]?on:!!have[k]}
+    function meta(k){return PARTS[k]||EXTRA[k]}
+    function each(sel,f){[].forEach.call(rig.querySelectorAll(sel),f)}
+    function say(h,t,k){scr.innerHTML='<p class="s1">'+esc(h)+'</p><p>'+esc(t)+'</p>'+(k?'<button class="scrbtn" type="button" data-open="'+k+'">Open the screen</button>':'')}
+    function n(){return ORDER.filter(function(k){return have[k]}).length}
+    function hint(k,on){each('[data-slot="'+k+'"]',function(s){s.classList.toggle('hint',on&&!have[k])})}
+    function sync(){var c=n();$('pcount').textContent=c+' of 5 in';$('pbar').style.width=(c*20)+'%';
+      rig.classList.toggle('ready',c===5&&!on);all.hidden=c===5;reset.hidden=c===0;pwrB.hidden=c<5||on||booting;powerOn.hidden=c<5||on||booting;openBios.hidden=!on}
+    function put(k,quiet){if(have[k]||!PARTS[k])return;have[k]=true;var p=PARTS[k];hint(k,false);
+      rig.classList.add('has-'+k);rig.querySelector('[data-inst="'+k+'"]').classList.add('on');labs[LAB[k]].classList.add('done');
+      var b=tray.querySelector('[data-part="'+k+'"]');b.classList.add('done');
+      b.setAttribute('aria-label',p[0]+', '+p[1]+': installed. Open it on the screen.');sync();document.dispatchEvent(new CustomEvent('pc:part',{detail:k}));if(quiet)return;var c=n();
+      if(c===5){say('ALL 5 PARTS IN','Press the power button on the case to boot it.',k);if(!quiet)setTimeout(function(){if(!d.open&&!on)pwrB.focus({preventScroll:true})},0);st.textContent='All five parts are in. The PC is ready to boot.'}
+      else{say(p[0].toUpperCase()+' IN · '+p[1],c+' of 5 parts in.',k);st.textContent=p[0]+' ('+p[1]+') is in. '+c+' of 5 parts in.'}}
+    function startOver(){have={};on=false;booting=false;boot.t=(boot.t||0)+1;rig.classList.remove('on','booting');ORDER.forEach(function(k){rig.classList.remove('has-'+k)});
+      each('.inst',function(g){g.classList.remove('on')});each('.slab',function(l){l.classList.remove('done')});
+      each('.part',function(b){b.classList.remove('done');b.removeAttribute('aria-label')});
+      sync();document.dispatchEvent(new CustomEvent('pc:reset'));say('SIDE PANEL OFF','0 of 5 parts in. Pick a part from the tray.');st.textContent='All parts taken out. 0 of 5 parts in.'}
+    ob.addEventListener('click',function(){var o=!rig.classList.contains('open');
+      rig.classList.toggle('open',o);ob.setAttribute('aria-expanded',String(o));ob.textContent=o?'Close the side panel':'Open the side panel';tray.hidden=!o;
+      if(o){var c=n();say(c===5?'ALL 5 PARTS IN':'SIDE PANEL OFF',c===5?'Press the power button on the case to boot it.':c+' of 5 parts in. Pick a part from the tray.',c?ORDER.filter(function(k){return have[k]})[0]:'');
+        st.textContent='Side panel open. Put the parts from the tray into the case.'}
+      else{say('NO SIGNAL','Build the PC to boot it up');st.textContent='Side panel closed. '+n()+' of 5 parts in.'}});
+    all.addEventListener('click',function(){var i=0;ORDER.forEach(function(k){if(!have[k]){var d=REDUCE?0:(i++)*260;setTimeout(function(){put(k)},d)}})});
+    reset.addEventListener('click',startOver);
+    // ---- power on: POST lines on the monitor, the case lights up, then the BIOS opens
+    function boot(){if(on||booting||n()<5)return;booting=true;sync();rig.classList.add('booting');var t=boot.t=(boot.t||0)+1;
+      var L=['IH-BIOS v2026.12 · power on self test','CPU  Idham Hakim · AI Solution Executive ... OK','RAM  3 jobs + 2 studies ... OK',
+        'GPU  Pylon AI · local model ... OK','M.2  6 projects found ... OK','PSU  4 skill rails ... OK','All checks passed. Starting BIOS_'];
+      scr.innerHTML='<div class="post"></div>';var box=scr.firstChild;st.textContent='Powering on. Running the self test.';
+      L.forEach(function(l,i){setTimeout(function(){if(boot.t!==t)return;box.insertAdjacentHTML('beforeend','<p>'+esc(l)+'</p>')},REDUCE?0:300+i*330)});
+      setTimeout(function(){if(boot.t!==t)return;booting=false;on=true;rig.classList.remove('booting');rig.classList.add('on');sync();document.dispatchEvent(new CustomEvent('pc:boot'));
+        say('BOOTED · IH-BIOS','Your system summary is ready.','bios');
+        if(live&&!builtSent){builtSent=true;api('/builds',{method:'POST',body:'{}'}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){live.builds=j.builds;showLive();var b=$('bBuilds');if(b)b.textContent=j.builds+(j.builds===1?' PC':' PCs')+' built on this page by visitors, yours included'}}).catch(function(){})}st.textContent='The PC is on. The BIOS shows the system summary.';show('bios')},REDUCE?50:300+L.length*330+450)}
+    pwrB.addEventListener('click',boot);powerOn.addEventListener('click',boot);openBios.addEventListener('click',function(){show('bios')});
+    scr.addEventListener('click',function(e){var b=e.target.closest('[data-open]');if(b)show(b.getAttribute('data-open'))});
+    // click / tap / keyboard: put the part in; an installed part opens on the screen
+    var dragged=false;
+    tray.addEventListener('click',function(e){var b=e.target.closest('.part');if(!b)return;if(dragged){dragged=false;return}
+      var k=b.getAttribute('data-part');if(have[k])show(k);else put(k)});
+    // show where a part goes while pointing at it
+    tray.addEventListener('pointerover',function(e){var b=e.target.closest('.part');if(b&&e.pointerType==='mouse')hint(b.getAttribute('data-part'),true)});
+    tray.addEventListener('pointerout',function(e){var b=e.target.closest('.part');if(b&&!(e.relatedTarget&&b.contains(e.relatedTarget)))hint(b.getAttribute('data-part'),false)});
+    tray.addEventListener('focusin',function(e){var b=e.target.closest('.part');if(b)hint(b.getAttribute('data-part'),true)});
+    tray.addEventListener('focusout',function(e){var b=e.target.closest('.part');if(b)hint(b.getAttribute('data-part'),false)});
+    // drag with a mouse or pen (touch keeps tap, so the page still scrolls)
+    tray.addEventListener('pointerdown',function(e){var b=e.target.closest('.part');if(!b||e.pointerType==='touch'||e.button!==0)return;
+      var k=b.getAttribute('data-part');if(have[k])return;var x0=e.clientX,y0=e.clientY,gh=null;
+      function over(x,y){var r=caseEl.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom}
+      function mv(ev){if(!gh){if(Math.abs(ev.clientX-x0)+Math.abs(ev.clientY-y0)<6)return;
+          gh=document.createElement('div');gh.className='ghost-part';gh.innerHTML=b.querySelector('svg').outerHTML+'<span>'+esc(PARTS[k][0])+'</span>';
+          document.body.appendChild(gh);hint(k,true);rig.classList.add('dragging')}
+        gh.style.transform='translate('+(ev.clientX-30)+'px,'+(ev.clientY-22)+'px)';caseEl.classList.toggle('over',over(ev.clientX,ev.clientY))}
+      function up(ev){removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
+        if(!gh)return;dragged=true;setTimeout(function(){dragged=false},0);caseEl.classList.remove('over');rig.classList.remove('dragging');
+        if(ev.type==='pointerup'&&over(ev.clientX,ev.clientY)){gh.remove();put(k)}
+        else{var r=b.getBoundingClientRect();gh.classList.add('back');gh.style.transform='translate('+r.left+'px,'+r.top+'px)';hint(k,false);setTimeout(function(){gh.remove()},260)}}
+      addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
+    function goPlain(id,tab){if(d.open)d.close();unfoldFor(tab||id);if(tab&&$(tab))$(tab).click();var t=$(id);
+      t.scrollIntoView({behavior:REDUCE?'auto':'smooth'});t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}
+    $('skipBuild').addEventListener('click',function(e){e.preventDefault();goPlain('plain')});
+
+    // ---- the big display: one tab per installed part
+    var d=$('disp'),dB=$('dispB'),dT=$('dispT'),dTabs=$('dispTabs'),dF=$('dispF'),cur='';
+    var MAIL='mailto:'+EMAIL;
+    function btn(t,attrs,cls){return '<a class="btn'+(cls?' '+cls:'')+'" '+attrs+'>'+esc(t)+'</a>'}
+    var RENDER={
+      cpu:function(){return '<div class="dk2">CPU · About me</div><h3>Idham Hakim</h3>'+
+        '<p class="dl">AI Solution Executive · Kuala Lumpur, Malaysia</p>'+
+        '<p class="dp">I put AI models to work inside the systems a business already runs on. People ask in plain language and get answers they can trust, and routine work gets done automatically.</p>'+
+        '<dl class="spec"><dt>Model</dt><dd>Idham Hakim</dd><dt>Role</dt><dd>AI Solution Executive (K-Youth Programme), TFP Digital Sdn. Bhd.</dd>'+
+        '<dt>Base</dt><dd>Kuala Lumpur, Malaysia</dd><dt>Built for</dt><dd>AI for ERP, databases, spreadsheets, email and documents</dd>'+
+        '<dt>Main cores</dt><dd>Python, SQL, PHP (Laravel), JavaScript</dd><dt>Trained at</dt><dd>BIT (Hons) Software Engineering, UniKL MIIT, 2026</dd>'+
+        '<dt>Runs on</dt><dd>Linux, Docker, local AI models on my own GPU</dd></dl>'+
+        '<div class="dacts">'+btn('Email me','href="'+MAIL+'"','pri')+btn('Résumé (PDF)','href="assets/Resume_Idham_Hakim.pdf" download="Resume_Idham_Hakim.pdf"')+
+        btn('GitHub','href="https://github.com/ezzzy01"')+btn('LinkedIn','href="https://www.linkedin.com/in/idham-hakim-29b676270"')+'</div>'},
+      ram:function(){var J=[['A1','AI Solution Executive (K-Youth Programme)','Sep 2026 – present','MBP Solutions (TFP Group), at TFP Digital Sdn. Bhd., Kuala Lumpur','',1],
+          ['A2','IT Support Technician (Internship)','Sep 2025 – Feb 2026','Q At Work (QAW)','Daily health checks on Talend, Tableau and Snowflake; Snowflake cost reports; UiPath reconciliation runs; about 50 tickets a week and KPI reporting.'],
+          ['B1','Technician (Internship)','Mar 2021 – Jul 2021','Kejuruteraan Perkasa Jaya Zic','']],
+        E=[['B2','Bachelor of Information Technology (Hons) in Software Engineering','2022 – 2026','UniKL MIIT','CGPA 3.50 · Dean\u2019s List ×3'],
+          ['B3','Diploma in Computer Engineering','2019 – 2022','MSU','CGPA 3.38 · Dean\u2019s List ×3']];
+        function li(x,edu){return '<li class="stick'+(edu?' edu':'')+'"><div class="top"><span class="slotn">Slot '+x[0]+'</span><span class="when">'+esc(x[2])+'</span></div>'+
+          '<h4>'+esc(x[1])+(x[5]?'<span class="now">Now</span>':'')+'</h4><div class="org">'+esc(x[3])+'</div>'+(x[4]?'<p>'+esc(x[4])+'</p>':'')+'</li>'}
+        return '<div class="dk2">RAM · Experience</div><h3>Where I\u2019ve worked and studied</h3><p class="dl">Blue sticks are jobs, brown sticks are studies.</p>'+
+          '<ul class="sticks">'+J.map(function(x){return li(x)}).join('')+E.map(function(x){return li(x,1)}).join('')+'</ul>'},
+      gpu:function(){var R=[];try{R=JSON.parse($('replayData').textContent)}catch(e){}
+        return '<div class="dk2">GPU · AI work</div><h3>Ask Pylon</h3>'+
+          '<p class="dp">Pylon AI is my self-hosted AI assistant for SAP Business One. It runs on a local model on the company\u2019s own GPU. Pick a question: these are real answers recorded from the app on SAP\u2019s public demo company.</p>'+
+          '<div class="qchips">'+R.map(function(r,i){return '<button type="button" data-q="'+i+'" aria-pressed="false">'+esc(r.short||r.q)+'</button>'}).join('')+'</div>'+
+          '<div class="pchat" id="pchat" aria-live="polite"><p class="wait">&gt; waiting for a question_</p></div>'+
+          (live&&live.services&&live.services.pylon&&live.services.pylon.up?'<div class="livebox"><span class="ldot"></span><p><b>Pylon AI is online right now.</b> Ask it your own question, answered live by a local model on my GPU.</p><a class="btn pri" href="#project" data-go="project" data-tab="t-try">Ask your own question</a></div>':'')+
+          '<dl class="gkpi"><div><dt>AI tools</dt><dd>55</dd></div><div><dt>One-click reports</dt><dd>12</dd></div><div><dt>SAP document types</dt><dd>20</dd></div><div><dt>Tables kept offline</dt><dd>47</dd></div><div><dt>Roles</dt><dd>5</dd></div></dl>'+
+          '<div class="dacts">'+btn('Open the full app as a guest','href="'+GUEST+'"','pri')+btn('Read the full Pylon AI project','href="#project" data-go="project"')+'</div>'},
+      m2:function(){var P=[['Pylon AI','02-answer-table-960.webp','SAP Business One · Local AI · In daily use','A self-hosted AI assistant and dashboard for SAP Business One. Anyone asks in plain language and gets exact figures, tables, charts or an Excel file in seconds.','project',''],
+          ['ClientConnect CRM','cc-dashboard-960.webp','Laravel 13 · MySQL · 144 tests','A CRM and helpdesk built as a one-week technical take-home: customers, support tickets, CSV and PDF reports, three roles and a local AI helper.','work','pt-ri'],
+          ['Darnoc IT E-Commerce','dn-pcbuild-960.webp','PHP · MySQL · Final-year project','One store with three roles: customers shop, build a PC, trade in old parts and get support; staff run orders, stock and promotions.','work','pt-dn'],
+          ['Quotation & Mailer','qt-quotation-960.webp','Desktop app · At work','A whole year of SAP maintenance quotations in one run, sent through Outlook, with replies tracked so reminders stop by themselves.','work','pt-tfp'],
+          ['Riing Catering','rc-home-960.webp','Website · Group project','A catering site with a photo menu and a free-quote form; every request is saved in MySQL for the team to follow up.','work','pt-rc'],
+          ['Zen Birthday','zen-welcome.webp','Mobile app · Academic','Book a hall, pick a package, work out the payment with a discount code, and rate the service.','work','pt-zen']];
+        return '<div class="dk2">M.2 drives · Projects</div><h3>What\u2019s on the drives</h3><p class="dl">Six projects. Open one to see all its screens and how it\u2019s built.</p>'+
+          '<ul class="drives">'+P.map(function(p,i){return '<li class="drive"><img src="assets/img/'+p[1]+'" alt="'+esc(p[0])+' screenshot" loading="lazy" decoding="async">'+
+            '<div class="db"><span class="dn">Drive '+(i+1)+'</span><h4>'+esc(p[0])+'</h4><span class="tags">'+esc(p[2])+'</span><p>'+esc(p[3])+'</p>'+
+            btn('Open the project','href="#'+p[4]+'" data-go="'+p[4]+'"'+(p[5]?' data-tab="'+p[5]+'"':''))+'</div></li>'}).join('')+'</ul>'},
+      psu:function(){var S=[['Languages','#34d399',['Python','SQL','PHP','JavaScript','Java','Dart']],['Frameworks','#8bb8e8',['Laravel','FastAPI','pandas','Tkinter','Flutter']],
+          ['Data & ERP','#7ccb92',['SAP Business One','SQL Server','MySQL','Snowflake','Redshift','Talend','Tableau','UiPath']],
+          ['AI & ops','#e3a54a',['AI assistants','LLM tool calling','Local LLMs (Ollama)','Prompt design','Linux','Docker','Caddy','systemd','Tailscale','Git']]];
+        return '<div class="dk2">Power supply · Skills</div><h3>What powers the build</h3><p class="dl">One power rail for each area.</p>'+
+          '<div class="rails">'+S.map(function(s){return '<div class="rail" style="--rc:'+s[1]+'"><h4>'+esc(s[0])+'</h4><ul>'+s[2].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'}).join('')+'</div>'}
+    };
+    function row(k,a,b){return '<tr><th scope="row">'+esc(a)+'</th><td>'+esc(b)+'</td><td>'+(k?'<button class="btn sm" type="button" data-tab="'+k+'">Open</button>':'')+'</td></tr>'}
+    RENDER.bios=function(){return '<div class="bhead"><span>IH-BIOS Setup Utility</span><span>v2026.12 · Boot OK</span></div>'+
+      '<h3>System summary</h3><p class="dl">Everything this PC found when it started: my résumé in one screen.</p>'+
+      '<div class="btw"><table class="btab"><tbody>'+row('cpu','Owner','Idham Hakim · AI Solution Executive, Kuala Lumpur')+
+      row('ram','Memory','3 jobs, 2 studies · now at TFP Digital (K-Youth Programme), since Sep 2026')+
+      row('gpu','Graphics','Pylon AI · 55 AI tools on a local model, in daily use')+
+      row('m2','Storage','6 projects · Pylon AI, ClientConnect CRM (Laravel), Darnoc IT and more')+
+      row('psu','Power','4 skill rails · Python, SQL, PHP and Laravel, SAP Business One, local LLMs')+
+      row('','Education','BIT (Hons) Software Engineering, UniKL MIIT, 2026 · CGPA 3.50')+
+      row('net','Network','idhamproaqw98@gmail.com · GitHub ezzzy01')+
+      (live?'<tr><th scope="row">Visitors</th><td id="bBuilds">'+esc(live.builds+(live.builds===1?' PC':' PCs')+' built on this page by visitors')+'</td><td></td></tr>':'')+'</tbody></table></div>'+
+      '<div class="dacts">'+btn('Save & Exit: download my résumé (PDF)','href="assets/Resume_Idham_Hakim.pdf" download="Resume_Idham_Hakim.pdf" id="saveExit"','pri')+
+      '<button class="btn" type="button" data-bench>Run benchmark</button><button class="btn" type="button" data-tab="net">Contact me</button></div>'+
+      '<p class="bkeys"><kbd>F10</kbd> Save &amp; Exit · <kbd>Esc</kbd> Back to the workbench</p>'};
+    var BENCH=[['AI tools in Pylon AI',55,88],['Automated tests in ClientConnect',144,97],['Tables Pylon keeps offline',47,80],['SAP document types it can draft',20,66],
+      ['One-click reports',12,58],['Projects on the drives',6,50],['Dean\u2019s List awards',6,50]];
+    RENDER.bench=function(){return '<div class="dk2">Benchmark</div><h3>Real results, as scores</h3><p class="dl">Every number here is real, from my projects and studies.</p>'+
+      '<ul class="bench">'+BENCH.map(function(b){return '<li><span class="bl">'+esc(b[0])+'</span><span class="bv" data-v="'+b[1]+'">'+b[1]+'</span><span class="bb"><i style="--w:'+b[2]+'%"></i></span></li>'}).join('')+'</ul>'+
+      '<p class="bres" id="bres" aria-live="polite"></p><div class="dacts"><button class="btn pri" type="button" data-bench>Run benchmark</button></div>'};
+    function bench(){var ul=dB.querySelector('.bench');if(!ul)return;var t=bench.t=(bench.t||0)+1,res=$('bres');res.textContent='';ul.classList.remove('run');void ul.offsetWidth;ul.classList.add('run');
+      [].forEach.call(ul.querySelectorAll('.bv'),function(v,i){var to=+v.getAttribute('data-v'),t0=null,dl=REDUCE?0:i*260;v.textContent='0';
+        setTimeout(function(){(function f(ts){if(bench.t!==t)return;t0=t0||ts;var p=REDUCE?1:Math.min(1,(ts-t0)/900);v.textContent=Math.round(to*p);if(p<1)requestAnimationFrame(f)})(performance.now())},dl)});
+      setTimeout(function(){if(bench.t===t)res.textContent='Result: PASS. All systems ready for your next project.'},REDUCE?0:BENCH.length*260+1000)}
+    RENDER.net=function(){return '<div class="dk2">Network · Contact</div><h3>Get in touch</h3>'+
+      '<div class="nbox'+(plug.done?' up':'')+'"><svg viewBox="0 0 160 40" aria-hidden="true"><rect x="2" y="8" width="44" height="24" rx="3" fill="#1c242e" stroke="#36475a"/><rect x="12" y="14" width="24" height="12" rx="1" fill="#0c0d0f"/>'+
+      '<circle class="lnk" cx="40" cy="12" r="2.5"/><g class="ncab"><path class="nc" d="M220 20H96"/><rect class="nplug" x="66" y="13" width="30" height="14" rx="2"/></g></svg>'+
+      '<p class="nstat" id="nstat">'+(plug.done?'Link up · 1 Gbps':'Link down: no cable')+'</p>'+(plug.done?'':'<button class="btn pri" type="button" data-plug>Plug in the network cable</button>')+'</div>'+
+      '<form class="cform" id="cform"'+(plug.done?'':' hidden')+' novalidate><label>Your name<input name="name" autocomplete="name" required maxlength="80"></label>'+
+      '<label>Your email<input name="email" type="email" autocomplete="email" required maxlength="120"></label>'+
+      '<label>Message<textarea name="msg" rows="5" required maxlength="2000"></textarea></label>'+
+      '<div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div><p class="cerr" id="cerr" aria-live="polite"></p>'+
+      '<button class="btn pri" type="submit">Send message</button><p class="dl">'+(live?'Your message goes straight to my inbox.':'This opens your email app with the message ready to send.')+'</p></form>'+
+      '<p class="dp">Or reach me directly at '+esc(EMAIL)+':</p><div class="dacts">'+btn('Email me','href="'+MAIL+'"')+btn('GitHub','href="https://github.com/ezzzy01"')+btn('LinkedIn','href="https://www.linkedin.com/in/idham-hakim-29b676270"')+'</div>'};
+    function plug(){var b=dB.querySelector('.nbox');if(!b)return;b.classList.add('up');plug.done=true;var x=b.querySelector('[data-plug]');if(x)x.remove();
+      setTimeout(function(){$('nstat').textContent='Link up · 1 Gbps';var f=$('cform');f.hidden=false;f.querySelector('input').focus()},REDUCE?0:700)}
+    dB.addEventListener('submit',function(e){var f=e.target;if(f.id!=='cform')return;e.preventDefault();
+      var nm=f.name.value.trim(),em=f.email.value.trim(),m=f.msg.value.trim(),er=$('cerr'),sb=f.querySelector('[type=submit]');
+      if(!nm||!m||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){er.textContent='Please fill in your name, a valid email and a message.';return}
+      function mail(){er.textContent='Opening your email app…';
+        location.href=MAIL+'?subject='+encodeURIComponent('Portfolio message from '+nm)+'&body='+encodeURIComponent(m+'\n\n'+nm+'\n'+em)}
+      if(!live){mail();return}
+      sb.disabled=true;er.textContent='Sending…';
+      api('/contact',{method:'POST',body:JSON.stringify({name:nm,email:em,message:m,website:f.website.value})}).then(function(r){
+        return r.json().catch(function(){return {}}).then(function(j){
+          if(r.ok){f.innerHTML='<p class="csent">Message sent. Thank you, '+esc(nm)+'! I\u2019ll reply to '+esc(em)+'.</p>';return}
+          sb.disabled=false;
+          if(r.status===422&&j.errors){er.textContent=Object.keys(j.errors).map(function(k){return j.errors[k][0]}).join(' ');return}
+          er.textContent=(j.message||'Something went wrong.')+' You can also email me directly with the button below.'})
+      }).catch(function(){sb.disabled=false;mail()})});
+    RENDER.rig=function(){return '<div class="dk2">This rig · The real PC</div><h3>The PC this site really runs on</h3>'+
+      '<p class="dp">My demos, the ClientConnect live app and the Pylon AI guest mode run on this machine at home, with local AI models on its own GPU.</p>'+
+      '<dl class="spec"><dt>CPU</dt><dd>AMD Ryzen 9 7900X3D, 12 cores</dd><dt>GPU</dt><dd>AMD Radeon RX 9070 XT</dd><dt>Memory</dt><dd>32 GB DDR5</dd>'+
+      '<dt>Board</dt><dd>MSI X670E Gaming Plus WiFi</dd><dt>Storage</dt><dd>7 drives, about 4.7 TB (NVMe and hard drives)</dd>'+
+      '<dt>System</dt><dd>Arch Linux, with Windows on a second drive</dd><dt>Local AI</dt><dd>Ollama with Qwen3, Gemma 3 and gpt-oss</dd>'+
+      '<dt>Online via</dt><dd>Docker, Caddy, systemd and Tailscale</dd></dl>'+
+      '<h4 class="svch">Running on it right now</h4>'+(live?'<ul class="svcs">'+Object.keys(live.services).map(function(k){var v=live.services[k];
+        return '<li class="'+(v.up?'up':'down')+'"><span class="ldot"></span>'+esc(v.name)+'<b>'+(v.up?'online':'offline')+'</b></li>'}).join('')+
+        '<li class="up"><span class="ldot"></span>Portfolio API (Laravel)<b>online</b></li></ul><p class="dl">Checked live just now through my Laravel API.</p>'
+        :'<p class="dl">I can\u2019t reach it right now: my PC is probably off or asleep. The demos come back when it\u2019s on.</p>')};
+    function show(k){if(!avail(k))return;cur=k;var p=meta(k);dT.textContent='Display · '+p[0]+(p[0]===p[1]?'':' · '+p[1]);
+      var list=TABS.filter(avail);d.classList.toggle('bios',k==='bios');
+      dTabs.innerHTML=list.map(function(x){return '<button type="button" data-tab="'+x+'" aria-current="'+(x===k)+'">'+esc(meta(x)[1])+'</button>'}).join('');
+      dB.innerHTML=RENDER[k]();dB.scrollTop=0;
+      var i=list.indexOf(k),prev=list[i-1]||null,next=list[i+1]||null;
+      if(!on&&!next){var oi=ORDER.indexOf(k);for(var j=oi+1;j<ORDER.length;j++)if(!have[ORDER[j]]){next=ORDER[j];break}}
+      dF.innerHTML=(prev?'<button class="btn" type="button" data-tab="'+prev+'">← '+esc(meta(prev)[1])+'</button>':'')+
+        (next?(avail(next)?'<button class="btn pri" type="button" data-tab="'+next+'">'+esc(meta(next)[1])+' →</button>'
+          :'<button class="btn pri" type="button" data-put="'+next+'">Put in the '+esc(PARTS[next][0])+' next →</button>')
+          :(!on&&n()===5?'<button class="btn pri" type="button" data-boot>Press the power button →</button>':'<button class="btn pri" type="button" data-close>Back to the workbench</button>'));
+      var sel=dTabs.querySelector('[aria-current="true"]');if(sel)sel.scrollIntoView({block:'nearest',inline:'nearest'});
+      if(!d.open)d.showModal();dB.focus({preventScroll:true})}
+    function play(i){var R=JSON.parse($('replayData').textContent)[i],c=$('pchat');if(!R)return;
+      [].forEach.call(dB.querySelectorAll('.qchips button'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-q')==i))});
+      c.innerHTML='<div class="q">'+esc(R.q)+'</div><div class="a"><p class="wait">&gt; Pylon is thinking_</p></div>';var a=c.querySelector('.a'),t=play.t=(play.t||0)+1;
+      R.blocks.forEach(function(h,j){setTimeout(function(){if(play.t!==t)return;if(j===0)a.innerHTML='';a.insertAdjacentHTML('beforeend',h)},REDUCE?0:500+j*550)})}
+    d.addEventListener('click',function(e){if(e.target===d){d.close();return}
+      var b=e.target.closest('[data-tab],[data-put],[data-close],[data-q],[data-go],[data-boot],[data-bench],[data-plug]');if(!b)return;
+      if(b.hasAttribute('data-boot')){d.close();boot();return}
+      if(b.hasAttribute('data-bench')){if(cur!=='bench')show('bench');bench();return}
+      if(b.hasAttribute('data-plug')){plug();return}
+      if(b.hasAttribute('data-go')){e.preventDefault();goPlain(b.getAttribute('data-go'),b.getAttribute('data-tab'));return}
+      if(b.hasAttribute('data-q'))play(+b.getAttribute('data-q'));
+      else if(b.hasAttribute('data-put')){var k=b.getAttribute('data-put');put(k);show(k)}
+      else if(b.hasAttribute('data-close'))d.close();
+      else show(b.getAttribute('data-tab'))});
+    $('dispX').addEventListener('click',function(){d.close()});
+    d.addEventListener('keydown',function(e){if(e.key==='F10'&&cur==='bios'&&$('saveExit')){e.preventDefault();$('saveExit').click()}});
+    d.addEventListener('close',function(){play.t=(play.t||0)+1;var b=tray.querySelector('[data-part="'+cur+'"]');if(b&&!tray.hidden)b.focus({preventScroll:true})});
+    sync()})();
 
   // ---- the section in view is marked in the top bar
   (function(){if(!('IntersectionObserver' in window))return;var links={};
@@ -1716,9 +2407,12 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
   // ---- quick menu (Ctrl+K)
   var toast=$('toast'), tt;
   function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},1800)}
-  var CMDS=[['What I build','build','i-wand-sparkles','Section'],['Project: Pylon AI','project','i-target','Section'],['Try the AI live','try','i-circle-play','Section'],
+  var CMDS=[['Build my PC (open the workbench)',function(){var r=$('rig');r.scrollIntoView({behavior:REDUCE?'auto':'smooth'});if(!r.classList.contains('open'))$('openCase').click()},'i-wand-sparkles','Workbench'],
+    ['Build it for me and boot it',function(){var r=$('rig');r.scrollIntoView({behavior:REDUCE?'auto':'smooth'});if(!r.classList.contains('open'))$('openCase').click();
+      if(!r.classList.contains('on')){$('instAll').click();setTimeout(function(){$('powerOn').click()},REDUCE?100:1700)}else $('openBios').click()},'i-circle-play','Workbench'],
+    ['All projects','projects','i-grid','Section'],['Project: Pylon AI','project','i-target','Section'],['Try the AI live','try','i-circle-play','Section'],
     ['Screens of the app','screens','i-grid','Section'],['How it works','how','i-route','Section'],['Security','trust','i-lock','Section'],
-    ['What could AI do for you?','fit','i-sparkles','Section'],['Other work','work','i-grid','Section'],
+    ['Other work','work','i-grid','Section'],
     ['Project: ClientConnect CRM',function(){openProj('pt-ri')},'i-grid','Section'],['Project: Darnoc IT E-Commerce',function(){openProj('pt-dn')},'i-grid','Section'],['Project: Quotation & Mailer',function(){openProj('pt-tfp')},'i-mail','Section'],
     ['Project: Riing Catering',function(){openProj('pt-rc')},'i-grid','Section'],['Project: Zen Birthday',function(){openProj('pt-zen')},'i-grid','Section'],['Experience and education','experience','i-clock','Section'],
     ['Skills','skills','i-plug','Section'],['Contact','contact','i-mail','Section'],
@@ -1729,7 +2423,8 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
     ['Download my résumé (PDF)',function(){var a=document.createElement('a');a.href='assets/Resume_Idham_Hakim.pdf';a.download='Resume_Idham_Hakim.pdf';document.body.appendChild(a);a.click();a.remove()},'i-cv','Action'],
     ['GitHub',function(){location.href='https://github.com/ezzzy01'},'i-arrow','Link'],
     ['LinkedIn',function(){location.href='https://www.linkedin.com/in/idham-hakim-29b676270'},'i-arrow','Link']];
-  function openProj(id){var t=$(id);if(!t)return;t.click();document.querySelector('.psel').scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'start'})}
+  document.addEventListener('click',function(e){var a=e.target.closest('a[data-proj]');if(!a||a.closest('dialog'))return;e.preventDefault();openProj(a.getAttribute('data-proj'))});
+  function openProj(id){var t=$(id);if(!t)return;unfoldFor(id);t.click();document.querySelector('.psel').scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'start'})}
   var kd=$('cmdk'), kq=$('kq'), kl=$('klist'), shown=[], sel=0;
   function kdraw(){var q=kq.value.trim().toLowerCase();shown=CMDS.filter(function(c){return !q||c[0].toLowerCase().indexOf(q)>=0||c[3].toLowerCase().indexOf(q)>=0});sel=Math.min(sel,Math.max(0,shown.length-1));
     kl.innerHTML=shown.length?shown.map(function(c,i){return '<li role="option" id="ko'+i+'" aria-selected="'+(i===sel)+'" data-i="'+i+'"><svg><use href="#'+c[2]+'"/></svg>'+esc(c[0])+'<small>'+c[3]+'</small></li>'}).join(''):'<li class="none">Nothing matches.</li>';
