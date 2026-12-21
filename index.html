@@ -708,6 +708,102 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
   .tfoot{margin-top:8px}.tfoot .btn{min-height:44px;flex:1}
   .mon{width:74%;max-width:280px}
 }
+/* stage 3: the big display. Always dark, like the workbench. */
+.scr .scrbtn{margin-top:4px;min-height:36px;padding:0 14px;border:1px solid #e07b52;border-radius:8px;background:rgba(224,123,82,.12);color:#f0a583;font:600 13px/1 var(--mono);cursor:pointer}
+.scr .scrbtn:hover{background:rgba(224,123,82,.25)}
+.part.done{opacity:1;border-style:solid;cursor:pointer}
+dialog.disp{--card:#1d1c1b;--ink:#ece8e1;--muted:#a8a299;--line:#3d3a36;--line2:#57534c;--hover:#2e2c29;--accent:#e07b52;--accent-h:#ea9271;--accent-ink:#1f1e1c;
+  --mono:ui-monospace,"JetBrains Mono","Cascadia Code",Menlo,Consolas,monospace;color-scheme:dark;
+  width:min(1000px,calc(100% - 32px));max-width:none;height:min(780px,calc(100% - 32px));max-height:none;padding:0;border:10px solid #1b1a19;border-radius:16px;
+  background:#0d0e10;color:var(--ink);box-shadow:0 0 0 1px #3a3632,0 30px 80px rgba(0,0,0,.6)}
+dialog.disp[open]{display:flex;flex-direction:column;animation:dispin .3s ease-out}
+@keyframes dispin{from{opacity:0;transform:scale(.96)}}
+dialog.disp::backdrop{background:rgba(8,8,9,.78)}
+.xbar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);font:600 13px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.xbar b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xbar .btn{min-height:40px}
+.xled{width:9px;height:9px;border-radius:50%;background:#7ccb92;box-shadow:0 0 8px #7ccb92;flex:none}
+.xtabs{display:flex;gap:6px;padding:10px 14px 0;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.xtabs::-webkit-scrollbar{display:none}
+.xtabs button{flex:none;min-height:42px;padding:0 14px;border:1px solid transparent;border-bottom:0;border-radius:8px 8px 0 0;background:none;color:var(--muted);font:600 14px/1 system-ui,sans-serif;cursor:pointer}
+.xtabs button:hover{color:var(--ink)}
+.xtabs button[aria-current="true"]{background:#17181b;border-color:var(--line);color:var(--ink);box-shadow:inset 0 2px 0 var(--accent)}
+.xbody{flex:1;overflow:auto;padding:24px 26px 30px;background:#17181b;outline:none}
+.xbody h3{font-size:24px;letter-spacing:-.02em}
+.xbody h4{font-size:16px}
+.xbody .dk2{font:600 13px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.xbody .dl{color:var(--muted);margin-top:6px}
+.xbody .dp{margin-top:12px;max-width:68ch}
+.dacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.dacts .btn{min-height:44px}
+.xfoot{display:flex;justify-content:space-between;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:#0d0e10}
+.xfoot .btn{min-height:44px}
+.xfoot .btn:only-child{margin-left:auto}
+/* CPU: spec sheet */
+.spec{display:grid;grid-template-columns:max-content 1fr;gap:0;margin:18px 0 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;max-width:720px}
+.spec dt,.spec dd{margin:0;padding:10px 14px;border-top:1px solid var(--line)}
+.spec dt:first-of-type,.spec dd:first-of-type{border-top:0}
+.spec dt{font:600 13px/1.5 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;background:#131416}
+/* RAM: sticks */
+.sticks{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.stick{position:relative;padding:14px 16px 14px 22px;border:1px solid var(--line);border-radius:8px;background:#1b1d21}
+.stick::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;border-radius:8px 0 0 8px;background:#2f5f8a}
+.stick.edu::before{background:#7a5c2e}
+.stick .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px}
+.stick .slotn{font:600 13px/1.4 var(--mono);color:var(--muted)}
+.stick .when{font:13px/1.4 var(--mono);color:var(--muted)}
+.stick .org{color:var(--muted);font-size:14.5px}
+.stick p{font-size:14.5px;margin-top:6px}
+.stick .now{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#22362a;color:#7ccb92;font:600 13px/1.5 var(--mono)}
+/* GPU: Ask Pylon */
+.qchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.qchips button{min-height:44px;padding:6px 14px;border:1px solid var(--line2);border-radius:999px;background:#1b1d21;color:var(--ink);font:500 14.5px/1.3 system-ui,sans-serif;cursor:pointer;text-align:left}
+.qchips button:hover{border-color:var(--accent)}
+.qchips button[aria-pressed="true"]{border-color:var(--accent);background:#2a1f1a}
+.pchat{margin-top:16px;min-height:120px;padding:16px;border:1px solid var(--line);border-radius:10px;background:#111215}
+.pchat .q{margin-left:auto;max-width:80%;width:fit-content;padding:8px 12px;border-radius:12px 12px 2px 12px;background:#2e2c29;font-size:14.5px}
+.pchat .a{margin-top:12px;font-size:14.5px;display:grid;gap:10px}
+.pchat .a>*{animation:blk .35s ease both}
+@keyframes blk{from{opacity:0;transform:translateY(6px)}}
+.pchat .look{color:var(--muted)}
+.pchat .rtw{overflow-x:auto}
+.pchat table{border-collapse:collapse;font-size:13.5px;min-width:100%}
+.pchat th,.pchat td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.pchat th{color:var(--muted);font-weight:600}
+.pchat td.r{text-align:right;font-variant-numeric:tabular-nums}
+.pchat img{border-radius:8px;width:100%;height:auto;max-width:620px;background:#fff}
+.pchat ul{margin:0;padding-left:20px}
+.pchat .wait{color:var(--muted);font:13px/1.5 var(--mono)}
+.gkpi{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:18px 0 0;padding:0}
+.gkpi div{padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#1b1d21}
+.gkpi dt{font-size:13px;color:var(--muted)}
+.gkpi dd{margin:0;font:700 22px/1.3 var(--mono);color:var(--accent)}
+/* M.2: drives */
+.drives{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.drive{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#1b1d21}
+.drive img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;background:#fff;border-bottom:1px solid var(--line)}
+.drive .db{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.drive .dn{font:600 13px/1.4 var(--mono);color:var(--muted)}
+.drive .tags{font:13px/1.5 var(--mono);color:#f0a583}
+.drive p{font-size:14.5px}
+.drive .btn{align-self:flex-start;margin-top:auto;min-height:44px}
+.drive .db>.btn{margin-top:10px}
+/* PSU: rails */
+.rails{display:grid;gap:12px;margin-top:16px}
+.rail{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#1b1d21}
+.rail h4{display:flex;align-items:center;gap:8px;font:600 13px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.rail h4::before{content:"";width:22px;height:4px;border-radius:2px;background:var(--rc,#e07b52)}
+.rail ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.rail li{padding:5px 10px;border-radius:6px;background:#26282d;font-size:14px}
+@media (max-width:760px){.gkpi{grid-template-columns:repeat(3,1fr)}.drives{grid-template-columns:1fr}}
+@media (max-width:600px){
+  dialog.disp{width:100%;height:100%;border-width:0;border-radius:0}
+  .xbody{padding:18px 16px 24px}
+  .spec{grid-template-columns:1fr}.spec dt{border-top:1px solid var(--line);padding-bottom:2px}.spec dd{border-top:0;padding-top:2px}
+  .gkpi{grid-template-columns:1fr 1fr}
+  .scr .scrbtn{min-height:44px}
+  .xfoot .btn{flex:1}
+}
 @media (prefers-reduced-motion:reduce){.rig.open .glass{transform:none;opacity:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}html{scroll-behavior:auto}}
 </style>
@@ -856,7 +952,7 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
     <div class="tray" id="tray" hidden>
       <div class="thead"><h2>Parts tray</h2><span class="pcount" id="pcount">0 of 5 in</span></div>
       <div class="prog" aria-hidden="true"><span id="pbar"></span></div>
-      <p><span class="dk">Click a part to put it in, or drag it into the case.</span><span class="ph">Tap a part to put it in.</span></p>
+      <p><span class="dk">Click a part to put it in, or drag it into the case. Click it again to open it.</span><span class="ph">Tap a part to put it in, then tap it again to open it.</span></p>
       <ul>
         <li><button class="part" type="button" data-part="cpu"><svg viewBox="0 0 40 28"><rect x="10" y="4" width="20" height="20" rx="2" fill="#3a3632" stroke="#8f8981"/><rect x="15" y="9" width="10" height="10" fill="#c9c2b5"/></svg><b>CPU</b><span>About me</span></button></li>
         <li><button class="part" type="button" data-part="ram"><svg viewBox="0 0 40 28"><rect x="2" y="8" width="36" height="12" rx="1.5" fill="#2f5f8a"/><path d="M6 11h4v6H6zM13 11h4v6h-4zM20 11h4v6h-4zM27 11h4v6h-4z" fill="#1b1a19"/></svg><b>RAM</b><span>Experience</span></button></li>
@@ -1677,7 +1773,7 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
     <div class="sh"><div class="eyebrow">Skills</div><h2>What I work with</h2></div>
     <div class="card skills">
       <div><h3>Languages</h3><div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Java</span><span class="tag">PHP</span><span class="tag">JavaScript</span><span class="tag">Dart</span></div></div>
-      <div><h3>Frameworks</h3><div class="tags"><span class="tag">FastAPI</span><span class="tag">pandas</span><span class="tag">Tkinter</span><span class="tag">Flutter</span></div></div>
+      <div><h3>Frameworks</h3><div class="tags"><span class="tag">Laravel</span><span class="tag">FastAPI</span><span class="tag">pandas</span><span class="tag">Tkinter</span><span class="tag">Flutter</span></div></div>
       <div><h3>Data &amp; ERP</h3><div class="tags"><span class="tag">SAP Business One</span><span class="tag">SQL Server</span><span class="tag">MySQL</span><span class="tag">Snowflake</span><span class="tag">Redshift</span><span class="tag">Talend</span><span class="tag">Tableau</span><span class="tag">UiPath</span></div></div>
       <div><h3>AI &amp; ops</h3><div class="tags"><span class="tag">AI assistants</span><span class="tag">LLM tool calling</span><span class="tag">Local LLMs (Ollama)</span><span class="tag">Prompt design</span><span class="tag">Linux</span><span class="tag">Docker</span><span class="tag">Caddy</span><span class="tag">systemd</span><span class="tag">Tailscale</span><span class="tag">Git</span></div></div>
     </div>
@@ -1733,6 +1829,12 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
   <div class="kfoot"><span><kbd>↑</kbd><kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to choose</span></div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog class="disp" id="disp" aria-labelledby="dispT">
+  <div class="xbar"><span class="xled" aria-hidden="true"></span><b id="dispT">Display</b><button class="btn sm" id="dispX" type="button">Close</button></div>
+  <div class="xtabs" id="dispTabs" aria-label="Installed parts"></div>
+  <div class="xbody" id="dispB" tabindex="-1"></div>
+  <div class="xfoot" id="dispF"></div>
+</dialog>
 <dialog class="lb" id="lb" aria-label="Screenshot"><button type="button" aria-label="Close">×</button><img alt=""><p></p></dialog>
 <script>
 (function(){
@@ -1932,7 +2034,8 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
     new IntersectionObserver(function(es){topIn=es[0].isIntersecting;set()},{rootMargin:'-70px 0px 0px 0px'}).observe(top);
     new IntersectionObserver(function(es){ctIn=es[0].isIntersecting;set()}).observe(ct)})();
 
-  // ---- Build my PC: the workbench. Open the side panel, then click, tap or drag parts into the case.
+  // ---- Build my PC: the workbench. Open the side panel, then click, tap or drag parts into the case;
+  //      each part opens its piece of the portfolio on the big display (#disp).
   (function(){var rig=$('rig');if(!rig)return;
     var ob=$('openCase'),tray=$('tray'),scr=$('scr'),st=$('rstat'),caseEl=rig.querySelector('.case'),all=$('instAll'),reset=$('instReset');
     var ORDER=['cpu','ram','gpu','m2','psu'];
@@ -1943,31 +2046,33 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
       psu:['Power supply','Skills','the bay at the bottom of the case']};
     var LAB={cpu:0,ram:1,gpu:2,m2:3,psu:4},labs=rig.querySelectorAll('.slab'),have={};
     function each(sel,f){[].forEach.call(rig.querySelectorAll(sel),f)}
-    function say(h,t){scr.innerHTML='<p class="s1">'+esc(h)+'</p><p>'+esc(t)+'</p>'}
+    function say(h,t,k){scr.innerHTML='<p class="s1">'+esc(h)+'</p><p>'+esc(t)+'</p>'+(k?'<button class="scrbtn" type="button" data-open="'+k+'">Open the screen</button>':'')}
     function n(){return ORDER.filter(function(k){return have[k]}).length}
     function hint(k,on){each('[data-slot="'+k+'"]',function(s){s.classList.toggle('hint',on&&!have[k])})}
     function sync(){var c=n();$('pcount').textContent=c+' of 5 in';$('pbar').style.width=(c*20)+'%';
       rig.classList.toggle('ready',c===5);all.hidden=c===5;reset.hidden=c===0}
     function put(k,quiet){if(have[k]||!PARTS[k])return;have[k]=true;var p=PARTS[k];hint(k,false);
       rig.classList.add('has-'+k);rig.querySelector('[data-inst="'+k+'"]').classList.add('on');labs[LAB[k]].classList.add('done');
-      var b=tray.querySelector('[data-part="'+k+'"]');b.classList.add('done');b.setAttribute('aria-disabled','true');
-      b.setAttribute('aria-label',p[0]+', '+p[1]+': installed');sync();if(quiet)return;var c=n();
-      if(c===5){say('ALL 5 PARTS IN','Press the power button on the case to boot it.');st.textContent='All five parts are in. The PC is ready to boot.'}
-      else{say(p[0].toUpperCase()+' IN · '+p[1],c+' of 5 parts in.');st.textContent=p[0]+' ('+p[1]+') is in. '+c+' of 5 parts in.'}}
+      var b=tray.querySelector('[data-part="'+k+'"]');b.classList.add('done');
+      b.setAttribute('aria-label',p[0]+', '+p[1]+': installed. Open it on the screen.');sync();if(quiet)return;var c=n();
+      if(c===5){say('ALL 5 PARTS IN','Press the power button on the case to boot it.',k);st.textContent='All five parts are in. The PC is ready to boot.'}
+      else{say(p[0].toUpperCase()+' IN · '+p[1],c+' of 5 parts in.',k);st.textContent=p[0]+' ('+p[1]+') is in. '+c+' of 5 parts in.'}}
     function startOver(){have={};ORDER.forEach(function(k){rig.classList.remove('has-'+k)});
       each('.inst',function(g){g.classList.remove('on')});each('.slab',function(l){l.classList.remove('done')});
-      each('.part',function(b){b.classList.remove('done');b.removeAttribute('aria-disabled');b.removeAttribute('aria-label')});
+      each('.part',function(b){b.classList.remove('done');b.removeAttribute('aria-label')});
       sync();say('SIDE PANEL OFF','0 of 5 parts in. Pick a part from the tray.');st.textContent='All parts taken out. 0 of 5 parts in.'}
     ob.addEventListener('click',function(){var o=!rig.classList.contains('open');
       rig.classList.toggle('open',o);ob.setAttribute('aria-expanded',String(o));ob.textContent=o?'Close the side panel':'Open the side panel';tray.hidden=!o;
-      if(o){var c=n();say(c===5?'ALL 5 PARTS IN':'SIDE PANEL OFF',c===5?'Press the power button on the case to boot it.':c+' of 5 parts in. Pick a part from the tray.');
+      if(o){var c=n();say(c===5?'ALL 5 PARTS IN':'SIDE PANEL OFF',c===5?'Press the power button on the case to boot it.':c+' of 5 parts in. Pick a part from the tray.',c?ORDER.filter(function(k){return have[k]})[0]:'');
         st.textContent='Side panel open. Put the parts from the tray into the case.'}
       else{say('NO SIGNAL','Build the PC to boot it up');st.textContent='Side panel closed. '+n()+' of 5 parts in.'}});
     all.addEventListener('click',function(){var i=0;ORDER.forEach(function(k){if(!have[k]){var d=REDUCE?0:(i++)*260;setTimeout(function(){put(k)},d)}})});
     reset.addEventListener('click',startOver);
-    // click / tap / keyboard: put the part in
+    scr.addEventListener('click',function(e){var b=e.target.closest('[data-open]');if(b)show(b.getAttribute('data-open'))});
+    // click / tap / keyboard: put the part in; an installed part opens on the screen
     var dragged=false;
-    tray.addEventListener('click',function(e){var b=e.target.closest('.part');if(!b)return;if(dragged){dragged=false;return}put(b.getAttribute('data-part'))});
+    tray.addEventListener('click',function(e){var b=e.target.closest('.part');if(!b)return;if(dragged){dragged=false;return}
+      var k=b.getAttribute('data-part');if(have[k])show(k);else put(k)});
     // show where a part goes while pointing at it
     tray.addEventListener('pointerover',function(e){var b=e.target.closest('.part');if(b&&e.pointerType==='mouse')hint(b.getAttribute('data-part'),true)});
     tray.addEventListener('pointerout',function(e){var b=e.target.closest('.part');if(b&&!(e.relatedTarget&&b.contains(e.relatedTarget)))hint(b.getAttribute('data-part'),false)});
@@ -1986,8 +2091,78 @@ dialog.sheet nav a:hover,dialog.sheet nav a:focus-visible{background:var(--hover
         if(ev.type==='pointerup'&&over(ev.clientX,ev.clientY)){gh.remove();put(k)}
         else{var r=b.getBoundingClientRect();gh.classList.add('back');gh.style.transform='translate('+r.left+'px,'+r.top+'px)';hint(k,false);setTimeout(function(){gh.remove()},260)}}
       addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
-    $('skipBuild').addEventListener('click',function(e){e.preventDefault();var t=$('plain');
-      t.scrollIntoView({behavior:REDUCE?'auto':'smooth'});t.focus({preventScroll:true})});
+    function goPlain(id,tab){if(d.open)d.close();if(tab&&$(tab))$(tab).click();var t=$(id);
+      t.scrollIntoView({behavior:REDUCE?'auto':'smooth'});t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}
+    $('skipBuild').addEventListener('click',function(e){e.preventDefault();goPlain('plain')});
+
+    // ---- the big display: one tab per installed part
+    var d=$('disp'),dB=$('dispB'),dT=$('dispT'),dTabs=$('dispTabs'),dF=$('dispF'),cur='';
+    var MAIL='mailto:'+EMAIL;
+    function btn(t,attrs,cls){return '<a class="btn'+(cls?' '+cls:'')+'" '+attrs+'>'+esc(t)+'</a>'}
+    var RENDER={
+      cpu:function(){return '<div class="dk2">CPU · About me</div><h3>Idham Hakim</h3>'+
+        '<p class="dl">AI Solution Executive · Kuala Lumpur, Malaysia</p>'+
+        '<p class="dp">I put AI models to work inside the systems a business already runs on. People ask in plain language and get answers they can trust, and routine work gets done automatically.</p>'+
+        '<dl class="spec"><dt>Model</dt><dd>Idham Hakim</dd><dt>Role</dt><dd>AI Solution Executive (K-Youth Programme), TFP Digital Sdn. Bhd.</dd>'+
+        '<dt>Base</dt><dd>Kuala Lumpur, Malaysia</dd><dt>Built for</dt><dd>AI for ERP, databases, spreadsheets, email and documents</dd>'+
+        '<dt>Main cores</dt><dd>Python, SQL, PHP (Laravel), JavaScript</dd><dt>Trained at</dt><dd>BIT (Hons) Software Engineering, UniKL MIIT, 2026</dd>'+
+        '<dt>Runs on</dt><dd>Linux, Docker, local AI models on my own GPU</dd></dl>'+
+        '<div class="dacts">'+btn('Email me','href="'+MAIL+'"','pri')+btn('Résumé (PDF)','href="assets/Resume_Idham_Hakim.pdf" download="Resume_Idham_Hakim.pdf"')+
+        btn('GitHub','href="https://github.com/ezzzy01"')+btn('LinkedIn','href="https://www.linkedin.com/in/idham-hakim-29b676270"')+'</div>'},
+      ram:function(){var J=[['A1','AI Solution Executive (K-Youth Programme)','Sep 2026 – present','MBP Solutions (TFP Group), at TFP Digital Sdn. Bhd., Kuala Lumpur','',1],
+          ['A2','IT Support Technician (Internship)','Sep 2025 – Feb 2026','Q At Work (QAW)','Daily health checks on Talend, Tableau and Snowflake; Snowflake cost reports; UiPath reconciliation runs; about 50 tickets a week and KPI reporting.'],
+          ['B1','Technician (Internship)','Mar 2021 – Jul 2021','Kejuruteraan Perkasa Jaya Zic','']],
+        E=[['B2','Bachelor of Information Technology (Hons) in Software Engineering','2022 – 2026','UniKL MIIT','CGPA 3.50 · Dean\u2019s List ×3'],
+          ['B3','Diploma in Computer Engineering','2019 – 2022','MSU','CGPA 3.38 · Dean\u2019s List ×3']];
+        function li(x,edu){return '<li class="stick'+(edu?' edu':'')+'"><div class="top"><span class="slotn">Slot '+x[0]+'</span><span class="when">'+esc(x[2])+'</span></div>'+
+          '<h4>'+esc(x[1])+(x[5]?'<span class="now">Now</span>':'')+'</h4><div class="org">'+esc(x[3])+'</div>'+(x[4]?'<p>'+esc(x[4])+'</p>':'')+'</li>'}
+        return '<div class="dk2">RAM · Experience</div><h3>Where I\u2019ve worked and studied</h3><p class="dl">Blue sticks are jobs, brown sticks are studies.</p>'+
+          '<ul class="sticks">'+J.map(function(x){return li(x)}).join('')+E.map(function(x){return li(x,1)}).join('')+'</ul>'},
+      gpu:function(){var R=[];try{R=JSON.parse($('replayData').textContent)}catch(e){}
+        return '<div class="dk2">GPU · AI work</div><h3>Ask Pylon</h3>'+
+          '<p class="dp">Pylon AI is my self-hosted AI assistant for SAP Business One. It runs on a local model on the company\u2019s own GPU. Pick a question: these are real answers recorded from the app on SAP\u2019s public demo company.</p>'+
+          '<div class="qchips">'+R.map(function(r,i){return '<button type="button" data-q="'+i+'" aria-pressed="false">'+esc(r.short||r.q)+'</button>'}).join('')+'</div>'+
+          '<div class="pchat" id="pchat" aria-live="polite"><p class="wait">&gt; waiting for a question_</p></div>'+
+          '<dl class="gkpi"><div><dt>AI tools</dt><dd>55</dd></div><div><dt>One-click reports</dt><dd>12</dd></div><div><dt>SAP document types</dt><dd>20</dd></div><div><dt>Tables kept offline</dt><dd>47</dd></div><div><dt>Roles</dt><dd>5</dd></div></dl>'+
+          '<div class="dacts">'+btn('Open the full app as a guest','href="'+GUEST+'"','pri')+btn('Read the full Pylon AI project','href="#project" data-go="project"')+'</div>'},
+      m2:function(){var P=[['Pylon AI','02-answer-table-960.webp','SAP Business One · Local AI · In daily use','A self-hosted AI assistant and dashboard for SAP Business One. Anyone asks in plain language and gets exact figures, tables, charts or an Excel file in seconds.','project',''],
+          ['ClientConnect CRM','cc-dashboard-960.webp','Laravel 13 · MySQL · 144 tests','A CRM and helpdesk built as a one-week technical take-home: customers, support tickets, CSV and PDF reports, three roles and a local AI helper.','work','pt-ri'],
+          ['Darnoc IT E-Commerce','dn-pcbuild-960.webp','PHP · MySQL · Final-year project','One store with three roles: customers shop, build a PC, trade in old parts and get support; staff run orders, stock and promotions.','work','pt-dn'],
+          ['Quotation & Mailer','qt-quotation-960.webp','Desktop app · At work','A whole year of SAP maintenance quotations in one run, sent through Outlook, with replies tracked so reminders stop by themselves.','work','pt-tfp'],
+          ['Riing Catering','rc-home-960.webp','Website · Group project','A catering site with a photo menu and a free-quote form; every request is saved in MySQL for the team to follow up.','work','pt-rc'],
+          ['Zen Birthday','zen-welcome.webp','Mobile app · Academic','Book a hall, pick a package, work out the payment with a discount code, and rate the service.','work','pt-zen']];
+        return '<div class="dk2">M.2 drives · Projects</div><h3>What\u2019s on the drives</h3><p class="dl">Six projects. Open one to see all its screens and how it\u2019s built.</p>'+
+          '<ul class="drives">'+P.map(function(p,i){return '<li class="drive"><img src="assets/img/'+p[1]+'" alt="'+esc(p[0])+' screenshot" loading="lazy" decoding="async">'+
+            '<div class="db"><span class="dn">Drive '+(i+1)+'</span><h4>'+esc(p[0])+'</h4><span class="tags">'+esc(p[2])+'</span><p>'+esc(p[3])+'</p>'+
+            btn('Open the project','href="#'+p[4]+'" data-go="'+p[4]+'"'+(p[5]?' data-tab="'+p[5]+'"':''))+'</div></li>'}).join('')+'</ul>'},
+      psu:function(){var S=[['Languages','#e07b52',['Python','SQL','PHP','JavaScript','Java','Dart']],['Frameworks','#8bb8e8',['Laravel','FastAPI','pandas','Tkinter','Flutter']],
+          ['Data & ERP','#7ccb92',['SAP Business One','SQL Server','MySQL','Snowflake','Redshift','Talend','Tableau','UiPath']],
+          ['AI & ops','#e3a54a',['AI assistants','LLM tool calling','Local LLMs (Ollama)','Prompt design','Linux','Docker','Caddy','systemd','Tailscale','Git']]];
+        return '<div class="dk2">Power supply · Skills</div><h3>What powers the build</h3><p class="dl">One power rail for each area.</p>'+
+          '<div class="rails">'+S.map(function(s){return '<div class="rail" style="--rc:'+s[1]+'"><h4>'+esc(s[0])+'</h4><ul>'+s[2].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'}).join('')+'</div>'}
+    };
+    function show(k){if(!have[k])return;cur=k;var p=PARTS[k];dT.textContent='Display · '+p[0]+' · '+p[1];
+      dTabs.innerHTML=ORDER.filter(function(x){return have[x]}).map(function(x){return '<button type="button" data-tab="'+x+'" aria-current="'+(x===k)+'">'+esc(PARTS[x][1])+'</button>'}).join('');
+      dB.innerHTML=RENDER[k]();dB.scrollTop=0;
+      var i=ORDER.indexOf(k),prev=null,next=ORDER[i+1]||null;for(var j=i-1;j>=0;j--)if(have[ORDER[j]]){prev=ORDER[j];break}
+      dF.innerHTML=(prev?'<button class="btn" type="button" data-tab="'+prev+'">← '+esc(PARTS[prev][1])+'</button>':'')+
+        (next?(have[next]?'<button class="btn pri" type="button" data-tab="'+next+'">'+esc(PARTS[next][1])+' →</button>'
+          :'<button class="btn pri" type="button" data-put="'+next+'">Put in the '+esc(PARTS[next][0])+' next →</button>')
+          :'<button class="btn pri" type="button" data-close>Back to the workbench</button>');
+      if(!d.open)d.showModal();dB.focus({preventScroll:true})}
+    function play(i){var R=JSON.parse($('replayData').textContent)[i],c=$('pchat');if(!R)return;
+      [].forEach.call(dB.querySelectorAll('.qchips button'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-q')==i))});
+      c.innerHTML='<div class="q">'+esc(R.q)+'</div><div class="a"><p class="wait">&gt; Pylon is thinking_</p></div>';var a=c.querySelector('.a'),t=play.t=(play.t||0)+1;
+      R.blocks.forEach(function(h,j){setTimeout(function(){if(play.t!==t)return;if(j===0)a.innerHTML='';a.insertAdjacentHTML('beforeend',h)},REDUCE?0:500+j*550)})}
+    d.addEventListener('click',function(e){if(e.target===d){d.close();return}
+      var b=e.target.closest('[data-tab],[data-put],[data-close],[data-q],[data-go]');if(!b)return;
+      if(b.hasAttribute('data-go')){e.preventDefault();goPlain(b.getAttribute('data-go'),b.getAttribute('data-tab'));return}
+      if(b.hasAttribute('data-q'))play(+b.getAttribute('data-q'));
+      else if(b.hasAttribute('data-put')){var k=b.getAttribute('data-put');put(k);show(k)}
+      else if(b.hasAttribute('data-close'))d.close();
+      else show(b.getAttribute('data-tab'))});
+    $('dispX').addEventListener('click',function(){d.close()});
+    d.addEventListener('close',function(){play.t=(play.t||0)+1;var b=tray.querySelector('[data-part="'+cur+'"]');if(b&&!tray.hidden)b.focus({preventScroll:true})});
     sync()})();
 
   // ---- the section in view is marked in the top bar
