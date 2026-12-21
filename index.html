@@ -866,6 +866,19 @@ kbd{display:inline-block;padding:1px 6px;border:1px solid #57534c;border-bottom-
 @media (max-width:600px){.pwrbtn::after{display:none}
   .btab,.btab tbody{display:block}.btab tr{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;padding:10px 0;border-bottom:1px solid rgba(201,214,224,.18)}
   .btab th,.btab td{display:block;padding:0;border:0;width:auto}.btab th{grid-column:1/-1}.btab td:last-child:empty{display:none}.btab .btn{min-height:44px}}
+.rlive{font:13px/1.5 var(--mono);color:#7ccb92;margin-top:2px}
+.rlive::before{content:"● "}
+.livebox{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:14px;padding:12px 14px;border:1px solid #2f5a3c;border-radius:10px;background:#162019}
+.livebox p{flex:1;min-width:220px;font-size:14.5px}
+.livebox .btn{min-height:44px}
+.ldot{width:9px;height:9px;border-radius:50%;background:#7ccb92;box-shadow:0 0 8px #7ccb92;flex:none;display:inline-block}
+.svch{margin-top:20px}
+.svcs{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;max-width:520px}
+.svcs li{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#1b1d21;font-size:14.5px}
+.svcs b{margin-left:auto;font:600 13px/1.4 var(--mono);color:#7ccb92}
+.svcs li.down .ldot{background:#57534c;box-shadow:none}.svcs li.down b{color:var(--muted)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.csent{padding:14px;border-radius:10px;background:#22362a;color:#7ccb92;font-weight:600}
 @media (prefers-reduced-motion:reduce){.rig.open .glass{transform:none;opacity:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}html{scroll-behavior:auto}}
 </style>
@@ -950,6 +963,7 @@ kbd{display:inline-block;padding:1px 6px;border:1px solid #57534c;border-bottom-
         <a href="assets/Resume_Idham_Hakim.pdf" download="Resume_Idham_Hakim.pdf"><svg><use href="#i-cv"/></svg>Résumé (PDF)</a>
       </div>
       <p class="rstat" id="rstat" aria-live="polite">The PC is switched off.</p>
+      <p class="rlive" id="rlive" hidden></p>
     </div>
 
     <div class="scene">
@@ -1903,6 +1917,7 @@ kbd{display:inline-block;padding:1px 6px;border:1px solid #57534c;border-bottom-
 (function(){
   var root=document.documentElement, $=function(id){return document.getElementById(id)};
   var REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var API=/^(127\.0\.0\.1|localhost)$/.test(location.hostname)?'http://172.17.0.1:8095/portfolio-api':'https://archlinux.taila38d1a.ts.net:8443/portfolio-api';
   var EMAIL='idhamproaqw98@gmail.com', GUEST='https://archlinux.taila38d1a.ts.net:8443/portal/guest', TRY='https://archlinux.taila38d1a.ts.net:8443/sapb1/try';
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 
@@ -2110,6 +2125,14 @@ kbd{display:inline-block;padding:1px 6px;border:1px solid #57534c;border-bottom-
     var LAB={cpu:0,ram:1,gpu:2,m2:3,psu:4},labs=rig.querySelectorAll('.slab'),have={},on=false,booting=false;
     var EXTRA={bios:['BIOS','Summary'],bench:['Benchmark','Benchmark'],net:['Network','Contact'],rig:['This rig','The real PC']};
     var TABS=['bios','cpu','ram','gpu','m2','psu','bench','net','rig'];
+    // ---- the homelab API (Laravel, on my own PC): live status, the build counter and the contact form.
+    //      Everything still works when it can't be reached (my PC is off): the page just says so.
+    var live=null,builtSent=false;
+    function api(path,opt){var c=window.AbortController?new AbortController():null;setTimeout(function(){if(c)c.abort()},opt&&opt.method?8000:3500);
+      return fetch(API+path,Object.assign({cache:'no-store',signal:c?c.signal:undefined,headers:{'Accept':'application/json','Content-Type':'application/json'}},opt||{}))}
+    function showLive(){var el=$('rlive');if(!live){el.hidden=true;return}
+      el.textContent='Live from my homelab · '+live.builds+' PC'+(live.builds===1?'':'s')+' built by visitors so far';el.hidden=false}
+    api('/status').then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.ok){live=j;showLive()}}).catch(function(){});
     var pwrB=$('pwrBtn'),powerOn=$('powerOn'),openBios=$('openBios');
     function avail(k){return EXTRA[k]?on:!!have[k]}
     function meta(k){return PARTS[k]||EXTRA[k]}
@@ -2143,7 +2166,8 @@ kbd{display:inline-block;padding:1px 6px;border:1px solid #57534c;border-bottom-
       scr.innerHTML='<div class="post"></div>';var box=scr.firstChild;st.textContent='Powering on. Running the self test.';
       L.forEach(function(l,i){setTimeout(function(){if(boot.t!==t)return;box.insertAdjacentHTML('beforeend','<p>'+esc(l)+'</p>')},REDUCE?0:300+i*330)});
       setTimeout(function(){if(boot.t!==t)return;booting=false;on=true;rig.classList.remove('booting');rig.classList.add('on');sync();
-        say('BOOTED · IH-BIOS','Your system summary is ready.','bios');st.textContent='The PC is on. The BIOS shows the system summary.';show('bios')},REDUCE?50:300+L.length*330+450)}
+        say('BOOTED · IH-BIOS','Your system summary is ready.','bios');
+        if(live&&!builtSent){builtSent=true;api('/builds',{method:'POST',body:'{}'}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){live.builds=j.builds;showLive();var b=$('bBuilds');if(b)b.textContent=j.builds+(j.builds===1?' PC':' PCs')+' built on this page by visitors, yours included'}}).catch(function(){})}st.textContent='The PC is on. The BIOS shows the system summary.';show('bios')},REDUCE?50:300+L.length*330+450)}
     pwrB.addEventListener('click',boot);powerOn.addEventListener('click',boot);openBios.addEventListener('click',function(){show('bios')});
     scr.addEventListener('click',function(e){var b=e.target.closest('[data-open]');if(b)show(b.getAttribute('data-open'))});
     // click / tap / keyboard: put the part in; an installed part opens on the screen
@@ -2200,6 +2224,7 @@ kbd{display:inline-block;padding:1px 6px;border:1px solid #57534c;border-bottom-
           '<p class="dp">Pylon AI is my self-hosted AI assistant for SAP Business One. It runs on a local model on the company\u2019s own GPU. Pick a question: these are real answers recorded from the app on SAP\u2019s public demo company.</p>'+
           '<div class="qchips">'+R.map(function(r,i){return '<button type="button" data-q="'+i+'" aria-pressed="false">'+esc(r.short||r.q)+'</button>'}).join('')+'</div>'+
           '<div class="pchat" id="pchat" aria-live="polite"><p class="wait">&gt; waiting for a question_</p></div>'+
+          (live&&live.services&&live.services.pylon&&live.services.pylon.up?'<div class="livebox"><span class="ldot"></span><p><b>Pylon AI is online right now.</b> Ask it your own question, answered live by a local model on my GPU.</p><a class="btn pri" href="#project" data-go="project" data-tab="t-try">Ask your own question</a></div>':'')+
           '<dl class="gkpi"><div><dt>AI tools</dt><dd>55</dd></div><div><dt>One-click reports</dt><dd>12</dd></div><div><dt>SAP document types</dt><dd>20</dd></div><div><dt>Tables kept offline</dt><dd>47</dd></div><div><dt>Roles</dt><dd>5</dd></div></dl>'+
           '<div class="dacts">'+btn('Open the full app as a guest','href="'+GUEST+'"','pri')+btn('Read the full Pylon AI project','href="#project" data-go="project"')+'</div>'},
       m2:function(){var P=[['Pylon AI','02-answer-table-960.webp','SAP Business One · Local AI · In daily use','A self-hosted AI assistant and dashboard for SAP Business One. Anyone asks in plain language and gets exact figures, tables, charts or an Excel file in seconds.','project',''],
@@ -2227,7 +2252,8 @@ kbd{display:inline-block;padding:1px 6px;border:1px solid #57534c;border-bottom-
       row('m2','Storage','6 projects · Pylon AI, ClientConnect CRM (Laravel), Darnoc IT and more')+
       row('psu','Power','4 skill rails · Python, SQL, PHP and Laravel, SAP Business One, local LLMs')+
       row('','Education','BIT (Hons) Software Engineering, UniKL MIIT, 2026 · CGPA 3.50')+
-      row('net','Network','idhamproaqw98@gmail.com · GitHub ezzzy01')+'</tbody></table></div>'+
+      row('net','Network','idhamproaqw98@gmail.com · GitHub ezzzy01')+
+      (live?'<tr><th scope="row">Visitors</th><td id="bBuilds">'+esc(live.builds+(live.builds===1?' PC':' PCs')+' built on this page by visitors')+'</td><td></td></tr>':'')+'</tbody></table></div>'+
       '<div class="dacts">'+btn('Save & Exit: download my résumé (PDF)','href="assets/Resume_Idham_Hakim.pdf" download="Resume_Idham_Hakim.pdf" id="saveExit"','pri')+
       '<button class="btn" type="button" data-bench>Run benchmark</button><button class="btn" type="button" data-tab="net">Contact me</button></div>'+
       '<p class="bkeys"><kbd>F10</kbd> Save &amp; Exit · <kbd>Esc</kbd> Back to the workbench</p>'};
@@ -2246,22 +2272,36 @@ kbd{display:inline-block;padding:1px 6px;border:1px solid #57534c;border-bottom-
       '<p class="nstat" id="nstat">'+(plug.done?'Link up · 1 Gbps':'Link down: no cable')+'</p>'+(plug.done?'':'<button class="btn pri" type="button" data-plug>Plug in the network cable</button>')+'</div>'+
       '<form class="cform" id="cform"'+(plug.done?'':' hidden')+' novalidate><label>Your name<input name="name" autocomplete="name" required maxlength="80"></label>'+
       '<label>Your email<input name="email" type="email" autocomplete="email" required maxlength="120"></label>'+
-      '<label>Message<textarea name="msg" rows="5" required maxlength="2000"></textarea></label><p class="cerr" id="cerr" aria-live="polite"></p>'+
-      '<button class="btn pri" type="submit">Send message</button><p class="dl">This opens your email app with the message ready to send.</p></form>'+
+      '<label>Message<textarea name="msg" rows="5" required maxlength="2000"></textarea></label>'+
+      '<div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div><p class="cerr" id="cerr" aria-live="polite"></p>'+
+      '<button class="btn pri" type="submit">Send message</button><p class="dl">'+(live?'Your message goes straight to my inbox.':'This opens your email app with the message ready to send.')+'</p></form>'+
       '<p class="dp">Or reach me directly at '+esc(EMAIL)+':</p><div class="dacts">'+btn('Email me','href="'+MAIL+'"')+btn('GitHub','href="https://github.com/ezzzy01"')+btn('LinkedIn','href="https://www.linkedin.com/in/idham-hakim-29b676270"')+'</div>'};
     function plug(){var b=dB.querySelector('.nbox');if(!b)return;b.classList.add('up');plug.done=true;var x=b.querySelector('[data-plug]');if(x)x.remove();
       setTimeout(function(){$('nstat').textContent='Link up · 1 Gbps';var f=$('cform');f.hidden=false;f.querySelector('input').focus()},REDUCE?0:700)}
     dB.addEventListener('submit',function(e){var f=e.target;if(f.id!=='cform')return;e.preventDefault();
-      var nm=f.name.value.trim(),em=f.email.value.trim(),m=f.msg.value.trim(),er=$('cerr');
+      var nm=f.name.value.trim(),em=f.email.value.trim(),m=f.msg.value.trim(),er=$('cerr'),sb=f.querySelector('[type=submit]');
       if(!nm||!m||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){er.textContent='Please fill in your name, a valid email and a message.';return}
-      er.textContent='Opening your email app…';
-      location.href=MAIL+'?subject='+encodeURIComponent('Portfolio message from '+nm)+'&body='+encodeURIComponent(m+'\n\n'+nm+'\n'+em)});
+      function mail(){er.textContent='Opening your email app…';
+        location.href=MAIL+'?subject='+encodeURIComponent('Portfolio message from '+nm)+'&body='+encodeURIComponent(m+'\n\n'+nm+'\n'+em)}
+      if(!live){mail();return}
+      sb.disabled=true;er.textContent='Sending…';
+      api('/contact',{method:'POST',body:JSON.stringify({name:nm,email:em,message:m,website:f.website.value})}).then(function(r){
+        return r.json().catch(function(){return {}}).then(function(j){
+          if(r.ok){f.innerHTML='<p class="csent">Message sent. Thank you, '+esc(nm)+'! I\u2019ll reply to '+esc(em)+'.</p>';return}
+          sb.disabled=false;
+          if(r.status===422&&j.errors){er.textContent=Object.keys(j.errors).map(function(k){return j.errors[k][0]}).join(' ');return}
+          er.textContent=(j.message||'Something went wrong.')+' You can also email me directly with the button below.'})
+      }).catch(function(){sb.disabled=false;mail()})});
     RENDER.rig=function(){return '<div class="dk2">This rig · The real PC</div><h3>The PC this site really runs on</h3>'+
       '<p class="dp">My demos, the ClientConnect live app and the Pylon AI guest mode run on this machine at home, with local AI models on its own GPU.</p>'+
       '<dl class="spec"><dt>CPU</dt><dd>AMD Ryzen 9 7900X3D, 12 cores</dd><dt>GPU</dt><dd>AMD Radeon RX 9070 XT</dd><dt>Memory</dt><dd>32 GB DDR5</dd>'+
       '<dt>Board</dt><dd>MSI X670E Gaming Plus WiFi</dd><dt>Storage</dt><dd>7 drives, about 4.7 TB (NVMe and hard drives)</dd>'+
       '<dt>System</dt><dd>Arch Linux, with Windows on a second drive</dd><dt>Local AI</dt><dd>Ollama with Qwen3, Gemma 3 and gpt-oss</dd>'+
-      '<dt>Online via</dt><dd>Docker, Caddy, systemd and Tailscale</dd></dl>'};
+      '<dt>Online via</dt><dd>Docker, Caddy, systemd and Tailscale</dd></dl>'+
+      '<h4 class="svch">Running on it right now</h4>'+(live?'<ul class="svcs">'+Object.keys(live.services).map(function(k){var v=live.services[k];
+        return '<li class="'+(v.up?'up':'down')+'"><span class="ldot"></span>'+esc(v.name)+'<b>'+(v.up?'online':'offline')+'</b></li>'}).join('')+
+        '<li class="up"><span class="ldot"></span>Portfolio API (Laravel)<b>online</b></li></ul><p class="dl">Checked live just now through my Laravel API.</p>'
+        :'<p class="dl">I can\u2019t reach it right now: my PC is probably off or asleep. The demos come back when it\u2019s on.</p>')};
     function show(k){if(!avail(k))return;cur=k;var p=meta(k);dT.textContent='Display · '+p[0]+(p[0]===p[1]?'':' · '+p[1]);
       var list=TABS.filter(avail);d.classList.toggle('bios',k==='bios');
       dTabs.innerHTML=list.map(function(x){return '<button type="button" data-tab="'+x+'" aria-current="'+(x===k)+'">'+esc(meta(x)[1])+'</button>'}).join('');
