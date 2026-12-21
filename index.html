@@ -605,6 +605,30 @@ section.alt,.obj{background:color-mix(in srgb,var(--card) 84%,transparent)}
 .foldbar .btn svg{transform:rotate(180deg)}
 .foldnote{font-size:14px;color:var(--muted)}
 html:not(.js) .foldbar{display:none}
+/* monitor while the PC is off: example questions to Pylon AI and the lookup behind each (demo data) */
+.tick{position:absolute;left:5%;top:6%;width:90%;padding:12px 14px 0;font:13px/1.5 var(--mono);color:rgba(110,231,183,.5);text-align:left;pointer-events:none}
+.tick p{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tick .q{color:rgba(230,237,243,.62)}
+.tick .r{color:rgba(110,231,183,.75)}
+.tick i{display:inline-block;width:.6em;height:1em;vertical-align:-2px;background:rgba(110,231,183,.6);animation:tcur 1s steps(1) infinite}
+@keyframes tcur{50%{opacity:0}}
+.rig:not(.open):not(.on):not(.booting) .scr{justify-content:flex-end;padding-bottom:16px}
+.rig.open .tick,.rig.on .tick,.rig.booting .tick{display:none}
+@media (max-width:600px){.tick{padding:8px 10px 0}.tick p:nth-child(2){display:none}.rig:not(.open):not(.on):not(.booting) .scr{padding-bottom:8px;gap:2px}}
+/* projects: how the systems and the AI fit together */
+.phead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:center;margin-bottom:26px}
+.phead .sh{margin:0}
+.phead .sh p{margin-top:8px;color:var(--muted)}
+.sysflow{display:block;width:100%;height:auto}
+.sysflow .nd{fill:var(--card);stroke:var(--line2);stroke-width:1.5}
+.sysflow .ai{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+.sysflow text{fill:var(--ink);font:600 17px var(--sans)}
+.sysflow .sfs{fill:var(--muted);font:500 15px var(--mono)}
+.sysflow .wire{fill:none;stroke:var(--line2);stroke-width:1.5;stroke-dasharray:4 5}
+.sysflow .pk{fill:var(--accent)}
+.sysflow .pk.back{fill:var(--info)}
+@media (prefers-reduced-motion:reduce){.sysflow .pk{display:none}.tick i{animation:none}}
+@media (max-width:1000px){.phead{grid-template-columns:minmax(0,1fr);gap:18px}}
 .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .pcard{display:flex;flex-direction:column;padding:0;overflow:hidden}
 .pcard img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;background:var(--sunken);border-bottom:1px solid var(--line)}
@@ -1012,6 +1036,7 @@ kbd{display:inline-block;padding:1px 6px;border:1px solid #36475a;border-bottom-
           <rect x="24" y="24" width="432" height="258" rx="4" fill="#0a0b0d"/>
           <circle class="led" cx="446" cy="293" r="3"/>
         </svg>
+        <div class="tick" id="tick" aria-hidden="true"></div>
         <div class="scr" id="scr"><p class="s1">NO SIGNAL</p><p>Build the PC to boot it up</p></div>
       </div>
       <div class="case">
@@ -1102,7 +1127,11 @@ kbd{display:inline-block;padding:1px 6px;border:1px solid #36475a;border-bottom-
 <!-- projects: one card each; Details opens the full write-up -->
 <section id="projects">
   <div class="wrap">
-    <div class="sh"><div class="eyebrow">Projects</div><h2>What I've built</h2></div>
+    <div class="phead">
+      <div class="sh"><div class="eyebrow">Projects</div><h2>What I've built</h2>
+        <p>Most of my work connects AI to the systems a business already has. It reads them read-only, checks every figure, and answers in plain language.</p></div>
+      <svg class="sysflow" viewBox="0 0 640 250" role="img" aria-label="How my AI work fits together: it reads SAP Business One, SQL databases, Excel files and Outlook email (read-only), checks the figures, and answers with a table, chart, Excel report or email draft."><path class="wire" id="sw0" d="M190 50 C 240 50, 240 120, 280 120"/><path class="wire" id="sw1" d="M190 105 C 240 105, 240 120, 280 120"/><path class="wire" id="sw2" d="M190 160 C 240 160, 240 120, 280 120"/><path class="wire" id="sw3" d="M190 215 C 240 215, 240 120, 280 120"/><path class="wire" id="swo" d="M400 120 H 470"/><rect class="nd" x="10" y="30" width="180" height="40" rx="9"/><text x="24" y="56">SAP Business One</text><rect class="nd" x="10" y="85" width="180" height="40" rx="9"/><text x="24" y="111">SQL database</text><rect class="nd" x="10" y="140" width="180" height="40" rx="9"/><text x="24" y="166">Excel files</text><rect class="nd" x="10" y="195" width="180" height="40" rx="9"/><text x="24" y="221">Outlook email</text><rect class="ai" x="280" y="78" width="120" height="84" rx="12"/><text x="340" y="114" text-anchor="middle">Local AI</text><text class="sfs" x="340" y="140" text-anchor="middle">checks figures</text><rect class="nd" x="470" y="58" width="160" height="124" rx="12"/><text x="486" y="88">The answer</text><text class="sfs" x="486" y="116">table · chart</text><text class="sfs" x="486" y="140">Excel report</text><text class="sfs" x="486" y="164">email draft</text><circle class="pk" r="4"><animateMotion dur="2.4s" begin="0.0s" repeatCount="indefinite"><mpath href="#sw0"/></animateMotion></circle><circle class="pk" r="4"><animateMotion dur="2.4s" begin="0.6s" repeatCount="indefinite"><mpath href="#sw1"/></animateMotion></circle><circle class="pk" r="4"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#sw2"/></animateMotion></circle><circle class="pk" r="4"><animateMotion dur="2.4s" begin="1.8s" repeatCount="indefinite"><mpath href="#sw3"/></animateMotion></circle><circle class="pk" r="4"><animateMotion dur="1.2s" begin="1.2s" repeatCount="indefinite"><mpath href="#swo"/></animateMotion></circle></svg>
+    </div>
     <div class="pgrid swipe-m" aria-label="Projects">
       <article class="card pcard"><img src="assets/img/02-answer-table-960.webp" alt="Pylon AI screenshot" loading="lazy" decoding="async" width="960" height="540"><div class="pcb"><h3>Pylon AI</h3><span class="ptags">SAP Business One · Local AI · In daily use</span><p>A self-hosted AI assistant for SAP Business One: ask in plain language, get exact figures, tables and charts.</p><a class="btn sm" href="#project">Details <svg><use href="#i-arrow"/></svg></a></div></article>
       <article class="card pcard"><img src="assets/img/cc-dashboard-960.webp" alt="ClientConnect CRM screenshot" loading="lazy" decoding="async" width="960" height="540"><div class="pcb"><h3>ClientConnect CRM</h3><span class="ptags">Laravel 13 · MySQL · 144 tests</span><p>A CRM and helpdesk built as a one-week take-home: tickets, reports, three roles and a local AI helper.</p><a class="btn sm" href="#work" data-proj="pt-ri">Details <svg><use href="#i-arrow"/></svg></a></div></article>
@@ -2125,6 +2154,25 @@ kbd{display:inline-block;padding:1px 6px;border:1px solid #36475a;border-bottom-
   document.addEventListener('pc:part',function(e){litPart(e.detail)});
   document.addEventListener('pc:boot',function(){rigBoard.burst(.6);pageBoard.burst(.25);rigBoard.rate=2.6;pageBoard.rate=.9});
   document.addEventListener('pc:reset',function(){rigBoard.clear();rigBoard.rate=.6;pageBoard.rate=.35});
+
+  // ---- monitor while the PC is off: types example questions to Pylon AI and the real tool it calls (demo data)
+  (function(){var el=$('tick'),rig=$('rig');if(!el)return;
+    var Q=[['Who owes us the most money?','receivables()','11 customers · $10.63M overdue'],
+           ['What do I need to reorder?','reorder_report()','13 items below their minimum'],
+           ['How many sales orders are open?','open_sales_orders()','257 open orders'],
+           ['Show sales this year as a chart','sales_trend_chart()','chart ready · $2.33M so far']];
+    function lines(q,n){var a=['<p class="q">&gt; '+esc(q[0].slice(0,n[0]))+'</p>'];
+      if(n[1]>0)a.push('<p>  '+esc(q[1].slice(0,n[1]))+'</p>');if(n[2]>0)a.push('<p class="r">  '+esc(q[2].slice(0,n[2]))+'</p>');return a.join('')}
+    if(REDUCE){el.innerHTML=lines(Q[0],[99,99,99]);return}
+    var qi=0,part=0,ch=0;
+    function idle(){return !document.hidden&&!rig.classList.contains('open')&&!rig.classList.contains('on')&&!rig.classList.contains('booting')&&(!rigBoard||rigBoard.visible)}
+    function step(){var q=Q[qi],wait=part===0?55:28;
+      if(!idle()){setTimeout(step,600);return}
+      ch++;var n=[part>0?99:ch,part>1?99:(part===1?ch:0),part===2?ch:0];
+      el.innerHTML=lines(q,n)+(part<3?'':'');if(part<3)el.lastChild.insertAdjacentHTML('beforeend','<i></i>');
+      if(ch>=q[part].length){part++;ch=0;wait=part===1?500:350;if(part===3){part=0;qi=(qi+1)%Q.length;wait=2600}}
+      setTimeout(step,wait)}
+    setTimeout(step,900)})();
 
   // ---- Build my PC: the workbench. Open the side panel, then click, tap or drag parts into the case;
   //      each part opens its piece of the portfolio on the big display (#disp).
