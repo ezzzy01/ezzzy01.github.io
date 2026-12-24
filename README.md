@@ -10,17 +10,21 @@ inside the systems a business already uses.
 
 The home page opens on a drawing of my own PC. As a visitor scrolls, the glass comes off and light carries one question
 from the sign-in check to the graphics card, where the AI model runs, then to SAP Business One and back with the answer.
-The question and the five amounts are a recorded example on SAP's public demo company, so no AI runs on the page.
+The question and the five amounts are a recorded example on SAP's public demo company, so no AI runs on the page. Further
+down, a light searches a field of numbers for the answer to a second recorded question.
 
 Below it are the projects, each with its own page, then work and studies, skills and contact. Each project page opens on
 its own drawing: the layers a question passes, a run of quotations, a cabinet of drawers, a PC coming together, a buffet
 table and a phone.
 
+Every page has a light mode, a dark mode and a larger text button. A first visit follows the visitor's device, and their
+choice is kept in their own browser. The search button (or Ctrl K) finds projects, skills and contact details.
+
 ## How it's built
 
 - Plain HTML, CSS and JavaScript. No framework, no library and no build step.
 - The PC is drawn in code on one canvas, from boxes at their real sizes in millimetres. There is no 3D model or video.
-- The first visit loads the home page (its style and script are inside it) and one small typeface, about 34 KB in all.
+- The first visit loads the home page (its style and script are inside it) and one small typeface, about 39 KB in all.
   Screenshots, project pages, the video and the PC build load only when they are needed.
 - Phone and computer, keyboard, a still version for "reduce motion", and readable text without JavaScript.
 - Hosted on GitHub Pages from the `main` branch.
@@ -28,6 +32,8 @@ table and a phone.
 ```
 index.html                 the home page, with its style and script
 assets/site.css, site.js   shared by the project pages
+assets/ease.js             light mode, dark mode and larger text (the home page has its own copy inside)
+assets/menu.js             the search menu, loaded when it is first opened
 assets/scene.js            the drawings at the top of the project pages and websites
 projects/*.html            one page per project
 pc/index.html              "Build my PC", the workbench

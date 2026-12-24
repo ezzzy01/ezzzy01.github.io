@@ -12,13 +12,16 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 
 <link rel="preload" href="../assets/fonts/ysabeau.woff2" as="font" type="font/woff2" crossorigin>
+<script>(R=>{let t,z;try{t=localStorage.pageMode;z=localStorage.pageText}catch{}R.dataset.mode=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');if(z)R.dataset.text=z})(document.documentElement)</script>
 <link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/ease.js" defer></script>
 <script src="../assets/site.js" defer></script>
 <script src="../assets/scene.js" defer></script>
+<noscript><style>.find{display:none}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the project</a>
-<div class="head has"><header class="w top"><a href="../index.html">Idham Hakim</a><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a></header>
+<div class="head has"><header class="w top"><a href="../index.html">Idham Hakim</a><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a><button class="find" type="button" title="Ctrl K"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="6.1"/><path d="m13.2 13.2 5 5"/></svg><span>Search</span></button></header>
 <section class="ph"><div class="w"><h1><span class="wd"><span style="--i:0">Zen</span></span> <span class="wd"><span style="--i:1">Birthday</span></span></h1><div class="sub"><p class="lead">A Flutter app for booking a birthday event hall: book a date, choose a hall package, work out the payment and rate the service.</p><div><p class="st">Completed. Flutter, cross-platform. Academic.</p></div></div></div></section>
 <div class="scene"><div class="pin"><canvas data-k="phone" aria-hidden="true"></canvas><p class="say">Pick a date and a hall. The app works out the total.</p></div></div></div>
 <div class="band"><div class="show three"><img src="../assets/img/zen-welcome.webp" width="780" height="1733" alt="" decoding="async"><img src="../assets/img/zen-packages.webp" width="780" height="1733" alt="" decoding="async"><img src="../assets/img/zen-booking.webp" width="780" height="1733" alt="" decoding="async"></div></div>
@@ -32,5 +35,6 @@
 </main>
 <a class="nx" href="pylon-ai.html"><div class="w"><small>Next project</small><b>Pylon AI</b></div></a>
 <footer><div class="w"><p>© 2026 Idham Hakim, Kuala Lumpur, Malaysia</p><p><a href="mailto:idhamproaqw98@gmail.com">idhamproaqw98@gmail.com</a></p><p>SAP and SAP Business One are trademarks of SAP SE. This is an independent project.</p></div></footer>
+<script>(()=>{const b=document.querySelector('.find');let p;const get=()=>p||(p=new Promise((y,n)=>{const s=document.createElement('script');s.src='../assets/menu.js';s.onload=y;s.onerror=()=>{p=0;s.remove();n()};document.head.append(s)}));const open=()=>get().then(()=>siteMenu(),()=>{});b.onclick=open;b.onpointerenter=b.onfocus=()=>get().catch(()=>{});addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==='k'){e.preventDefault();open()}})})()</script>
 </body>
 </html>

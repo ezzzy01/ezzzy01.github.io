@@ -1,0 +1,13 @@
+/* light or dark, and larger text: the choice is kept for every page of the site */
+(()=>{const D=document,R=D.documentElement,box=D.createElement('div');box.className='ease';box.setAttribute('role','group');box.setAttribute('aria-label','Make the page easier to read');
+box.innerHTML='<button type="button" title="Larger text"><i aria-hidden="true"><small>A</small>A</i><span></span></button><button type="button" title="Light or dark"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.2A7 7 0 1 1 7.8 3.4a5.6 5.6 0 0 0 8.8 8.8Z"/></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v1.6M10 16.6v1.6M1.8 10h1.6M16.6 10h1.6M4.2 4.2l1.1 1.1M14.7 14.7l1.1 1.1M4.2 15.8l1.1-1.1M14.7 5.3l1.1-1.1"/></svg><span></span></button>';
+const foot=D.querySelector('body>footer');foot?foot.after(box):D.body.append(box);
+const[A,B]=box.children,keep=(k,v)=>{try{v?localStorage[k]=v:localStorage.removeItem(k)}catch{}},say=n=>dispatchEvent(new Event(n)),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const word=()=>{const l=R.dataset.text=='large';B.lastChild.textContent=R.dataset.mode=='dark'?'Light mode':'Dark mode';A.setAttribute('aria-pressed',l);A.lastChild.textContent=l?'Normal text':'Larger text';D.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=R.dataset.mode=='dark'?'#05070a':'#edf0f3')};
+const fade=f=>D.startViewTransition&&!calm?D.startViewTransition(f):f(),tone=t=>fade(()=>{R.dataset.mode=t;word();say('recolour')});word();
+B.onclick=()=>{const t=R.dataset.mode=='dark'?'light':'dark';keep('pageMode',t);tone(t)};
+/* the line being read stays where it is when the letters grow */
+A.onclick=()=>fade(()=>{const m=innerHeight*.4,P=[...D.querySelectorAll('main>*,body>:not(main,dialog,.ease,.skip,.shell,svg,script)')].filter(x=>x.offsetHeight),e=P.filter(x=>x.getBoundingClientRect().top<=m).pop()||P[0],r=e.getBoundingClientRect(),k=(m-r.top)/r.height,l=R.dataset.text!='large';l?R.dataset.text='large':delete R.dataset.text;keep('pageText',l?'large':'');word();if(scrollY>40){const n=e.getBoundingClientRect();scrollBy({top:n.top+k*n.height-m,behavior:'instant'})}say('retype')});
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',e=>{let t;try{t=localStorage.pageMode}catch{}t||tone(e.matches?'dark':'light')});
+/* the page behind the Back button may have been left in the other mode */
+addEventListener('pageshow',e=>{if(!e.persisted)return;let t,z;try{t=localStorage.pageMode;z=localStorage.pageText}catch{}if(t&&t!=R.dataset.mode){R.dataset.mode=t;say('recolour')}if((z||'')!=(R.dataset.text||'')){z?R.dataset.text=z:delete R.dataset.text;say('retype')}word()})})();

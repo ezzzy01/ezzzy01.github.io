@@ -12,13 +12,16 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 
 <link rel="preload" href="../assets/fonts/ysabeau.woff2" as="font" type="font/woff2" crossorigin>
+<script>(R=>{let t,z;try{t=localStorage.pageMode;z=localStorage.pageText}catch{}R.dataset.mode=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');if(z)R.dataset.text=z})(document.documentElement)</script>
 <link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/ease.js" defer></script>
 <script src="../assets/site.js" defer></script>
 <script src="../assets/scene.js" defer></script>
+<noscript><style>.find{display:none}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the project</a>
-<div class="head has"><header class="w top"><a href="../index.html">Idham Hakim</a><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a></header>
+<div class="head has"><header class="w top"><a href="../index.html">Idham Hakim</a><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a><button class="find" type="button" title="Ctrl K"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="6.1"/><path d="m13.2 13.2 5 5"/></svg><span>Search</span></button></header>
 <section class="ph"><div class="w"><h1 class=lg><span class="wd"><span style="--i:0">Quotation</span></span> <span class="wd"><span style="--i:1">&amp;</span></span> <span class="wd"><span style="--i:2">Mailer</span></span></h1><div class="sub"><p class="lead">A Windows desktop app that writes the yearly SAP Business One maintenance quotations for every client of an IT services company, and an Outlook mailer that sends them.</p><div><p class="st">In use at work. 17–18 clients. Designed and built by me.</p></div></div></div></section>
 <div class="scene"><div class="pin"><canvas data-k="mailer" aria-hidden="true"></canvas><p class="say">One run writes a quotation for every client. The mailer sends them.</p></div></div></div>
 <div class="band"><div class="show"><img src="../assets/img/qt-mail-list-960.webp" srcset="../assets/img/qt-mail-list-960.webp 960w, ../assets/img/qt-mail-list.webp 1584w" sizes="92vw" width="1584" height="952" alt="" decoding="async"></div></div>
@@ -39,5 +42,6 @@
 </main>
 <a class="nx" href="clientconnect-crm.html"><div class="w"><small>Next project</small><b>ClientConnect CRM</b></div></a>
 <footer><div class="w"><p>© 2026 Idham Hakim, Kuala Lumpur, Malaysia</p><p><a href="mailto:idhamproaqw98@gmail.com">idhamproaqw98@gmail.com</a></p><p>SAP and SAP Business One are trademarks of SAP SE. This is an independent project.</p></div></footer>
+<script>(()=>{const b=document.querySelector('.find');let p;const get=()=>p||(p=new Promise((y,n)=>{const s=document.createElement('script');s.src='../assets/menu.js';s.onload=y;s.onerror=()=>{p=0;s.remove();n()};document.head.append(s)}));const open=()=>get().then(()=>siteMenu(),()=>{});b.onclick=open;b.onpointerenter=b.onfocus=()=>get().catch(()=>{});addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==='k'){e.preventDefault();open()}})})()</script>
 </body>
 </html>
