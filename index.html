@@ -271,15 +271,15 @@ function buildEnd(){const b=pin.getBoundingClientRect();eW=b.width;eH=b.height;c
   EP=A.map(a=>{const z=1+rnd()*6;return{q:rnd()*10|0,w:.52,x:a[0],y:a[1]+as*.3,s:as,sx:eW/2+(rnd()-.5)*eW*2.4/z,sy:eH*.3+eH*.8/z,ss:Math.max(28,eW/44)/z,d:rnd()*.4,vy:-(rnd()*.3)*eH}});drawEnd()}
 function drawEnd(){const s=ecur;eg.clearRect(0,0,eW,eH);const f=ph(s,.93,1);if(f<1){const G=g,w=W,h=H;g=eg;W=eW;H=eH;for(const p of EP){const t=io(cl((s-p.d)/.52)),q=Math.sin(t*3.1416);put(p,mix(p.sx,p.x,t),mix(p.sy,p.y,t)+p.vy*q,mix(p.ss,p.s,t),mix(.55,1,t)*(1-f),1)}g=G;W=w;H=h}eh.style.opacity=f}
 function measure(){const y=scrollY,vh=innerHeight;tar=cl((y-scene.offsetTop)/vh,0,T);const r=end.getBoundingClientRect();etar=cl((vh*.55-r.top)/(end.offsetHeight-vh*.55-vh*.12+.01));kick()}
-function kick(){if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}
-function tick(t){raf=0;const dt=Math.min(50,t-last);last=t;const k=1-Math.exp(-dt/110);let go=0;
+function kick(){if(!raf)raf=requestAnimationFrame(tick)}
+function tick(t){raf=0;const dt=last?Math.min(50,Math.max(4,t-last)):16;last=t;const k=1-Math.exp(-dt/110);let go=0;
   if(Math.abs(tar-cur)>.0006){cur+=(tar-cur)*k;go=1}else cur=tar;
   if(Math.abs(etar-ecur)>.0006){ecur+=(etar-ecur)*k;go|=2}else if(ecur!=etar){ecur=etar;go|=2}
   if(Math.abs(mtx-mpx)+Math.abs(mty-mpy)>.003){const q=1-Math.exp(-dt/260);mpx+=(mtx-mpx)*q;mpy+=(mty-mpy)*q;go|=1}
   if(Math.abs(lt-lens)>.004){lens+=(lt-lens)*(1-Math.exp(-dt/160));go|=1}else lens=lt;
   if(g&&(scrollY<scene.offsetTop+scene.offsetHeight||cur<T))draw();if(eg&&etar+ecur>0)drawEnd();
   h1.style.maskImage=h1.style.webkitMaskImage=lens>.01&&cur<.1?`radial-gradient(circle ${W*.092}px at ${mx-h1.offsetLeft}px ${my-h1.offsetTop}px,rgba(0,0,0,${1-lens}) 35%,#000 100%)`:'';
-  if(go)kick()}
+  if(go)kick();else last=0}
 stage.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||cur>1)return;mtx=e.clientX/innerWidth*2-1;mty=e.clientY/innerHeight*2-1;kick()},{passive:true});
 /* figures that roll into place */
 $$('.fig dd').forEach(d=>{const t=d.textContent;d.innerHTML=`<span class="sr">${t}</span><span class="odo" aria-hidden="true">${[...t].map((n,k)=>`<span style="--k:${k}" data-n="${n}">${'0123456789'.repeat(2).split('').map(x=>`<b>${x}</b>`).join('')}</span>`).join('')}</span>`});
