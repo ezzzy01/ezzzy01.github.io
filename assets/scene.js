@@ -99,6 +99,13 @@ answers:{a:[[150,120,185],-.62,.34,[560,500]],b:[[150,-352,190],-.68,.22,[1010,6
   pane(0,'Table',al=>{[['Maxi-Teq','1,670,701.79'],['River Inc','1,416,827.50'],['Parameter Tech.','1,342,959.19'],['Star Company','1,320,992.25'],['Earthshaker','1,164,167.90']].forEach(([a,b],i)=>{word(a,22,98+i*44,16.5,Q[21],al);word(b,238,98+i*44,16.5,TX,al,'right');rule([[22,110+i*44,238,110+i*44]],LN,1,al)})});
   pane(1,'Chart',al=>{const q=ph(s,.35,.95);[.42,.55,.5,.68,.6,.82,.95].forEach((v,i)=>{g.globalAlpha=al*rev;g.fillStyle=i==6?HOT:Q[37];const h=v*190*out(cl(q*1.7-i*.1));g.fillRect(24+i*31,284-h,20,h)});rule([[22,285,238,285]],LN,1,al)});
   pane(2,'Morning briefing',al=>{word('07:00',22,96,40,HL,al);['What changed','What is at risk','What to decide today'].forEach((t,i)=>{word(t,22,160+i*46,20,TX,al);rule([[22,174+i*46,238,174+i*46]],LN,1,al)})})}},
+/* a month as 30 blocks: how much of the salary is left on each day */
+month:{a:[[222,185,30],-.55,.5,[560,480]],b:[[222,185,90],-.5,.44,[640,560]],draw(o,s){
+  const L=[1051,1030,965,945,890,805,785,760,735,650,630,600,560,540,420,400,380,355,335,285,265,245,215,195,180,160,140,120,100,80];
+  box(-14,-34,-24,472,418,24,D);
+  for(let i=0;i<30;i++){const c=i%6,r=i/6|0,x=c*75,y=300-r*75,l=out(cl(o*2-i*.034)),h=8+l*L[i]/1051*215,q=ph(s,.55+i*.017,.6+i*.017),e=i==29?q:q*(1-ph(s,.62+i*.017,.72+i*.017)),st=hot(cl(e));
+    box(x,y,0,62,62,h,F,st);flat(x,y,h,()=>word(i+1,31,-22,27,e>.4?HL:TX,1,'center'))}
+  face(-14,-34,0,()=>{word('RM1,501 on day 1',14,18,17);word('Payday',444,18,17,ph(s,1.02,1.08)>.4?HL:TX,1,'right')})}},
 /* what the phone app asks for, step by step */
 phone:{a:[[115,0,235],-.62,.2,[430,560]],b:[[115,-318,235],-.72,.2,[720,640]],draw(o,s){
   box(0,0,0,230,20,470,[Q[38],Q[39],Q[2]]);face(0,0,470,()=>{g.globalAlpha=rev;g.fillStyle=Q[4];g.beginPath();g.roundRect(10,10,210,450,16);g.fill();word('Zen Birthday',115,190,29,TX,1,'center');word('Book the hall',115,226,20,Q[21],1,'center');g.strokeStyle=HOT;g.lineWidth=1.4*cam.w/cam.S;g.globalAlpha=rev;g.beginPath();g.roundRect(55,290,120,40,20);g.stroke();word('Start',115,317,20,HL,1,'center')});

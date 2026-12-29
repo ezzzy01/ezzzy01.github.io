@@ -15,7 +15,7 @@ down, a light searches a field of numbers for the answer to a second recorded qu
 
 Below it are the projects, each with its own page, then work and studies, skills and contact. Each project page opens on
 its own drawing: the layers a question passes, a run of quotations, a cabinet of drawers, a PC coming together, a buffet
-table and a phone.
+table, a phone and a month of salary.
 
 Every page has a light mode, a dark mode and a larger text button. A first visit follows the visitor's device, and their
 choice is kept in their own browser. The search button (or Ctrl K) finds projects, skills and contact details.
@@ -39,6 +39,7 @@ projects/*.html            one page per project
 pc/index.html              "Build my PC", the workbench
 darnoc/, riing/            the projects' own websites, with demos that run in the browser
 assets/show.css            the look of those two websites
+gaji-survivor/             the Gaji Survivor game, in one file
 retail/                    redirect from an old address
 assets/img/                screenshots (SAP's public demo company or made-up data, not client data)
 assets/fonts/              the typeface and its licence

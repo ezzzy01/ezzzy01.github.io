@@ -11,6 +11,7 @@ const G=[
 ['Darnoc IT',pr('darnoc-it'),'An online computer store','PHP,MySQL,SQL,JavaScript,Chart.js,Git,E-commerce,PC builder,Final year project'],
 ['Riing Catering',pr('riing-catering'),'A catering website','PHP,MySQL,SQL,HTML,CSS,Apache,Group project'],
 ['Zen Birthday',pr('zen-birthday'),'A hall booking app','Flutter,Dart,Android,iOS,Mobile app,Phone app'],
+['Gaji Survivor',pr('gaji-survivor'),'A game about one salary and 30 days','JavaScript,HTML,CSS,SVG,Game,Budget,Money,Malaysia'],
 ['Build my PC',root+'pc/index.html','Put the parts in and press power','Computer,Hardware,Workbench']]],
 ['On the home page',[
 ['All projects',at('#projects'),'','Work'],
@@ -24,7 +25,8 @@ const G=[
 ['Pylon AI as a guest','https://archlinux.taila38d1a.ts.net:8443/portal/guest','Opens the live app','Demo,Ask the AI'],
 ['ClientConnect CRM, live','https://archlinux.taila38d1a.ts.net:10000/','Opens the live app','Demo'],
 ['Darnoc IT store',LIVE+'darnoc/demo/','Opens the demo','Demo,Shop'],
-['Riing Catering site',LIVE+'riing/demo/','Opens the demo','Demo,Menu']]],
+['Riing Catering site',LIVE+'riing/demo/','Opens the demo','Demo,Menu'],
+['Gaji Survivor game',LIVE+'gaji-survivor/','Opens the game','Demo,Play,Game']]],
 ['Get in touch',[
 ['Email me','mailto:'+MAIL,'','Contact,Mail,Message,Hire'],
 ['Copy my email address',0,'','Contact,Mail'],
