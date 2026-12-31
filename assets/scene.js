@@ -105,7 +105,7 @@ month:{a:[[222,185,30],-.55,.5,[560,480]],b:[[222,185,90],-.5,.44,[640,560]],dra
   box(-14,-34,-24,472,418,24,D);
   for(let i=0;i<30;i++){const c=i%6,r=i/6|0,x=c*75,y=300-r*75,l=out(cl(o*2-i*.034)),h=8+l*L[i]/1051*215,q=ph(s,.55+i*.017,.6+i*.017),e=i==29?q:q*(1-ph(s,.62+i*.017,.72+i*.017)),st=hot(cl(e));
     box(x,y,0,62,62,h,F,st);flat(x,y,h,()=>word(i+1,31,-22,27,e>.4?HL:TX,1,'center'))}
-  face(-14,-34,0,()=>{word('RM1,501 on day 1',14,18,17);word('Payday',444,18,17,ph(s,1.02,1.08)>.4?HL:TX,1,'right')})}},
+  face(-14,-34,0,()=>{word('RM1,500 on day 1',14,18,17);word('Payday',444,18,17,ph(s,1.02,1.08)>.4?HL:TX,1,'right')})}},
 /* what the phone app asks for, step by step */
 phone:{a:[[115,0,235],-.62,.2,[430,560]],b:[[115,-318,235],-.72,.2,[720,640]],draw(o,s){
   box(0,0,0,230,20,470,[Q[38],Q[39],Q[2]]);face(0,0,470,()=>{g.globalAlpha=rev;g.fillStyle=Q[4];g.beginPath();g.roundRect(10,10,210,450,16);g.fill();word('Zen Birthday',115,190,29,TX,1,'center');word('Book the hall',115,226,20,Q[21],1,'center');g.strokeStyle=HOT;g.lineWidth=1.4*cam.w/cam.S;g.globalAlpha=rev;g.beginPath();g.roundRect(55,290,120,40,20);g.stroke();word('Start',115,317,20,HL,1,'center')});

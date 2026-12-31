@@ -2,287 +2,328 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Gaji Survivor</title>
-<meta name="description" content="A browser game about living 30 days in Kuala Lumpur on a RM1,700 salary: three levels, 28 events, three mini-games and a money tip after every choice.">
+<meta name="description" content="A browser action game set in Kuala Lumpur. Your salary is your health: dodge bills, cravings and scammers for 30 days until payday.">
 <link rel="canonical" href="https://ezzzy01.github.io/gaji-survivor/">
 <meta property="og:title" content="Gaji Survivor">
-<meta property="og:description" content="30 days in KL on a RM1,700 salary. Can you reach payday?">
-<meta property="og:image" content="https://ezzzy01.github.io/assets/img/gs-play.webp">
+<meta property="og:description" content="Your salary is your health. Dodge bills, cravings and scammers for 30 days until payday.">
+<meta property="og:image" content="https://ezzzy01.github.io/assets/img/gs-run.webp">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<script>try{const m=localStorage.pageMode;if(m)document.documentElement.dataset.theme=m}catch{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;900&family=Titan+One&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffc53d,#2b0f1d);--ink:light-dark(#3a1020,#ffeccb);--card:light-dark(#fffaf0,#451a2c);--teal:light-dark(#0b6663,#5fd0c5);--red:light-dark(#c42d1c,#ff8a73);--line:light-dark(#3a102033,#ffeccb33);--btn:#c42d1c}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,.big{font-family:"Titan One","Arial Black",sans-serif;font-weight:400;line-height:1.08;margin:0}
-h1{font-size:clamp(28px,5vw,42px)}h2{font-size:clamp(22px,3.4vw,30px)}h3{font-size:16px;font-weight:900;margin:0 0 8px}p{margin:0}
-header,main{max-width:1200px;margin:auto;padding-inline:max(16px,3vw)}
-header{padding-block:14px 10px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;justify-content:space-between}
-main{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding-bottom:40px}
-#hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
-#hud div{line-height:1.2;font-size:14px}#hud b{display:block;font:400 clamp(18px,3.6vw,26px)/1.15 "Titan One","Arial Black",sans-serif}
-#hud .bad{color:var(--red)}
-#scene{display:block;width:100%;height:clamp(190px,36vw,370px);border-radius:18px 18px 0 0}
-#sky,.lit{transition:fill .8s}
-#card{background:var(--card);border-radius:0 0 18px 18px;padding:clamp(16px,2.6vw,26px);display:grid;gap:12px}
-#card:focus{outline:none}.who{font-weight:900;color:var(--teal)}
-button{font:700 16px/1.3 "Nunito Sans",system-ui,sans-serif;min-height:48px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:transparent;color:inherit;cursor:pointer;text-align:left}
-button:hover:not(:disabled){border-color:currentColor}button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-button:disabled{opacity:.55;cursor:not-allowed}
-.go{background:var(--btn);border-color:var(--btn);color:#fff;text-align:center}
-.opts{display:grid;gap:8px}.opts button{display:flex;justify-content:space-between;gap:12px;align-items:center}.opts span:last-child{flex:none;white-space:nowrap;font-weight:900}
-.row{display:flex;flex-wrap:wrap;gap:8px}.row>*{flex:1 1 130px}
-.tip{border-top:2px dashed var(--line);padding-top:12px}
-aside{display:grid;gap:20px;align-content:start}
-#food{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#food button{line-height:1.25}#food small{display:block;font-weight:400;font-size:14px}
-#food [aria-pressed=true]{background:#0b6663;border-color:#0b6663;color:#fff}
-#cal{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
-#cal i{font-style:normal;font-size:13px;font-weight:700;text-align:center;padding:6px 0;border-radius:6px;background:var(--card)}
-#cal .past{background:#0b6663;color:#fff}#cal .now{background:var(--btn);color:#fff}#cal .due{box-shadow:inset 0 -4px var(--red)}
-ul{list-style:none;margin:0;padding:0}li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid var(--line)}li:last-child{border:0}li b{flex:none}
-.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:4px 0}.bar i{height:16px;border-radius:4px;background:var(--red);display:block}
-#hud div{position:relative}#hud em{position:absolute;right:6px;top:0;font-style:normal;font-weight:900;font-size:15px;color:var(--teal);animation:up 1.4s forwards}#hud em.dn{color:var(--red)}
-@keyframes up{0%{opacity:0;transform:translateY(12px)}20%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
-#info{display:flex;flex-wrap:wrap;gap:4px 20px;margin-bottom:10px;font-size:15px}#info:empty{display:none}
-#snd{min-height:44px;padding:6px 14px}header p{flex:1 1 260px}
-.track{position:relative;height:56px;border-radius:12px;background:var(--line);overflow:hidden}.track i{position:absolute;top:0;bottom:0;background:#ffc53d}.track i+i{background:#0b9a7a}.track b{position:absolute;top:0;bottom:0;width:6px;margin-left:-3px;background:var(--ink)}
-.clock{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.clock i{display:block;height:100%;background:var(--red)}
-.msg{background:var(--bg);border-radius:4px 18px 18px 18px;padding:16px;font-size:18px;min-height:92px}
-.stars{font-size:44px;line-height:1;letter-spacing:4px;color:#e08a00}.stars s{text-decoration:none;color:var(--line)}
-#badges li.no{opacity:.6}#badges small{display:block;font-size:14px}
-.pay li{font-size:17px}.note{font-size:14px}
-@media(min-width:960px){main{grid-template-columns:minmax(0,1fr) 330px;gap:28px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}#hud em{animation:none}}
+:root{--ink:#3a1020;--card:#fffaf0;--gold:#ffc53d;--red:#c42d1c;--teal:#0b6663}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#2b0f1d;color:var(--ink);font:700 16px/1.45 "Nunito Sans",system-ui,sans-serif;overscroll-behavior:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+h1,h2,.big{font-family:"Titan One","Nunito Sans",sans-serif;font-weight:400;line-height:1.05}
+button{font:inherit;color:inherit;cursor:pointer;border:3px solid var(--ink);border-radius:14px;background:var(--card);touch-action:manipulation}
+button:focus-visible{outline:4px solid #5fd0c5;outline-offset:2px}
+#hud{position:fixed;inset:0 0 auto 0;padding:max(10px,env(safe-area-inset-top)) 12px 0;pointer-events:none;display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:start}
+#hud[hidden]{display:none}
+#cash{font-size:clamp(30px,7vw,46px);color:#fff;-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;font-variant-numeric:tabular-nums}
+#cash.low{color:#ffb3a3}
+#day{color:#fff;font-size:20px;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;margin-top:2px}
+#btns{display:flex;gap:8px;pointer-events:auto}
+#btns button{width:48px;height:48px;padding:0;display:grid;place-items:center}
+#btns svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#bars{grid-column:1/-1;display:grid;gap:4px;max-width:520px}
+.bar{height:12px;border:3px solid var(--ink);border-radius:8px;background:#fffaf0;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0)}
+#dash{position:fixed;right:22px;bottom:calc(26px + env(safe-area-inset-bottom));width:88px;height:88px;border-radius:50%;background:var(--gold);display:none}
+#dash.wait{opacity:.45}
+@media (pointer:coarse){.play #dash{display:block}}
+.over{position:fixed;inset:0;display:none;overflow:auto;padding:20px 16px;background:#2b0f1dcc}
+.over.on{display:grid}
+.box{margin:auto;width:min(620px,100%);background:var(--card);border:4px solid var(--ink);border-radius:22px;padding:clamp(18px,4vw,30px);display:grid;gap:16px}
+#menu .box{background:var(--gold)}
+h1{font-size:clamp(46px,12vw,84px)}
+h2{font-size:clamp(26px,6vw,38px)}
+.pick{display:grid;gap:10px}
+.pick button{display:grid;grid-template-columns:52px 1fr;gap:2px 12px;align-items:center;text-align:left;padding:12px 14px;min-height:72px}
+.pick button:hover{background:#fff0c4}
+.pick .e{font-size:34px;grid-row:1/3;text-align:center;line-height:1}
+.pick b{font-weight:900;font-size:18px;align-self:end}
+.pick span:last-child{font-weight:400;align-self:start}
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lv button{padding:12px 6px;min-height:60px}
+.lv button[aria-pressed=true]{background:var(--ink);color:#ffeccb}
+.go{background:var(--red);color:#fff;font:400 24px "Titan One",sans-serif;padding:14px 20px}
+.how{padding:0;list-style:none;display:grid;gap:6px}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid #3a102022;padding:5px 0}
+.row span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.stars{font-size:40px;letter-spacing:4px;line-height:1}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.act button{padding:13px;font-weight:900}
+@media (max-height:620px){.box{gap:10px;padding:16px}h1{font-size:44px}.pick button{min-height:60px;padding:8px 12px}}
 </style>
 </head>
 <body>
-<header><h1>Gaji Survivor</h1><p>30 days in KL on a RM1,700 salary. Reach payday.</p><button id="snd" aria-pressed="true">Sound on</button></header>
-<main>
-<section aria-label="Game">
-<div id="hud"></div><div id="info"></div>
-<svg id="scene" viewBox="0 0 800 370" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A worker sitting at a mamak stall table in front of KL shophouses">
-<defs>
-<linearGradient id="g1" x2="0" y2="1"><stop offset="0" stop-color="#f2694a"/><stop offset="1" stop-color="#ffd27a"/></linearGradient>
-<linearGradient id="g2" x2="0" y2="1"><stop offset="0" stop-color="#3b1746"/><stop offset="1" stop-color="#b8455a"/></linearGradient>
-<linearGradient id="tea" x2="0" y2="1"><stop offset="0" stop-color="#f6e0b8"/><stop offset=".25" stop-color="#d98d46"/><stop offset="1" stop-color="#b5652c"/></linearGradient>
-</defs>
-<rect id="sky" width="800" height="370" fill="url(#g1)"/>
-<circle id="sun" cx="610" cy="92" r="42" fill="#fff0c2"/>
-<g fill="#d9636a" opacity=".6"><path d="M90 250V120l8-14V70l5-26 5 26v36l8 14v130zM134 250V120l8-14V70l5-26 5 26v36l8 14v130z"/><path d="M112 150h26v8h-26zM0 190h70v80H0zM180 170h60v90h-60zM690 160h50v100h-50zM745 190h60v90h-60z"/></g>
-<g id="shops"></g>
-<path d="M0 292h800v78H0z" fill="#6e3040"/><path d="M0 292h800v9H0z" fill="#a14f53"/>
-<!-- stall -->
-<path d="M60 128h330v14H60z" fill="#8c1f1b"/><path id="awn" d="M44 140h362l-14 44H58z" fill="#d43a26"/>
-<g fill="#fff3dc"><path d="M95 140h38l-2 44H97zM171 140h38v44h-38zM247 140h38v44h-38zM323 140h38l-6 44h-32z"/></g>
-<path d="M66 184h7v112h-7zM377 184h7v112h-7z" fill="#5a1c2a"/>
-<rect x="88" y="228" width="130" height="70" rx="4" fill="#0f7c7a"/><path d="M88 228h130v10H88z" fill="#bfe6df"/><path d="M180 238h38v60h-38z" fill="#0a5b5a"/>
-<path class="lit" d="M100 192h104v36H100z" fill="#ffe9a8"/><g fill="#d98d46"><circle cx="120" cy="219" r="9"/><circle cx="142" cy="219" r="9"/><circle cx="131" cy="207" r="9"/><path d="M165 228c0-24 28-24 28 0z"/></g>
-<!-- motorbike -->
-<ellipse cx="655" cy="342" rx="98" ry="9" fill="#3a1020" opacity=".4"/>
-<g fill="#2a0f1c"><circle cx="592" cy="314" r="29"/><circle cx="716" cy="314" r="29"/></g><g fill="#c9b8b0"><circle cx="592" cy="314" r="14"/><circle cx="716" cy="314" r="14"/></g>
-<path d="M592 314l34-22h48l24-54 18 76" fill="none" stroke="#5a1c2a" stroke-width="9" stroke-linecap="round"/>
-<path d="M575 272c24-14 52-10 66 6l28 4 22-52 18 4-14 70c-24 14-60 16-84 4-6-18-20-26-36-26z" fill="#0f7c7a"/><path d="M575 272c24-14 52-10 66 6l-2 6c-20-12-42-14-64-4z" fill="#8fd6cb"/>
-<path d="M572 262c22-10 52-8 74 4l-4 9c-22-8-46-8-68-2z" fill="#2a0f1c"/><path d="M684 226l28-8" stroke="#2a0f1c" stroke-width="7" stroke-linecap="round"/><circle cx="707" cy="240" r="9" fill="#fff0c2"/>
-<!-- person -->
-<ellipse cx="410" cy="352" rx="150" ry="10" fill="#3a1020" opacity=".4"/>
-<path d="M334 300h74l8 52h-10l-6-38h-58l-6 38h-10z" fill="#1c5fa8"/>
-<path d="M340 306c-8-66 6-92 34-94s46 26 40 94z" fill="#fff3dc"/><path d="M340 306c-6-50 0-76 14-88-4 30-2 60 6 88z" fill="#dcc3ac"/>
-<path d="M368 214h16v18h-16z" fill="#a86440"/><path d="M371 214h11l5 14-9 62-10-62z" fill="#d43a26"/>
-<g id="head"><circle cx="377" cy="178" r="37" fill="#c98256"/><path d="M340 178c0 22 14 37 37 37-18-8-25-24-24-46z" fill="#a86440"/><path d="M338 176c-6-44 24-56 46-50 26 0 38 22 30 48-6-14-14-20-26-24-16 8-34 6-42 10-2 6-4 10-8 16z" fill="#2a0f1c"/><g id="face"></g></g>
-<path d="M352 246c6 26 30 36 66 34" fill="none" stroke="#c98256" stroke-width="13" stroke-linecap="round"/>
-<path d="M398 284h150v11H398z" fill="#d43a26"/><path d="M398 284h150v4H398z" fill="#ff8a6b"/><path d="M414 295h9l-7 57h-9zM524 295h9l7 57h-9z" fill="#8c1f1b"/>
-<path d="M440 246h28l-4 38h-20z" fill="url(#tea)"/><path d="M440 246h28l-1 7h-26z" fill="#fff3dc"/><path d="M444 253l3 28" stroke="#ffe9c8" stroke-width="3" opacity=".7"/>
-<g id="plate"></g>
-</svg>
-<div id="card" tabindex="-1" aria-live="polite"></div>
-</section>
-<aside>
-<section><h3>How you eat (change any day)</h3><div id="food"></div></section>
-<section><h3>The month</h3><div id="cal" aria-hidden="true"></div></section>
-<section><h3>Still to pay</h3><ul id="bills"></ul></section>
-<section><h3>Tabung (savings jar)</h3><p class="note">A fat wallet leaks. With more than RM400 in it, you lose about RM7 a day to small things. Money in the tabung doesn't leak, and it covers you in an emergency.</p><div class="row" style="margin-top:10px"><button id="save">Save RM50</button><button id="take">Take out RM50</button></div></section>
-<section><h3 id="bh">Badges</h3><ul id="badges"></ul></section>
-</aside>
-</main>
-<footer style="max-width:1200px;margin:auto;padding:0 max(16px,3vw) 32px"><a href="../projects/gaji-survivor.html" style="color:inherit;display:inline-block;padding:10px 0">By Idham Hakim. About this project</a></footer>
+<canvas id="c" aria-label="Game area"></canvas>
+<div id="hud" hidden>
+  <div><div id="cash" class="big">RM1,500</div><div id="day" class="big">Day 1 of 30</div></div>
+  <div id="btns"><button id="mute" aria-label="Sound on or off"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="wave" d="M17 8a6 6 0 0 1 0 8"/></svg></button><button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
+  <div id="bars"><div class="bar"><i id="dbar" style="background:var(--red)"></i></div><div class="bar"><i id="xbar" style="background:#19a79c"></i></div></div>
+</div>
+<button id="dash" class="big">DASH</button>
+<section id="menu" class="over on"><div class="box">
+  <h1>Gaji Survivor</h1>
+  <p>You just got paid RM1,500. Everything in KL wants a piece of it. Stay alive for 30 days.</p>
+  <ul class="how">
+    <li>🏃 Move with WASD, arrow keys or by dragging. You attack automatically.</li>
+    <li>💨 Dash with Space, or the Dash button. Nothing can touch you while dashing.</li>
+    <li>🧾 Beat a bill and you pay it on time. Let it catch you and you pay the late price.</li>
+    <li>🎁 Some gifts are real. Some are scams. Read before you grab.</li>
+  </ul>
+  <div class="lv" id="lv"></div>
+  <p id="lvx" style="font-weight:400"></p>
+  <button class="go" id="start">Start the month</button>
+  <a href="../projects/gaji-survivor.html" style="color:inherit;padding:8px 0;justify-self:center">By Idham Hakim. About this project</a>
+</div></section>
+<section id="up" class="over"><div class="box"><h2>Level up! Pick one</h2><div class="pick" id="picks"></div></div></section>
+<section id="hold" class="over"><div class="box"><h2>Paused</h2><button class="go" id="res">Keep going</button><button id="quit" style="padding:12px">Back to menu</button></div></section>
+<section id="end" class="over"><div class="box" id="endbox"></div></section>
 <script>
-{
-// ENGINE
-const FOOD={maggi:{n:'Maggi',c:5,m:-5},masak:{n:'Cook at home',c:11,m:-1},mamak:{n:'Mamak',c:20,m:1},deli:{n:'Food delivery',c:36,m:4}};
-const BILLS=[{d:1,n:'Room rent',c:450},{d:5,n:'Phone plan',c:35},{d:10,n:'Electricity, water, WiFi',c:65},{d:15,n:'PTPTN study loan',c:100}];
-const NET=1501,LEAK=400;
-// daily = mood drift every day, ev = random events dealt, t = money target for the second star
-const MODES={chill:{n:'Chill',x:'No weekly twists. Learn the ropes.',cash:100,mood:75,daily:0,food:0,ev:15,t:200},
-kl:{n:'KL life',x:'Weekly twists, and you get sick of eating the same thing.',cash:0,mood:70,daily:-1,food:0,ev:16,t:150,tw:1,bored:1},
-hard:{n:'Hujung bulan',x:'Pricier food, a motorbike loan, longer days. Good luck.',cash:0,mood:62,daily:-2,food:1,ev:19,t:50,tw:1,bored:1,loan:1}};
-const TW={ayam:{n:'Chicken prices jump',x:'cooking costs RM5 more a day',f:{masak:5}},hujan:{n:'Monsoon week',x:'getting to work costs RM6 more a day',ride:6},promo:{n:'Delivery promo week',x:'food delivery is RM16 cheaper',f:{deli:-16}},panas:{n:'Heatwave',x:'mood drops 1 more a day',m:-1},cuti:{n:'Public holiday week',x:'no commute, and mood rises 1 a day',m:1,free:1},gas:{n:'Mamak raises prices',x:'mamak costs RM4 more a day',f:{mamak:4}}};
-const twist=S=>S&&TW[S.tw[Math.min(3,(S.day-1)/7|0)]]||null;
-const foodCost=(S,k)=>FOOD[k].c+(S?MODES[S.mode].food+(twist(S)?.f?.[k]||0):0);
-const billsOf=S=>S&&MODES[S.mode].loan?[...BILLS,{d:20,n:'Motorbike loan',c:130}]:BILLS;
-const GOALS={jar:{x:'Have RM200 in the tabung on payday',ok:S=>S.jar>=200},maggi:{x:'Never eat Maggi',ok:S=>!S.ate.maggi},mood:{x:'Finish with mood at 60% or more',ok:S=>S.mood>=60},clean:{x:'Never borrow or pay later',ok:S=>!S.helped&&!S.credit},mamak:{x:'Eat mamak on 8 days',ok:S=>(S.ate.mamak||0)>=8},kind:{x:'Spend RM150 on gifts and family',ok:S=>(S.spent.Gifts||0)+(S.spent.Family||0)>=150}};
-const stars=S=>{const w=S.phase==='won';return[w,w&&net(S)>=MODES[S.mode].t,w&&GOALS[S.goal].ok(S)]};
-// option: l label, c cost (negative = income), m mood, k category, r result, f flag set, later = pay in 3
-const o=(l,c,m,k,r,x)=>({l,c,m,k,r,...x});
-// g: only one event per group is dealt in a run
-const EV=[
-{id:'wm',g:'wed',w:'Aiman, your colleague',t:'Kenduri kahwin this Saturday',x:'Nasi minyak, kompang, the whole kampung. Guests often pass the parents some money in a handshake: salam kaut.',tip:'Salam kaut is a gift, not an entry fee. Give what you can without borrowing.',o:[o('Salam kaut RM30',30,8,'Gifts','The father smiles, and you go home with bunga telur.'),o('Give RM100 to look generous',100,10,'Gifts','Very generous. Your wallet felt it.'),o('Help with rewang instead',0,3,'Gifts','You wash pots all morning. They remember you for it.')]},
-{id:'wc',g:'wed',w:'Mei Ling, your old classmate',t:'Wedding dinner, eight courses',x:'It is a restaurant banquet. Guests bring an ang pow, and many people try to cover the cost of their seat.',tip:'A banquet ang pow is one of the bigger social costs. If you know the date early, save a little each week. Many people also avoid amounts with a 4.',o:[o('Go, ang pow RM100',100,10,'Gifts','Yam seng! You ate all eight courses.'),o('Split a joint ang pow with a friend',60,5,'Gifts','One packet, two names. Nobody minds.'),o('Decline politely, send wishes',0,-6,'Gifts','She understands. You still feel a bit bad.')]},
-{id:'wi',g:'wed',w:'Kavitha, from your office',t:'Temple wedding on Sunday',x:'Banana leaf lunch after the ceremony. Guests give moi, gift money in an envelope, often ending in 1 for good luck.',tip:'The extra RM1 in RM51 or RM101 is a wish for the couple’s fortune to keep growing. The thought counts more than the size.',o:[o('Moi RM51',51,9,'Gifts','The couple is happy, and the payasam was superb.'),o('Moi RM101',101,11,'Gifts','Auspicious for them. Tight for you.'),o('Go for the blessing, small gift RM20',20,5,'Gifts','A framed photo of the two of them. They love it.')]},
-{id:'fm',g:'fest',w:'Family group chat',t:'Raya open house, 14 small cousins',x:'They have already lined up for duit raya. You forgot how many cousins you have.',tip:'Set the total first, then divide it. RM42 across 14 kids is RM3 each, and they are still happy.',o:[o('RM3 each',42,7,'Gifts','Fourteen salam and one sticky handprint.'),o('RM10 each, be the cool one',140,11,'Gifts','You are a legend until next Raya, when they expect RM20.'),o('Bring kuih, skip the packets',18,0,'Gifts','The aunties approve. The cousins do not.')]},
-{id:'fc',g:'fest',w:'Family group chat',t:'Chinese New Year reunion',x:'A nephew holds out both hands: “Gong xi fa cai!” You are single. By custom, married people give the ang pow.',tip:'Know the custom before you spend. Unmarried people usually do not have to give, though many still give their parents something.',o:[o('Laugh, give him a mandarin orange',10,4,'Gifts','He accepts the orange with deep suspicion.'),o('Give your parents RM80',80,10,'Gifts','Your mum says no need, then keeps it.'),o('Gamble RM60 with your uncles',60,-3,'Fun','Uncle wins. Uncle always wins.')]},
-{id:'fi',g:'fest',w:'Prakash, your neighbour',t:'Deepavali open house',x:'Murukku, kolam at the door, and his kids waiting for their packets.',tip:'Open houses are about turning up. Something small from you is enough.',o:[o('Bring sweets and small packets',35,8,'Gifts','You leave with more murukku than you can carry.'),o('Order a big hamper',120,9,'Gifts','It is impressive. It is also a week of food money.'),o('Just turn up and eat',0,4,'Gifts','“Come, come, eat!” Nobody counts.')]},
-{id:'fb',g:'fest',w:'Jolyn, your housemate',t:'Harvest festival with her family',x:'Her people in Sabah celebrate Kaamatan, and her Iban cousins from Sarawak celebrate Gawai. They are holding a gathering in KL.',tip:'Kaamatan falls at the end of May and Gawai Dayak on 1 June. If you want to fly over, buy early: last-minute fares cost far more.',o:[o('Bring drinks and fruit',30,9,'Gifts','You learn the sumazau badly, with great spirit.'),o('Buy a last-minute flight to join',320,14,'Fun','An amazing trip. There goes the month.'),o('Help cook at the gathering',0,5,'Gifts','You are now trusted with the ayam pansuh.')]},
-{id:'svc',w:'Your motorbike',t:'It is making a new noise',x:'Tik tik tik. The engine oil is long overdue.',tip:'A small service now is cheaper than a big repair later.',o:[o('Service it',45,1,'Transport','Smooth again. Uncle at the workshop nods.',{f:'svc'}),o('Turn up the music',0,1,'Transport','You can no longer hear the problem.')]},
-{id:'bike',late:1,w:'Your motorbike',t:'It died on the Federal Highway',x:'It is 8.10am, it is raining, and lorries are passing.',tip:'This is what an emergency fund is for. Even RM200 set aside turns a crisis into an annoyance.',o:[o('Full repair',190,-3,'Emergencies','It runs, and you are only an hour late.'),o('Repair, pay later in 3',190,-1,'Emergencies','Fixed today. The bill follows you.',{later:1}),o('Take the bus and walk for a week',0,-16,'Transport','Two transfers each way. Your shoes have aged.')]},
-{id:'scam1',w:'Unknown number',t:'“Earn RM300 a day, just like videos”',x:'They paid you RM8 for the first task. Now they want a RM150 “deposit” to unlock the bigger ones.',tip:'Real jobs never ask you to pay first. If you have been scammed, call the National Scam Response Centre on 997 straight away.',o:[o('Pay the deposit',150,-18,'Scams','The group chat vanished, and so did your RM150.'),o('Block and report',0,3,'Scams','You keep the RM8 worth of wisdom.')]},
-{id:'scam2',w:'“Jemputan Kahwin”',t:'A wedding invite, sent as an APK file',x:'You don’t recognise the number. The file says “Open to see the map”.',tip:'An APK is an app, not a card. A malicious one can read your SMS codes and empty your account.',o:[o('Install it to see who it is',120,-15,'Scams','There was no wedding. You froze the account in time to save most of it.'),o('Delete it',0,2,'Scams','If they really want you there, they will call.')]},
-{id:'scam3',w:'“Mak”',t:'“Mak ni, nombor baru. Transfer RM200 dulu”',x:'The profile photo is right. The spelling is too good.',tip:'Call the old number first. One minute of checking beats a lost transfer.',o:[o('Transfer quickly, it’s Mak!',200,-16,'Scams','Your real mother calls that evening to ask if you have eaten.'),o('Call Mak’s old number',0,5,'Scams','She is at the market, and she has a lot to say.')]},
-{id:'phone',w:'Shopping app',t:'New phone, only RM150 a month!',x:'Your phone works fine. The new one is orange.',tip:'“Only RM150 a month” hides the total. Ask what it costs altogether, and what you would have to skip.',o:[o('Take it, pay in 3',450,14,'Fun','So orange. So many payments.',{later:1}),o('Buy a RM15 case for the old one',15,5,'Fun','It feels almost new.'),o('Close the app',0,-2,'Fun','It sends you a sad notification.')]},
-{id:'sale',w:'Shopping app',t:'Midnight sale, vouchers everywhere',x:'Your cart: air fryer, fairy lights, a cat costume. You have no cat.',tip:'A discount on something you don’t need is still spending. Leave the cart for 24 hours and look again.',o:[o('Check out everything',110,9,'Fun','Five parcels come. You are excited about one.'),o('Only the rice and soap',25,3,'Fun','Boring, useful, cheaper than the shop.'),o('Sleep',0,1,'Fun','In the morning you can’t remember what you wanted.')]},
-{id:'lepak',w:'The gang',t:'Lepak tonight? New café in Bangsar',x:'The latte costs more than your lunch budget for two days.',tip:'You can suggest the place. Friends usually want the company more than the café.',o:[o('Go to the café',48,9,'Fun','The latte had a flower on it. It was gone in four sips.'),o('Suggest mamak instead',14,8,'Fun','You stay till 1am. Same stories, a third of the price.'),o('Stay home',0,-6,'Fun','You watch their stories from bed.')]},
-{id:'movie',w:'Your best friend',t:'Movie night?',x:'The new blockbuster is out, and everyone is posting spoilers.',tip:'Fun belongs in a budget. A planned treat stops the unplanned splurge.',o:[o('Weekend seat with popcorn',42,10,'Fun','Worth it. The popcorn less so.'),o('Cheaper weekday ticket',14,8,'Fun','Same film, emptier hall.'),o('Skip it',0,-5,'Fun','You get spoiled by lunchtime.')]},
-{id:'mum',w:'Mak',t:'“You eat already or not?”',x:'She will never ask, but the kitchen pipe at home is broken.',tip:'Many Malaysians support their parents. Treat it as a planned line in the budget, not a surprise.',o:[o('Send RM100',100,13,'Family','She sends back a voice note, three minutes long.'),o('Send RM40 now, more on payday',40,9,'Family','“No need lah.” She is smiling.'),o('Tell her you’re short this month',0,-4,'Family','She offers to send you money instead.')]},
-{id:'sick',w:'Your body',t:'Fever, 38.6°C',x:'You ate something heroic from a roadside tray.',tip:'Government clinics charge citizens about RM1 for an outpatient visit. The price is the queue.',o:[o('Private clinic',75,4,'Health','In and out in 20 minutes, with an MC.'),o('Klinik Kesihatan',1,-2,'Health','A two-hour wait, a good doctor, and RM1.'),o('Ignore it',0,-15,'Health','It does not ignore you.',{owe:60,own:'Clinic, now with a drip'})]},
-{id:'tooth',late:1,w:'Your molar',t:'It hurts when you drink teh ais',x:'You have been chewing on the left side since Tuesday.',tip:'Teeth never get cheaper by waiting. Government dental clinics are low-cost if you can queue.',o:[o('Private dentist',130,3,'Health','A filling, and freedom to chew.'),o('Government dental clinic',8,-3,'Health','You queue from 7am. It gets fixed.'),o('Give up teh ais',0,-14,'Health','A life without teh ais is long.',{owe:150,own:'Emergency dentist'})]},
-{id:'ot',w:'Your boss',t:'“Can you stay back this week?”',x:'It’s three nights of overtime, paid.',tip:'On a normal working day, overtime is at least 1.5 times your hourly rate for employees the Employment Act covers. Check your payslip.',o:[o('Take the OT',-110,-13,'Income','You see more of the office cat than your friends.'),o('One night only',-38,-4,'Income','A fair trade.'),o('Say no, rest',0,5,'Income','You sleep nine hours and feel like a new person.')]},
-{id:'sell',w:'Your cupboard',t:'You own two rice cookers',x:'One was a lucky draw prize, still in the box.',tip:'Things you don’t use are money sitting still. Meet buyers in public, and check that the payment has really arrived.',o:[o('Sell it online',-60,1,'Income','Twelve people ask “still available?” One turns up.'),o('Give it to your new neighbour',0,8,'Income','She brings over sambal the next day.')]},
-{id:'saman',w:'Parking app',t:'You got a parking fine',x:'You were gone for eight minutes.',tip:'Councils often charge less if you pay a fine early. Leaving it rarely makes it smaller.',o:[o('Pay it now',30,-3,'Emergencies','It stings, and it’s over.'),o('Hide it in the drawer',0,1,'Emergencies','The drawer remembers.',{owe:80,own:'Parking fine, late'})]},
-{id:'gym',w:'A very fit salesperson',t:'Gym membership, RM129 today only',x:'It is “today only” every day.',tip:'Read the contract length before you sign. The monthly fee is rarely the whole commitment.',o:[o('Sign up',129,5,'Fun','You go twice.'),o('Jog in the park',0,6,'Health','Free, green, and one angry monkey.')]},
-{id:'coffee',w:'Office group order',t:'Bubble tea, everyone’s ordering',x:'RM16 with the cheese foam.',tip:'RM16 every working day is about RM350 a month. Once a week is a treat.',o:[o('Order one',16,5,'Fun','Chewy.'),o('Bring your own kopi',2,1,'Fun','It’s 3-in-1. Honest work.')]},
-{id:'crypto',w:'Your cousin Danny',t:'“This coin confirm 10x”',x:'He is typing from a borrowed laptop.',tip:'Nobody can guarantee a return. Check that a company is licensed on the Securities Commission’s website first.',o:[o('Put in RM100',100,-8,'Scams','It went 10x smaller.'),o('“Good luck, Danny”',0,2,'Scams','Next week he asks to borrow RM50.')]},
-{id:'rain',w:'Your phone',t:'Dropped in a puddle outside the LRT',x:'It is making a sound like a kettle.',tip:'Get a second quote. Repair prices for the same fault vary a lot from shop to shop.',o:[o('First repair shop you see',120,-1,'Emergencies','Fixed. The next shop’s sign says RM65.'),o('Compare three shops',65,-3,'Emergencies','A sweaty hour saves you RM55.'),o('Leave it in rice',0,-9,'Emergencies','It works, but only on speaker.')]},
-{id:'colleague',w:'Farid from accounts',t:'“Boleh pinjam RM50? Payday I return”',x:'He still owes you from last time.',tip:'Lend only what you could afford to give away. Saying no kindly is a money skill too.',o:[o('Lend RM50',50,2,'Gifts','He says thank you, and you never mention it again. Neither does he.'),o('Buy him lunch instead',12,5,'Gifts','He was hungry. Problem solved.'),o('“Sorry bro, tight month”',0,-2,'Gifts','It’s true, and he gets it.')]},
-{id:'treat',late:1,w:'You',t:'It’s your birthday',x:'The tradition: the birthday person belanja.',tip:'Celebrating is fine. Decide the number before you sit down, not when the bill comes.',o:[o('Belanja the whole table',120,13,'Fun','They sing loudly, and so does the bill.'),o('Cake at home with housemates',28,12,'Fun','The candle is a phone torch. It’s perfect.'),o('Tell nobody',0,-7,'Fun','The bank app wishes you happy birthday.')]},
-{id:'mteh',g:'mini',w:'Uncle at the mamak',t:'“My guy didn’t come. Can you pull teh tarik?”',x:'Five glasses. Stop the marker in the green for the best foam, and he pays you per glass.',o:[o('Tie the apron',0,0,'Income','',{mg:'teh'}),o('“Sorry uncle, tired”',0,2,'Income','He pulls it himself, one metre high, while looking at you.')],tip:'Side income is great when the hours are worth it. Divide the pay by the time it takes.'},
-{id:'mscam',g:'mini',w:'HR department',t:'Spot-the-scam contest at the office',x:'Eight messages, against the clock. RM6 for each one you get right.',o:[o('Join the contest',0,0,'Income','',{mg:'scam'}),o('Hide in the pantry',0,1,'Income','You find a good biscuit.')],tip:'Rush, secrecy and a link: if a message has all three, stop and check using the official app or number.'},
-{id:'mhag',g:'mini',w:'Pasar malam',t:'Your charger died. The stall wants RM60',x:'Bargain him down, but push too hard and he will pack it away. The mall sells it for RM75.',o:[o('Start bargaining',0,0,'Fun','',{mg:'hag'}),o('Buy it at the mall',75,1,'Fun','Air-conditioned and overpriced.'),o('Share your housemate’s charger',0,-7,'Fun','You are at 4% for the rest of the month.')],tip:'Know the price elsewhere before you bargain. Being ready to walk away is your strongest move.'}
-];
-const byId=i=>EV.find(e=>e.id===i),shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const weekend=d=>d%7===6||d%7===0;
-function deal(last=[],extra=16){ // which event falls on which day; avoids the festivals and weddings of the last run
-  const pick=g=>{const a=EV.filter(e=>e.g===g),b=a.filter(e=>!last.includes(e.id));return shuf(b.length?b:a)[0].id};
-  const D={6:pick('wed'),[20+(Math.random()*4|0)]:pick('fest'),3:'svc',[13+(Math.random()*5|0)]:'bike'};
-  const mini=shuf(['mteh','mscam','mhag']);D[8+(Math.random()*4|0)]=mini[0];D[18+(Math.random()*2|0)]=mini[1];D[25+(Math.random()*4|0)]=mini[2];
-  const pool=shuf(EV.filter(e=>!e.g&&!['svc','bike'].includes(e.id)));
-  const free=shuf([...Array(29)].map((_,i)=>i+1).filter(d=>!D[d])).slice(0,extra);
-  for(const d of free.sort((a,b)=>a-b)){const i=pool.findIndex(e=>d>10||!e.late);if(i>=0)D[d]=pool.splice(i,1)[0].id}
-  return D}
-function fresh(last,mode='kl'){const M=MODES[mode],S={v:2,mode,goal:shuf(Object.keys(GOALS))[0],tw:M.tw?[null,...shuf(Object.keys(TW)).slice(0,3)]:[],ate:{},same:0,phase:'event',day:1,cash:NET+M.cash,jar:0,mood:M.mood,food:'masak',flags:{},owed:[],spent:{},helped:0,seen:[],deck:deal(last,M.ev),res:null,log:[]};bill(S);return S}
-function spend(S,c,k){S.cash-=c;if(c>0)S.spent[k]=(S.spent[k]||0)+c}
-function bill(S){S.log=[];for(const b of billsOf(S))if(b.d===S.day){spend(S,b.c,'Bills');S.log.push(b.n+' −RM'+b.c)}
-  S.owed=S.owed.filter(x=>{if(x.d!==S.day)return true;spend(S,x.c,x.k);S.log.push(x.n+' −RM'+x.c);return false})}
-function check(S){ // cover a shortfall, then look for the end of the run
-  if(S.cash<0&&S.jar>0){const t=Math.min(S.jar,-S.cash);S.jar-=t;S.cash+=t;S.log.push('Tabung covered RM'+t)}
-  if(S.mood<=0){S.phase='over';S.why='burnout'}
-  else if(S.cash<0){if(S.helped){S.phase='over';S.why='broke'}else S.phase='help'}}
-const base=S=>{const e=byId(S.deck[S.day]);if(!e)return null;return e.id==='bike'&&S.flags.svc?{...e,t:'A flat tyre',x:'Good thing you serviced it. This is the only thing wrong.',tip:'Your RM45 service just saved you a RM190 repair.',o:[o('Patch the tyre',18,-1,'Emergencies','Twenty minutes and you’re back on the road.'),o('Push it home and fix it yourself',0,-6,'Emergencies','Three videos later, it holds air.')]}:e};
-const upfront=x=>x.later?Math.ceil(x.c/3):x.c;
-const event=S=>{const e=base(S);return !e||e.o.some(x=>upfront(x)<=Math.max(0,S.cash+S.jar))?e:{...e,o:[...e.o,o('Be honest: you’re short this month',0,-5,'Gifts','It is awkward for a minute. Then nobody minds.')]}};
-function score(S,k,v){ // v: RM earned (teh), right answers (scam), price paid (hag)
-  const e=byId('m'+k),c=k==='hag'?v:k==='scam'?-6*v:-v,m=k==='hag'?(v<=30?8:v<60?4:-4):k==='scam'?v-3:v>=40?5:-2;
-  const r=k==='hag'?(v<=30?`RM${v}! The uncle asks where you learned that.`:v<60?`A fair deal at RM${v}.`:'He packed it away. You paid mall price.'):k==='scam'?(v===8?'Eight out of eight. HR wants a photo.':v>=5?`${v} out of 8. Sharp enough.`:`${v} out of 8. Please don’t click anything today.`):v>=50?'Foam like a cloud. Uncle offers you a full-time job.':v>=25?'Drinkable! The regulars are polite about it.':'Most of the tea is on the floor.';
-  spend(S,c,k==='hag'?'Fun':'Income');S.mood=Math.min(100,S.mood+m);S.seen.push(e.id);S.log=[];S.res={r,tip:e.tip,c,m};S.phase='result';check(S)}
-function choose(S,i){const e=event(S),x=e.o[i],c=upfront(x);if(x.mg){S.mini=x.mg;S.phase='game';S.log=[];return}if(x.later)S.credit=1;spend(S,c,x.k);S.mood=Math.min(100,S.mood+x.m);
-  if(x.later)for(const n of[7,14])S.owed.push({d:S.day+n,n:e.t.length>24?'Pay later instalment':e.t,c:n===7?c:x.c-2*c,k:x.k});
-  if(x.owe)S.owed.push({d:S.day+9,n:x.own,c:x.owe,k:x.k});
-  if(x.f)S.flags[x.f]=1;S.seen.push(e.id);S.log=[];S.res={r:x.r,tip:e.tip,c,m:x.m};S.phase='result';check(S)}
-function sleep(S){const f=FOOD[S.food],M=MODES[S.mode],t=twist(S);S.same=S.last===S.food?S.same+1:1;S.last=S.food;S.ate[S.food]=(S.ate[S.food]||0)+1;
-  const bored=M.bored&&S.same>=4;spend(S,foodCost(S,S.food),'Food');S.mood=Math.min(100,S.mood+f.m+M.daily+(bored?-3:0)+(t?.m||0)+(weekend(S.day)?2:0));
-  if(!weekend(S.day)&&!t?.free)spend(S,5+(t?.ride||0),'Transport');if(S.cash>LEAK)spend(S,7,'Small leaks');
-  S.res=null;if(S.day>=30){S.log=[];S.end=1;S.phase='won';check(S);return}S.day++;S.phase='event';bill(S);if(bored)S.log.push('Sick of '+f.n.toLowerCase()+', mood −3');check(S)}
-function help(S,k){S.helped=k;if(k==='friend'){S.cash+=200;S.mood-=12;S.owed.push({d:31,n:'Owed to your friend',c:200,k:'Debt'})}else{S.cash+=350;S.mood-=4;S.owed.push({d:31,n:'Loan app, with fees',c:560,k:'Debt'})}
-  S.phase=S.end?'won':S.res?'result':'event';if(S.cash<0||S.mood<=0){S.phase='over';S.why=S.mood<=0?'burnout':'broke'}}
-const debt=S=>S.owed.reduce((a,x)=>a+x.c,0),net=S=>S.cash+S.jar-debt(S);
+'use strict';
+// ENGINE: no DOM in here, so it can be simulated
+const DAY=6,TAU=Math.PI*2;
+const MODES={
+ chill:{n:'Chill',x:'Fewer enemies and gentler prices. Good for a first run.',hp:.8,rate:.75,cost:.75,spd:.92,goal:1100},
+ kl:{n:'KL life',x:'The real deal. You need a good build and quick feet.',hp:1,rate:1,cost:1,spd:1,goal:900},
+ hard:{n:'Hujung bulan',x:'Everything is faster, tougher and more expensive.',hp:1.3,rate:1.3,cost:1.25,spd:1.1,goal:500}};
+// pay: what a beaten bill costs on time. cost: what you lose when it catches you.
+const FOE={
+ boba:{n:'Boba craving',e:'🧋',hp:8,spd:62,cost:14,xp:1,r:17,food:1},
+ deli:{n:'Food delivery',e:'🍔',hp:15,spd:78,cost:32,xp:1,r:18,food:1},
+ sale:{n:'Online sale',e:'📦',hp:28,spd:50,cost:58,xp:2,r:21},
+ tix:{n:'Concert ticket',e:'🎫',hp:20,spd:104,cost:80,xp:2,r:18},
+ saman:{n:'Parking summons',t:'SAMAN',hp:22,spd:128,cost:100,pay:5,xp:3,r:21},
+ phone:{n:'Phone bill',t:'BIL FON',hp:44,spd:44,cost:90,pay:8,xp:4,r:24},
+ api:{n:'Electricity bill',t:'BIL API',hp:64,spd:40,cost:130,pay:12,xp:5,r:26},
+ gadget:{n:'New phone',e:'📱',hp:80,spd:58,cost:190,xp:5,r:24},
+ scam:{n:'Scammer',e:'🥷',hp:34,spd:150,cost:220,xp:6,r:20},
+ rent:{n:'Rent',t:'SEWA',hp:420,spd:46,cost:190,pay:100,xp:14,r:52,boss:1},
+ car:{n:'Car repair',e:'🚗',hp:760,spd:66,cost:220,pay:100,xp:18,r:52,boss:1},
+ card:{n:'Credit card',e:'💳',hp:1250,spd:62,cost:240,pay:100,xp:22,r:54,boss:1}};
+const BOSS={7:'rent',15:'car',23:'card'};
+const REAL=['Duit raya','Ang pow','Deepavali packet','Gawai gift','Overtime claim','Sold old stuff'];
+const FAKE=['WIN RM8,888!','Click this link','Job: RM500 a day','Parcel stuck, pay','300% profit!','Bank: send TAC'];
+const ITEM={
+ selipar:{n:'Selipar',e:'🩴',max:5,x:['A flying slipper that comes back. Mum taught you well.','Hits harder and throws faster. More slippers at levels 2 and 4.']},
+ teh:{n:'Teh tarik',e:'🥛',max:5,x:['Hot glasses spin around you and burn whatever gets close.','One more glass, wider circle, more damage.']},
+ sambal:{n:'Sambal',e:'🌶️',max:5,x:['Drops spicy puddles that burn and slow enemies.','Bigger, hotter puddles, more often.']},
+ bajet:{n:'Budget plan',e:'🧮',max:5,x:['A shockwave that shoves everything away from your wallet.','Wider, stronger, more often.']},
+ masak:{n:'Cook at home',e:'🍳',max:4,x:['Food costs 20% less, and so does daily living.','Another 20% off food and daily living.']},
+ lrt:{n:'LRT pass',e:'🚈',max:4,x:['Move 9% faster and dash more often.','Another 9% faster, and more dashes.']},
+ tabung:{n:'Tabung',e:'🐷',max:4,x:['Savings pay you RM6 every day.','RM6 more every day.']},
+ side:{n:'Side job',e:'💼',max:4,x:['Beaten enemies drop cash more often.','Even more cash drops.']},
+ resit:{n:'Keep receipts',e:'🧲',max:3,x:['Pull in gems and cash from further away.','Even further.']},
+ takaful:{n:'Takaful',e:'🛡️',max:1,x:['Go broke once and get RM350 back instead of losing.','']}};
+let R=Math.random;
+const rnd=(a,b)=>a+R()*(b-a),any=a=>a[R()*a.length|0],D2=(a,b)=>(a.x-b.x)**2+(a.y-b.y)**2;
+function newGame(mode){return{mode,m:MODES[mode],t:0,day:1,cash:1500,x:0,y:0,fx:1,fy:0,mv:0,inv:1,dash:0,dcd:0,foes:[],shots:[],pud:[],loot:[],
+ lv:1,xp:0,need:5,it:{selipar:1},cd:{selipar:.4,sambal:1,bajet:1.5},spin:0,sp:0,gift:5,combo:0,ct:0,best:0,kills:0,lost:{},on:0,got:0,scams:0,dodged:0,rev:0,queue:0,ev:[],over:0,id:0}}
+const L=(g,k)=>g.it[k]||0;
+function addFoe(g,k,x,y){const f=FOE[k];if(x===undefined){const a=rnd(0,TAU),d=g.view||560;x=g.x+Math.cos(a)*d;y=g.y+Math.sin(a)*d}
+ const hp=f.hp*g.m.hp*(f.boss?1:1+g.day*.022);const o={id:++g.id,k,f,x,y,hp,mx:hp,kx:0,ky:0,hit:0,th:0,w:rnd(0,9),at:0};g.foes.push(o);return o}
+function lose(g,n,name){n=Math.round(n);g.cash-=n;g.lost[name]=(g.lost[name]||0)+n;return n}
+function hurt(g,o,d,kx,ky){if(o.dead)return;o.hp-=d;o.hit=.12;if(!o.f.boss){o.kx+=kx||0;o.ky+=ky||0}
+ if(o.hp<=0){o.dead=1;g.kills++;g.combo++;g.ct=2;g.best=Math.max(g.best,g.combo);
+  let paid=0;if(o.f.pay){paid=lose(g,o.f.pay*g.m.cost,o.f.n+' (on time)');g.on++}
+  if(o.gift)g.dodged++;
+  for(let i=0;i<(o.f.boss?6:1);i++)g.loot.push({k:'xp',v:o.f.boss?o.f.xp/6:o.f.xp,x:o.x+(i?rnd(-40,40):0),y:o.y+(i?rnd(-40,40):0)});
+  if(o.f.boss)g.queue++;
+  if(R()<.05+.05*L(g,'side'))g.loot.push({k:'rm',v:any([5,10,10,20]),x:o.x+12,y:o.y-8});
+  g.ev.push({k:o.f.boss?'bossdead':'kill',x:o.x,y:o.y,o,paid})}}
+function near(g,n){return g.foes.filter(o=>!o.dead&&D2(o,g)<360*360).sort((a,b)=>D2(a,g)-D2(b,g)).slice(0,n)}
+function step(g,dt,inp){
+ if(g.over)return;g.t+=dt;
+ // the calendar
+ const d=1+Math.floor(g.t/DAY);
+ if(d>g.day){g.day=d;if(d>30){g.day=30;g.over=1;g.win=1;g.ev.push({k:'win'});return}
+  lose(g,16*g.m.cost*(1-.2*L(g,'masak')),'Daily living');if(L(g,'tabung')){g.cash+=6*L(g,'tabung');g.got+=6*L(g,'tabung')}
+  if(BOSS[d]){const b=addFoe(g,BOSS[d]);g.ev.push({k:'boss',o:b})}else g.ev.push({k:'day'})}
+ // you
+ let ix=inp.x||0,iy=inp.y||0;const il=Math.hypot(ix,iy);if(il>1){ix/=il;iy/=il}g.mv=Math.min(1,il);
+ if(il>.15){const q=Math.hypot(ix,iy);g.fx=ix/q;g.fy=iy/q}
+ g.dcd-=dt;g.inv-=dt;g.dash-=dt;
+ if(inp.dash&&g.dcd<=0){g.dash=.2;g.inv=Math.max(g.inv,.32);g.dcd=2.4-.3*L(g,'lrt');g.ev.push({k:'dash'})}
+ const sp=158*(1+.09*L(g,'lrt'));
+ if(g.dash>0){g.x+=g.fx*680*dt;g.y+=g.fy*680*dt}else{g.x+=ix*sp*dt;g.y+=iy*sp*dt}
+ // spawns: more every day, and tougher kinds join in
+ g.sp-=dt;
+ if(g.sp<=0&&g.foes.length<150){g.sp=1/((1.7+g.day*.115)*g.m.rate);
+  const pool=['boba','boba','boba','deli','deli'];if(g.day>3)pool.push('sale','sale','phone');if(g.day>6)pool.push('tix','deli','saman');if(g.day>10)pool.push('api','sale','tix');if(g.day>14)pool.push('gadget','saman');if(g.day>21)pool.push('gadget','api','tix');
+  addFoe(g,any(pool));
+  if(g.day%5===0&&R()<.14){const a=rnd(0,TAU);for(let i=0;i<7;i++)addFoe(g,'deli',g.x+Math.cos(a+i*.09)*(g.view||560),g.y+Math.sin(a+i*.09)*(g.view||560))}}
+ g.gift-=dt;
+ if(g.gift<=0){g.gift=rnd(6,9);const a=rnd(0,TAU),r=rnd(170,270),bad=R()<.5;g.loot.push({k:'gift',bad,n:any(bad?FAKE:REAL),v:any([40,50,60,80]),x:g.x+Math.cos(a)*r,y:g.y+Math.sin(a)*r,life:13})}
+ // weapons
+ let l=L(g,'selipar');g.cd.selipar-=dt;
+ if(l&&g.cd.selipar<=0){const ts=near(g,1+(l>1)+(l>3));if(ts.length){g.cd.selipar=.95-.09*l;for(const o of ts){const a=Math.atan2(o.y-g.y,o.x-g.x);g.shots.push({x:g.x,y:g.y,vx:Math.cos(a)*460,vy:Math.sin(a)*460,t:0,d:9+5*l,h:new Set,a:0})}g.ev.push({k:'throw'})}}
+ for(const s of g.shots){s.t+=dt;s.a+=dt*18;if(s.t>.5){if(!s.b){s.b=1;s.h.clear()}const q=Math.hypot(g.x-s.x,g.y-s.y)||1;s.vx=(g.x-s.x)/q*520;s.vy=(g.y-s.y)/q*520;if(q<22||s.t>3)s.dead=1}s.x+=s.vx*dt;s.y+=s.vy*dt;
+  for(const o of g.foes)if(!o.dead&&!s.h.has(o.id)&&D2(o,s)<(o.f.r+15)**2){s.h.add(o.id);hurt(g,o,s.d,s.vx*.3,s.vy*.3)}
+  for(const p of g.loot)if(p.k==='gift'&&p.bad&&!p.dead&&D2(p,s)<900)bust(g,p)}
+ l=L(g,'teh');if(l){g.spin+=dt*(2.5+.15*l);const n=1+l,rad=66+7*l;for(let i=0;i<n;i++){const q={x:g.x+Math.cos(g.spin+i*TAU/n)*rad,y:g.y+Math.sin(g.spin+i*TAU/n)*rad};for(const o of g.foes)if(!o.dead&&o.th<=0&&D2(o,q)<(o.f.r+14)**2){o.th=.4;hurt(g,o,6+3*l,(o.x-g.x)*1.4,(o.y-g.y)*1.4)}}}
+ l=L(g,'sambal');if(l){g.cd.sambal-=dt;if(g.cd.sambal<=0){g.cd.sambal=2.5-.2*l;const o=any(near(g,6))||{x:g.x,y:g.y};g.pud.push({x:o.x,y:o.y,r:46+9*l,t:3,d:13+6*l})}}
+ for(const p of g.pud){p.t-=dt;for(const o of g.foes)if(!o.dead&&D2(o,p)<(p.r+o.f.r*.5)**2){o.slow=.1;o.hp-=p.d*dt;if(o.hp<=0){o.hp=.001;hurt(g,o,1)}}}
+ l=L(g,'bajet');if(l){g.cd.bajet-=dt;if(g.cd.bajet<=0){g.cd.bajet=3.3-.28*l;const r=112+18*l;g.ev.push({k:'pulse',r});for(const o of g.foes){const q=Math.sqrt(D2(o,g))||1;if(q<r+o.f.r)hurt(g,o,10+6*l,(o.x-g.x)/q*330,(o.y-g.y)/q*330)}}}
+ // enemies
+ for(const o of g.foes){if(o.dead)continue;o.hit-=dt;o.th-=dt;o.at-=dt;o.w+=dt;o.slow=(o.slow||0)-dt;
+  const dx=g.x-o.x,dy=g.y-o.y,q=Math.hypot(dx,dy)||1;let v=o.f.spd*g.m.spd*(o.slow>0?.55:1);
+  if(o.f.boss){const c=o.w%4;v*=c>3.1?4.2:c>2.5?.1:1;if(c>2.5&&c<=3.1)o.tell=1;else o.tell=0;if(o.at>.5)v*=-.6}
+  o.x+=(dx/q*v+o.kx)*dt;o.y+=(dy/q*v+o.ky)*dt;const f=Math.exp(-7*dt);o.kx*=f;o.ky*=f;
+  if(!o.f.boss&&q>(g.view||560)*1.7){const a=rnd(0,TAU);o.x=g.x+Math.cos(a)*(g.view||560);o.y=g.y+Math.sin(a)*(g.view||560)}
+  if(q<o.f.r+13&&g.inv<=0){const c=o.f.cost*g.m.cost*(o.f.food?1-.2*L(g,'masak'):1);const n=lose(g,c,o.f.n+(o.f.pay?' (late)':''));g.inv=.45;g.combo=0;
+   if(o.k==='scam')g.scams++;if(o.f.boss)o.at=1.1;else o.dead=1;g.ev.push({k:'ouch',n,o})}}
+ // crowd: nudge overlapping enemies apart
+ const F=g.foes;for(let i=0;i<F.length;i++)for(let j=i+1;j<F.length;j++){const a=F[i],b=F[j],dx=b.x-a.x,dy=b.y-a.y,m=(a.f.r+b.f.r)*.8;if(Math.abs(dx)<m&&Math.abs(dy)<m){const q=Math.hypot(dx,dy)||1;if(q<m){const s=(m-q)*.5*Math.min(1,dt*9);a.x-=dx/q*s;a.y-=dy/q*s;b.x+=dx/q*s;b.y+=dy/q*s}}}
+ // pickups
+ const pull=70+45*L(g,'resit');
+ for(const p of g.loot){if(p.dead)continue;const q=Math.sqrt(D2(p,g));
+  if(p.k==='gift'){p.life-=dt;if(p.life<=0){p.dead=1;if(p.bad)g.dodged++}else if(q<34){if(p.bad){p.dead=1;const o=addFoe(g,'scam',p.x+(p.x-g.x)*2.2,p.y+(p.y-g.y)*2.2);o.gift=1;addFoe(g,'scam',p.x-(p.y-g.y)*3,p.y+(p.x-g.x)*3).gift=1;g.ev.push({k:'trap',x:p.x,y:p.y})}else{p.dead=1;g.cash+=p.v;g.got+=p.v;g.ev.push({k:'gift',p})}}continue}
+  if(q<pull||p.go){p.go=1;p.x+=(g.x-p.x)/q*430*dt;p.y+=(g.y-p.y)/q*430*dt}
+  if(q<22){p.dead=1;if(p.k==='xp'){g.xp+=p.v;g.ev.push({k:'xp'})}else{g.cash+=p.v;g.got+=p.v;g.ev.push({k:'rm',p})}}}
+ if(g.xp>=g.need){g.xp-=g.need;g.lv++;g.need=5+g.lv*4;g.queue++}
+ g.ct-=dt;if(g.ct<=0)g.combo=0;
+ const live=a=>a.filter(o=>!o.dead);g.foes=live(g.foes);g.shots=live(g.shots);g.loot=live(g.loot);if(g.loot.length>260)g.loot.splice(0,g.loot.length-260);g.pud=g.pud.filter(p=>p.t>0);
+ if(g.cash<=0){if(L(g,'takaful')&&!g.rev){g.rev=1;g.cash=350;g.inv=2;for(const o of g.foes)if(!o.f.boss&&D2(o,g)<90000)hurt(g,o,999);g.ev.push({k:'revive'})}else{g.cash=0;g.over=1;g.win=0;g.ev.push({k:'broke'})}}}
+function bust(g,p){p.dead=1;g.dodged++;g.loot.push({k:'xp',v:4,x:p.x,y:p.y});g.ev.push({k:'bust',x:p.x,y:p.y})}
+function offer(g){const guns=['selipar','teh','sambal','bajet'];const a=Object.keys(ITEM).filter(k=>L(g,k)<ITEM[k].max).map(k=>[k,R()+(guns.includes(k)?.22:0)]).sort((x,y)=>y[1]-x[1]).slice(0,3).map(x=>x[0]);return a}
+function take(g,k){g.it[k]=L(g,k)+1;g.queue--}
+function stars(g){return g.win?1+(g.cash>=g.m.goal)+(g.scams===0):0}
 // END ENGINE
-const $=i=>document.getElementById(i),rm=n=>(n<0?'−':'')+'RM'+Math.abs(n).toLocaleString('en-MY'),KEY='gaji-survivor';
-const read=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return{}}};
-let store=read(),S=null;
-const keep=()=>{store.S=S;try{localStorage.setItem(KEY,JSON.stringify(store))}catch{}self.claude?.hot?.snapshot(()=>({store}))};
-$('shops').innerHTML=[['#0f7c7a','#0a5b5a'],['#f08a4b','#c9652f'],['#e9b7a0','#c98a78'],['#0f7c7a','#0a5b5a'],['#d9574a','#a83b36']].map(([a,b],i)=>{const x=i*168-20;return`<path d="M${x} 130h168v170H${x}z" fill="${a}"/><path d="M${x+138} 130h30v170h-30z" fill="${b}"/><path d="M${x} 118h168v14H${x}zM${x+48} 118c0-34 72-34 72 0z" fill="#fff3dc"/><path d="M${x} 210h168v10H${x}z" fill="#fff3dc"/>`+[18,64,110].map(w=>`<path d="M${x+w} 152h28v48h-28z" fill="#fff3dc"/><path class="lit w" d="M${x+w+4} 156h20v40h-20z" fill="#5a1c2a"/>`).join('')+`<path d="M${x+20} 230h118v66H${x+20}z" fill="#5a1c2a"/><path d="M${x+20} 240h118M${x+20} 252h118M${x+20} 264h118M${x+20} 276h118" stroke="#8a4550" stroke-width="3"/>`}).join('');
-function scene(){const night=S&&S.phase!=='event',m=S?S.mood:80;
-  $('sky').setAttribute('fill',night?'url(#g2)':'url(#g1)');$('sun').setAttribute('r',night?24:42);
-  document.querySelectorAll('.w').forEach((w,i)=>w.setAttribute('fill',night&&i%3!==1?'#ffd873':'#5a1c2a'));
-  const mouth=m>60?'M368 194q13 13 24 0':m>30?'M370 198h20':'M369 202q11-11 22 0',brow=m>30?'M361 168h12M388 168h12':'M361 171l12-5M388 166l12 5';
-  $('face').innerHTML=`<path d="${mouth}${brow}" fill="none" stroke="#3a1020" stroke-width="4" stroke-linecap="round"/><circle cx="368" cy="180" r="4.5" fill="#2a0f1c"/><circle cx="394" cy="180" r="4.5" fill="#2a0f1c"/>`+(m<=30?'<path d="M408 158c-7 10-7 15 0 15s7-5 0-15z" fill="#9fe0ee"/>':'');
-  const f=S?S.food:'mamak',P='<path d="M478 278h58l-8 7h-42z" fill="#fff3dc"/>';
-  $('plate').innerHTML={maggi:'<path d="M482 260h48l-8 24h-32z" fill="#ffc53d"/><path d="M486 260q6-10 12 0t12 0 12 0" fill="none" stroke="#e08a2c" stroke-width="5"/>',masak:P+'<path d="M488 278c0-22 36-22 36 0z" fill="#fff"/><circle cx="522" cy="273" r="6" fill="#d43a26"/>',mamak:P+'<ellipse cx="507" cy="274" rx="24" ry="6" fill="#e0a04a"/><ellipse cx="507" cy="269" rx="20" ry="5" fill="#f0bd68"/>',deli:'<path d="M484 246h46v38h-46z" fill="#0f7c7a"/><path d="M518 246h12v38h-12z" fill="#0a5b5a"/><path d="M496 246c0-14 20-14 20 0" fill="none" stroke="#0a5b5a" stroke-width="4"/>'}[f]}
-let ac;const tone=(...fs)=>{if(store.mute)return;try{ac??=new AudioContext();fs.forEach((f,i)=>{const a=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;a.type='triangle';a.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);a.connect(g).connect(ac.destination);a.start(t);a.stop(t+.17)})}catch{}};
-const good=()=>tone(660,880),bad=()=>tone(300,200);
-// MINI-GAMES: each draws into #mini, and ends with done(value)
-let halt=()=>{};
-const MSG=[['Your parcel is held. Pay RM1.99 at pos-msia-redelivery.top within 2 hours.',1,'Odd web address plus a deadline.'],['Your OTP is 48 21 07. Do not share this code with anyone.',0,'Normal, if you asked for it. Just never pass it on.'],['Hi, I’m from the bank’s fraud team. Read me your TAC so I can block the thief.',1,'No bank asks for your TAC or OTP.'],['Reminder: dental appointment Tuesday 10am. Reply 1 to confirm.',0,'No link, no money, and you made the appointment.'],['This is the police. You have an arrest warrant. Transfer to a “safe account” now.',1,'Police never ask you to move money.'],['Congrats! You won RM10,000 in a contest you never entered. Pay RM200 tax first.',1,'You never pay first to receive a prize.'],['Lunch at 12.30? I’m at the usual table. — Farid',0,'Just Farid, and he will not pay.'],['Your bill is ready. Open our app to view it.',0,'It sends you to the app you already have, with no link.'],['Work from home, RM500 a day, no experience. WhatsApp only.',1,'Big pay, no skills and no company name.'],['Guaranteed 30% return every month. Only 5 slots left!',1,'Guaranteed returns do not exist.'],['Your rider is at the lobby with your food.',0,'You are hungry because you ordered.'],['Install this APK to claim your government aid today.',1,'Real aid never comes as an APK by chat.'],['Your account closes tonight! Log in here: secure-bank-my.xyz',1,'Panic plus a strange address.'],['Library: your book is due on Friday. Renew at the counter.',0,'No link and no payment.'],['Sayang, I’m stuck at customs with your gift. Send RM800 for the tax?',1,'A classic love scam.'],['Scheduled maintenance: our app will be offline from 2am to 4am.',0,'It only informs you. It asks for nothing.']];
-const MINI={
-teh(box,done,hard){let n=0,sum=0,perf=0,raf,c,t0,wait=0,pos=0;const w=hard?20:26,b=hard?7:10;
-  box.innerHTML='<p id="mt"></p><div class="track"><i id="z1"></i><i id="z2"></i><b id="mk"></b></div><button class="go" id="pour">Pull!</button>';
-  const next=()=>{c=18+Math.random()*64;t0=performance.now();wait=0;$('z1').style.cssText=`left:${c-w/2}%;width:${w}%`;$('z2').style.cssText=`left:${c-b/2}%;width:${b}%`;$('mt').textContent=`Glass ${n+1} of 5. Earned so far: RM${sum}`};
-  const loop=t=>{if(!wait){pos=50-50*Math.cos(Math.max(0,t-t0)/1000*(2.1+n*.55));$('mk').style.left=pos+'%'}raf=requestAnimationFrame(loop)};let to;
-  $('pour').onclick=()=>{if(wait)return;wait=1;const d=Math.abs(pos-c),p=d<=b/2?12:d<=w/2?6:0;sum+=p;if(p===12)perf++;p?good():bad();$('mt').textContent=p===12?'Perfect foam! +RM12':p?'Not bad. +RM6':'Splash. Nothing for that one.';n++;to=setTimeout(()=>n<5?next():done(sum,perf===5&&'tarik'),750)};
-  next();raf=requestAnimationFrame(loop);$('pour').focus({preventScroll:true});halt=()=>{cancelAnimationFrame(raf);clearTimeout(to)}},
-scam(box,done,hard){const q=shuf(MSG).slice(0,8),T=hard?5000:7000;let n=0,ok=0,raf,t0,wait=0,to;
-  box.innerHTML='<p id="mt"></p><div class="clock"><i id="ck"></i></div><p class="msg" id="mm"></p><div class="row"><button id="isS">Scam</button><button id="isL">Legit</button></div>';
-  const next=()=>{wait=0;t0=performance.now();$('mm').textContent=q[n][0];$('mt').textContent=`Message ${n+1} of 8. Right so far: ${ok}`};
-  const ans=a=>{if(wait)return;wait=1;const r=a===q[n][1];if(r)ok++;r?good():bad();$('mt').textContent=(r?'Right. ':a<0?'Too slow. ':'Wrong. ')+(q[n][1]?'Scam: ':'Legit: ')+q[n][2];n++;to=setTimeout(()=>n<8?next():done(ok,ok===8&&'proof'),r?1300:2600)};
-  const loop=t=>{if(!wait){const l=1-(t-t0)/T;$('ck').style.width=Math.max(0,Math.min(1,l))*100+'%';if(l<=0)ans(-1)}raf=requestAnimationFrame(loop)};
-  $('isS').onclick=()=>ans(1);$('isL').onclick=()=>ans(0);next();raf=requestAnimationFrame(loop);halt=()=>{cancelAnimationFrame(raf);clearTimeout(to)}},
-hag(box,done,hard){let p=60,n=0,to;const F=['He is smiling. “For you, special price.”','“Aiyo, boss, cannot lah.” Still smiling.','He sighs and looks at the next customer.','He has stopped smiling.','He is slowly zipping up the bag.','One more word and he is gone.'],R=[.04,.1,.2,.33,.48,.65];
-  const show=()=>{box.innerHTML=`<p class="big" style="font-size:44px">RM${p}</p><p>${F[Math.min(n,5)]}</p><div class="row"><button id="low">Ask for lower</button><button class="go" id="dealb">Deal, pay RM${p}</button></div>`;
-    $('low').onclick=()=>{if(Math.random()<R[Math.min(n,5)]+(hard?.05:0)){bad();box.innerHTML='<p class="big" style="font-size:30px">“Go mall lah!”</p><p>He zips the bag and turns away.</p>';to=setTimeout(()=>done(75),1500);return}p=Math.max(15,p-6-(Math.random()*5|0));n++;good();show();$('low').focus({preventScroll:true})};
-    $('dealb').onclick=()=>done(p,p<=25&&'tawar')};show();halt=()=>clearTimeout(to)}};
-const BADGE={pay:['Payday','Reach day 30'],three:['Three stars','Earn all three stars in one run'],hard:['Hujung bulan hero','Reach payday on the hardest level'],tarik:['Tarik master','Pull five perfect glasses'],proof:['Scam-proof','Get 8 out of 8 in the contest'],tawar:['Pasar malam legend','Bargain down to RM25 or less'],all:['Muhibah','Meet all 7 weddings and festivals across your runs']};
-const win=k=>{store.badges??={};if(k&&!store.badges[k]){store.badges[k]=1;fresh1.push(BADGE[k][0])}};let fresh1=[];
-const rank=n=>n>=400?'Menteri Kewangan of the house':n>=200?'Tabung champion':n>=50?'Payday survivor':n>=0?'Survived by a teh o':'Survived, but in debt';
-const btn=(id,t,c='go')=>`<button class="${c}" data-a="${id}">${t}</button>`;
-function report(){const won=S.phase==='won',n=net(S),sp=Object.entries(S.spent).sort((a,b)=>b[1]-a[1]),mx=sp[0]?.[1]||1;
-  const why=won?`You made it to payday with <b>${rm(n)}</b> after debts.`:S.why==='broke'?'Your wallet and tabung are empty, and nobody is left to borrow from.':'You had money left, but no mood. You handed in a resignation letter written on a napkin.';
-  const st=stars(S),M=MODES[S.mode];return`<p class="stars" role="img" aria-label="${st.filter(Boolean).length} of 3 stars">${st.map(x=>x?'★':'<s>★</s>').join('')}</p><h2>${won?rank(n):'Game over on day '+S.day}</h2><p>${why}</p>${fresh1.length?`<p><b>New badge: ${fresh1.join(', ')}</b></p>`:''}<ul>${['Reach payday',`Finish with RM${M.t} or more`,GOALS[S.goal].x].map((x,i)=>`<li><span>${x}</span><b>${st[i]?'★ Done':'Missed'}</b></li>`).join('')}</ul><div><h3>Where the money went</h3>${sp.map(([k,v])=>`<div class="bar"><span>${k}</span><i style="width:${Math.max(2,v/mx*100)}%"></i><b>${rm(v)}</b></div>`).join('')}</div>${debt(S)?`<p>Still owed: <b>${rm(debt(S))}</b></p>`:''}<p class="note">${store.bests?.[S.mode]!=null?`Best finish on ${M.n}: ${rm(store.bests[S.mode])}. `:''}Struggling with real debt? AKPK gives Malaysians free money counselling.</p><div class="row">${btn('new','Play again')}${btn('copy','Copy result to share','')}</div>`}
-function card(){
-  if(!S)return`<h2>Your payslip is in</h2><ul class="pay"><li><span>Basic salary</span><b>RM1,700</b></li><li><span>KWSP (EPF), 11%</span><b>−RM187</b></li><li><span>PERKESO and SIP, about</span><b>−RM12</b></li><li><span>You take home</span><b>RM1,501</b></li></ul><p>Rent takes RM450 today. Make the rest last 30 days, and don’t let your mood hit zero. Pick a level:</p><div class="opts">${Object.entries(MODES).map(([k,m])=>`<button data-m="${k}" class="${k==='kl'?'go':''}"><span style="text-align:left"><b>${m.n}</b><br>${m.x}</span><span>${store.bests?.[k]!=null?'Best '+rm(store.bests[k]):''}</span></button>`).join('')}</div>`;
-  const log=S.log.length?`<p class="note"><b>Today:</b> ${S.log.join(', ')}</p>`:'';
-  if(S.phase==='won'||S.phase==='over')return report();
-  if(S.phase==='game')return`<p class="who">Day ${S.day}: ${byId('m'+S.mini).w}</p><div id="mini" style="display:grid;gap:12px"></div>`;
-  if(S.phase==='help')return`<p class="who">Day ${S.day}</p><h2>Pokai. You’re ${rm(-S.cash)} short</h2>${log}<p>You can borrow once this month. Choose carefully.</p><div class="opts"><button data-h="friend"><span>Borrow RM200 from a friend. Repay RM200, and feel awkward.</span><span>Mood −12</span></button><button data-h="app"><span>Instant loan app: get RM350 in five minutes. Repay RM560.</span><span>Mood −4</span></button></div><p class="tip"><b>Before you borrow:</b> look at the total you repay, not how fast the money comes.</p>`;
-  if(S.phase==='result'){const r=S.res;return`<p class="who">${r.c>0?'You spent '+rm(r.c):r.c<0?'You earned '+rm(-r.c):'You spent nothing'}, mood ${r.m<0?'−':'+'}${Math.abs(r.m)}</p><h2>${r.r}</h2>${log}<p class="tip"><b>Money tip:</b> ${r.tip}</p>${btn('next',S.day===30?'Sleep until payday':'Sleep, go to day '+(S.day+1))}`}
-  const e=event(S);if(!e)return`<p class="who">Day ${S.day}</p><h2>${S.day===30?'Last day. So close.':'A quiet day'}</h2>${log}<p>Nothing happens except food${weekend(S.day)?'':' and petrol'}. Enjoy it.</p>${btn('next',S.day===30?'Sleep until payday':'Sleep, go to day '+(S.day+1))}`;
-  return`<p class="who">Day ${S.day}: ${e.w}</p><h2>${e.t}</h2>${log}<p>${e.x}</p><div class="opts">${e.o.map((x,i)=>{const c=upfront(x),no=c>0&&c>S.cash+S.jar;return`<button data-o="${i}" ${no?'disabled':''}><span>${x.l}</span><span>${no?'Can’t afford':x.mg?'Play':x.later?rm(c)+' × 3':c<0?'+'+rm(-c):c?rm(c):'Free'}</span></button>`}).join('')}</div>`}
-let was=null;
-function draw(focus){halt();halt=()=>{};const live=S&&!['won','over','game'].includes(S.phase),d=S?S.day:0,due={},tw=twist(S);
-  const up=[...billsOf(S).filter(b=>b.d>d),...(S?S.owed:[])].sort((a,b)=>a.d-b.d);up.forEach(b=>due[b.d]=1);
-  $('hud').innerHTML=[['Day',(d||1)+'/30'],['Wallet',rm(S?S.cash:NET),S&&S.cash<100],['Tabung',rm(S?S.jar:0)],['Mood',(S?Math.max(0,S.mood):70)+'%',S&&S.mood<=30]].map(([l,v,b])=>`<div class="${b?'bad':''}">${l}<b>${v}</b></div>`).join('');
-  if(S&&was)[['cash',1],['jar',2],['mood',3]].forEach(([k,i])=>{const v=S[k]-was[k];if(v){const e=document.createElement('em');e.className=v<0?'dn':'';e.textContent=(v>0?'+':'−')+Math.abs(v);$('hud').children[i].append(e);setTimeout(()=>e.remove(),1500)}});
-  was=S&&{cash:S.cash,jar:S.jar,mood:S.mood};
-  $('info').innerHTML=S?`<span><b>Goal:</b> ${GOALS[S.goal].x}</span>${tw?`<span><b>${tw.n}:</b> ${tw.x}</span>`:''}`:'';
-  $('badges').innerHTML=Object.entries(BADGE).map(([k,[n,x]])=>{const y=store.badges?.[k];return`<li class="${y?'':'no'}"><span><b>${n}</b><small>${x}${k==='all'?` (${(store.cult||[]).length}/7)`:''}</small></span><b>${y?'★':''}</b></li>`}).join('');
-  $('snd').textContent=store.mute?'Sound off':'Sound on';$('snd').setAttribute('aria-pressed',!store.mute);
-  $('food').innerHTML=Object.entries(FOOD).map(([k,f])=>`<button id="f-${k}" data-f="${k}" aria-pressed="${(S?S.food:'masak')===k}" ${live?'':'disabled'}>${f.n}<small>RM${foodCost(S,k)} a day, mood ${f.m<0?'−':'+'}${Math.abs(f.m)}${S&&MODES[S.mode].bored&&S.last===k&&S.same>=3?'. Sick of it: −3 more':''}</small></button>`).join('');
-  $('cal').innerHTML=[...Array(30)].map((_,i)=>`<i class="${i+1<d?'past':i+1===d?'now':''} ${due[i+1]?'due':''}">${i+1}</i>`).join('');
-  $('bills').innerHTML=up.map(b=>`<li><span>${b.d>30?'After payday':'Day '+b.d}: ${b.n}</span><b>${rm(b.c)}</b></li>`).join('')||'<li>Nothing. All bills are paid.</li>';
-  $('save').disabled=!live||S.cash<50;$('take').disabled=!live||S.jar<=0;
-  $('card').innerHTML=card();scene();if(focus)$('card').focus({preventScroll:true});
-  if(S?.phase==='game')MINI[S.mini]($('mini'),(v,b)=>{win(b);score(S,S.mini,v);if(ended())finish();keep();draw(true)},S.mode==='hard')}
-const ended=()=>S&&(S.phase==='won'||S.phase==='over');
-function finish(){store.cult=[...new Set([...(store.cult||[]),...S.seen.filter(i=>['wed','fest'].includes(byId(i).g))])];if(store.cult.length>=7)win('all');
-  if(S.phase==='won'){const n=net(S);store.bests??={};if(!(store.bests[S.mode]>=n))store.bests[S.mode]=n;win('pay');if(S.mode==='hard')win('hard');if(stars(S).every(Boolean))win('three');tone(523,659,784,1047)}else tone(392,330,262,196)}
-document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const{a,o:i,f,h,m}=b.dataset;
-  if(b.id==='snd'){store.mute=!store.mute;good();keep();b.textContent=store.mute?'Sound off':'Sound on';b.setAttribute('aria-pressed',!store.mute);return}
-  if(a==='copy'){const L=MODES[S.mode].n,t=S.phase==='won'?`Gaji Survivor (${L}) ${stars(S).map(x=>x?'★':'☆').join('')} ${rank(net(S))}! I reached payday with ${rm(net(S))}. Can you?`:`Gaji Survivor (${L}): I lasted until day ${S.day} on RM1,700. Killed by ${S.why==='broke'?'an empty wallet':'burnout'}. Can you do better?`;
-    const show=()=>{b.textContent=t};try{navigator.clipboard.writeText(t).then(()=>b.textContent='Copied',show)}catch{show()}return}
-  if(a==='new'){S=null;keep();draw(true);return}
-  if(m){fresh1=[];was=null;S=fresh(store.last,m);tone(523,659);store.last=Object.values(S.deck).filter(x=>byId(x).g)}
-  else if(!S)return;
-  else if(a==='next'){tone(220,165);sleep(S)}else if(i!=null){choose(S,+i);if(S.res)S.res.m+(S.res.c<0?9:0)>=0?good():bad()}else if(h)help(S,h);
-  else if(f)S.food=f;
-  else if(b.id==='save'){S.cash-=50;S.jar+=50}
-  else if(b.id==='take'){const t=Math.min(50,S.jar);S.jar-=t;S.cash+=t}
-  else return;
-  if(ended())finish();keep();draw(!!(a||m||i!=null||h));
-  if(f)$('f-'+f).focus()});
-document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;if(S?.phase==='game'&&S.mini==='scam'){if(e.key==='ArrowLeft')$('isS').click();if(e.key==='ArrowRight')$('isL').click();return}const b=document.querySelector(`#card [data-o="${e.key-1}"]`);if(b&&!b.disabled)b.click()});
-const start=d=>{if(d?.store)store=d.store;if(store.S?.v===2)S=store.S;draw()};
-draw();self.claude?.hot?.ready?self.claude.hot.ready(start):start(self.claude?.hot?.data);
-}
+
+const $=i=>document.getElementById(i),cv=$('c'),C=cv.getContext('2d'),RM=n=>'RM'+Math.round(n).toLocaleString('en-US');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let sv={};try{sv=JSON.parse(localStorage.getItem('gaji-run'))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('gaji-run',JSON.stringify(sv))}catch(e){}};
+let mode=MODES[sv.mode]?sv.mode:'kl',G=null,state='menu',W,H,Z,dpr,shake=0,parts=[],txt=[],rings=[],ban=null,stop=0;
+function size(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;Z=Math.max(.62,Math.sqrt(W*H/(980*640)));if(G)G.view=Math.hypot(W,H)/2/Z+40}
+addEventListener('resize',size);
+
+// sound
+let ac;function snd(f,t=.08,type='square',v=.05,to){if(sv.mute||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+t);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0001,n+t);o.connect(g).connect(ac.destination);o.start();o.stop(n+t)}
+const tune=a=>a.forEach((f,i)=>setTimeout(()=>snd(f,.16,'triangle',.09),i*95));
+
+// input
+const key={};let joy=null,wantDash=0;
+const DIR={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d'};
+addEventListener('keydown',e=>{if(DIR[e.code]){key[DIR[e.code]]=1;if(state==='play')e.preventDefault()}
+ if(e.code==='Space'&&state==='play'){e.preventDefault();if(!e.repeat)wantDash=.15}
+ if((e.code==='Escape'||e.code==='KeyP')&&!e.repeat){if(state==='play')pause();else if(state==='hold')resume()}
+ if(state==='up'&&/^(Digit|Numpad)[123]$/.test(e.code)&&!e.repeat){const b=$('picks').children[+e.code.slice(-1)-1];if(b)b.click()}});
+addEventListener('keyup',e=>{if(DIR[e.code])key[DIR[e.code]]=0});
+cv.addEventListener('pointerdown',e=>{if(state!=='play')return;if(joy)wantDash=.15;else joy={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+cv.addEventListener('pointermove',e=>{if(joy&&e.pointerId===joy.id){let dx=e.clientX-joy.x,dy=e.clientY-joy.y;const q=Math.hypot(dx,dy);if(q>56){joy.x+=dx*(1-56/q);joy.y+=dy*(1-56/q);dx*=56/q;dy*=56/q}joy.dx=dx/56;joy.dy=dy/56}});
+for(const n of['pointerup','pointercancel'])cv.addEventListener(n,e=>{if(joy&&e.pointerId===joy.id)joy=null});
+$('dash').addEventListener('pointerdown',e=>{e.preventDefault();wantDash=.15});
+const freeInput=()=>{for(const k in key)key[k]=0;joy=null;wantDash=0};
+addEventListener('blur',()=>{if(state==='play'&&!window.BOT)pause()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='play'&&!window.BOT)pause()});
+
+// screens
+function show(s){state=s;for(const i of['menu','up','hold','end'])$(i).classList.toggle('on',i===s);$('hud').hidden=s==='menu';document.body.classList.toggle('play',s==='play')}
+function pause(){freeInput();show('hold');$('res').focus()}
+function resume(){show('play');last=0}
+function levels(){$('lv').innerHTML='';for(const k in MODES){const b=document.createElement('button');b.textContent=MODES[k].n+(sv['s'+k]?' '+'★'.repeat(sv['s'+k]):'');b.setAttribute('aria-pressed',k===mode);b.onclick=()=>{mode=sv.mode=k;save();levels();$('lv').children[Object.keys(MODES).indexOf(k)].focus()};$('lv').append(b)}
+ $('lvx').textContent=MODES[mode].x+(sv['b'+mode]?` Your best: ${RM(sv['b'+mode])} left.`:'')}
+function begin(){ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume();G=newGame(mode);size();parts=[];txt=[];rings=[];shake=0;stop=0;freeInput();ban={a:'Gaji masuk!',b:'Survive until payday',t:2.2};show('play');last=0;tune([392,523,659])}
+let upAt=0;
+function levelUp(){const a=offer(G);if(!a.length){G.queue=0;return}freeInput();show('up');upAt=performance.now();tune([523,659,784]);$('picks').innerHTML='';
+ a.forEach((k,i)=>{const it=ITEM[k],n=L(G,k),b=document.createElement('button');b.innerHTML=`<span class="e">${it.e}</span><b>${it.n}${it.max>1?' · level '+(n+1):''}</b><span>${it.x[n?1:0]}</span>`;
+ b.onclick=()=>{if(performance.now()-upAt<260&&!window.BOT)return;take(G,k);G.inv=Math.max(G.inv,.6);if(G.queue>0)levelUp();else resume()};$('picks').append(b)})}
+function finish(){const g=G,s=stars(g);freeInput();if(s>(sv['s'+g.mode]||0))sv['s'+g.mode]=s;const rec=g.win&&g.cash>(sv['b'+g.mode]||0);if(rec)sv['b'+g.mode]=Math.round(g.cash);save();
+ const top=Object.entries(g.lost).sort((a,b)=>b[1]-a[1]),t5=top.slice(0,5),rest=top.slice(5).reduce((a,x)=>a+x[1],0),worst=top.filter(x=>!/on time|Daily/.test(x[0]))[0];
+ const row=(a,b)=>`<div class="row"><span>${a}</span><span>${b}</span></div>`;
+ $('endbox').innerHTML=`<h2>${g.win?'Payday! You made it.':'Broke on day '+g.day}</h2>`+(g.win?`<div class="stars" aria-label="${s} of 3 stars">${'★'.repeat(s)}${'☆'.repeat(3-s)}</div><p style="font-weight:400">Stars: reach payday, keep ${RM(g.m.goal)} or more, never get scammed.</p>`:`<p>${worst?`Your biggest leak was <b>${worst[0].toLowerCase()}</b>: ${RM(worst[1])}.`:'Daily living ate it all.'}</p>`)
+ +`<div>${row('Money left',RM(g.cash)+(rec?' (new best)':''))}${row('Enemies beaten',g.kills)}${row('Best combo','x'+g.best)}${row('Extra money earned',RM(g.got))}</div><div><p class="big" style="font-size:20px;margin-bottom:4px">Where your money went</p>${t5.map(x=>row(x[0],RM(x[1]))).join('')}${rest?row('Everything else',RM(rest)):''}</div>
+ <div class="act"><button class="go" id="again">Again</button><button id="tomenu">Change level</button></div>`;
+ show('end');$('end').scrollTop=0;$('again').onclick=begin;$('tomenu').onclick=()=>{levels();show('menu')}}
+$('start').onclick=begin;$('pause').onclick=pause;$('res').onclick=resume;$('quit').onclick=()=>{levels();show('menu')};
+const mu=()=>{$('wave').style.display=sv.mute?'none':''};$('mute').onclick=()=>{sv.mute=!sv.mute;save();mu();$('mute').blur()};mu();levels();
+
+// effects
+const say=(x,y,s,c='#fff',z=18)=>{if(txt.length>40)txt.shift();txt.push({x,y,s,c,z,t:.95})};
+function puff(x,y,c,n=7){if(parts.length>240)return;for(let i=0;i<n;i++){const a=Math.random()*TAU,v=60+Math.random()*170;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:.45,c,r:3+Math.random()*5})}}
+let xpn=0;
+function events(){const g=G;for(const e of g.ev){
+ if(e.k==='kill'){puff(e.x,e.y,e.o.f.t?'#fffaf0':'#ffc53d');snd(330+Math.min(g.combo,30)*16,.06,'square',.035);if(e.paid)say(e.x,e.y-20,`Paid on time −${RM(e.paid)}`,'#bff3ea',16);if(g.combo&&g.combo%10===0){say(g.x,g.y-64,`JIMAT x${g.combo}!`,'#ffc53d',26);snd(880,.2,'triangle',.08)}}
+ else if(e.k==='ouch'){say(g.x,g.y-44,`−${RM(e.n)} ${e.o.f.n}`,'#ff8a73',22);puff(g.x,g.y,'#e2402c',12);shake=calm?0:e.n>100?13:7;stop=.05;snd(190,.22,'sawtooth',.09,60)}
+ else if(e.k==='xp'){xpn=(xpn+1)%6;snd(700+xpn*70,.04,'sine',.03)}
+ else if(e.k==='rm'){say(e.p.x,e.p.y-16,'+'+RM(e.p.v),'#9cf0b5');snd(990,.09,'triangle',.07,1400)}
+ else if(e.k==='gift'){say(e.p.x,e.p.y-24,`${e.p.n} +${RM(e.p.v)}`,'#9cf0b5',22);puff(e.p.x,e.p.y,'#9cf0b5',12);tune([784,988])}
+ else if(e.k==='trap'){ban={a:'SCAM!',b:'It was fake. Run!',t:1.5,bad:1};shake=calm?0:10;snd(140,.4,'sawtooth',.1,70)}
+ else if(e.k==='bust'){say(e.x,e.y-20,'Scam blocked!','#bff3ea',20);puff(e.x,e.y,'#5fd0c5',12);snd(600,.15,'triangle',.08,1200)}
+ else if(e.k==='boss'){ban={a:e.o.f.n+' is due!',b:'It charges after it shakes. Dash!',t:2.4,bad:1};shake=calm?0:8;tune([220,196,165])}
+ else if(e.k==='bossdead'){puff(e.x,e.y,'#ffc53d',40);shake=calm?0:12;stop=.12;ban={a:e.o.f.n+' settled!',b:'Free upgrade',t:1.8};tune([523,659,784,1047])}
+ else if(e.k==='pulse'){rings.push({r:e.r,t:.35});snd(260,.14,'sine',.06,120)}
+ else if(e.k==='throw')snd(480,.05,'triangle',.025,300);
+ else if(e.k==='dash'){puff(g.x,g.y+14,'#fffaf0',8);snd(300,.14,'triangle',.06,900)}
+ else if(e.k==='revive'){ban={a:'Takaful pays out!',b:'One more chance',t:2};tune([392,523,784])}
+ else if(e.k==='win')tune([523,659,784,1047,1319]);else if(e.k==='broke')tune([330,262,196,131])}
+ g.ev.length=0}
+
+// drawing
+const spr={};
+function sprite(o){const f=o.f,k=o.k,s=f.r*2.3;if(spr[k])return spr[k];const c=document.createElement('canvas'),q=3;c.width=c.height=s*q*1.3;const x=c.getContext('2d');x.scale(q,q);x.translate(s*.65,s*.65);
+ if(f.t){const w=s*.98,h=s*1.12;x.fillStyle='#fffaf0';x.strokeStyle='#3a1020';x.lineWidth=2.5;x.beginPath();x.moveTo(-w/2,-h/2);x.lineTo(w/2,-h/2);x.lineTo(w/2,h/2-4);for(let i=0;i<6;i++)x.lineTo(w/2-w/6*(i+.5),h/2+(i%2?-4:3));x.lineTo(-w/2,h/2-4);x.closePath();x.fill();x.stroke();
+  x.fillStyle='#c42d1c';x.fillRect(-w/2+1.5,-h/2+1.5,w-3,h*.3);x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';let z=h*.26;x.font=`900 ${z}px "Nunito Sans",sans-serif`;z*=Math.min(1,(w-6)/x.measureText(f.t).width);x.font=`900 ${z}px "Nunito Sans",sans-serif`;x.fillText(f.t,0,-h/2+h*.17);
+  x.fillStyle='#3a1020';x.beginPath();x.arc(-w*.18,h*.02,s*.055,0,TAU);x.arc(w*.18,h*.02,s*.055,0,TAU);x.fill();x.beginPath();x.lineWidth=2.4;x.moveTo(-w*.32,-h*.12);x.lineTo(-w*.1,-h*.05);x.moveTo(w*.32,-h*.12);x.lineTo(w*.1,-h*.05);x.stroke();x.beginPath();x.arc(0,h*.3,s*.12,Math.PI,TAU);x.stroke()}
+ else{x.font=`${s*.82}px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(f.e,0,s*.05)}
+ const w=document.createElement('canvas');w.width=w.height=c.width;const y=w.getContext('2d');y.drawImage(c,0,0);y.globalCompositeOperation='source-in';y.fillStyle='#fff';y.fillRect(0,0,c.width,c.width);
+ return spr[k]={c,w,s:s*1.3}}
+const emo=(e,x,y,z)=>{C.font=`${z}px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif`;C.textAlign='center';C.textBaseline='middle';C.fillStyle='#000';C.fillText(e,x,y)};
+const word=(s,x,y,z,c,w=5)=>{C.font=`${z}px "Titan One","Nunito Sans",sans-serif`;C.textAlign='center';C.textBaseline='middle';C.lineJoin='round';C.lineWidth=w;C.strokeStyle='#3a1020';C.strokeText(s,x,y);C.fillStyle=c;C.fillText(s,x,y)};
+const hash=(x,y)=>{let h=(x*374761393+y*668265263)|0;h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296};
+const shade=(x,y,r)=>{C.fillStyle='#3a102040';C.beginPath();C.ellipse(x,y,r,r*.36,0,0,TAU);C.fill()};
+function ground(cx,cy,hw,hh){const B=560,RW=120;C.fillStyle='#e9b872';C.fillRect(cx-hw,cy-hh,hw*2,hh*2);
+ const x0=Math.floor((cx-hw)/B),x1=Math.floor((cx+hw)/B),y0=Math.floor((cy-hh)/B),y1=Math.floor((cy+hh)/B);
+ for(let i=x0;i<=x1;i++)for(let j=y0;j<=y1;j++){const h=hash(i,j);C.fillStyle=h<.35?'#a9c774':h<.7?'#f1c987':'#e2a765';C.beginPath();C.roundRect(i*B+RW/2+14,j*B+RW/2+14,B-RW-28,B-RW-28,34);C.fill();
+  C.globalAlpha=.5;for(let n=0;n<5;n++){const a=hash(i*7+n,j*13),b=hash(i*3,j*11+n*5);emo(h<.35?['🌴','🌳','🌺','🐈','🌴'][n]:['🪑','🌴','🪴','🌳','🐈'][n],i*B+RW/2+60+a*(B-RW-120),j*B+RW/2+60+b*(B-RW-120),34)}C.globalAlpha=1}
+ C.fillStyle='#6d5360';for(let i=x0;i<=x1+1;i++)C.fillRect(i*B-RW/2,cy-hh,RW,hh*2);for(let j=y0;j<=y1+1;j++)C.fillRect(cx-hw,j*B-RW/2,hw*2,RW);
+ C.fillStyle='#ffdf9a';for(let i=x0;i<=x1+1;i++)for(let y=Math.floor((cy-hh)/70)*70;y<cy+hh;y+=70)if(Math.abs(y+18-Math.round((y+18)/B)*B)>RW/2+18)C.fillRect(i*B-3,y,6,36);
+ for(let j=y0;j<=y1+1;j++)for(let x=Math.floor((cx-hw)/70)*70;x<cx+hw;x+=70)if(Math.abs(x+18-Math.round((x+18)/B)*B)>RW/2+18)C.fillRect(x,j*B-3,36,6)}
+function hero(g,tm){const x=g.x,y=g.y,run=g.mv>.1,b=run?Math.sin(tm*16)*3:Math.sin(tm*3),s=g.fx<0?-1:1;shade(x,y+21,17);if(g.inv>0&&g.dash<=0&&Math.floor(tm*16)%2&&g.t>1)C.globalAlpha=.45;
+ C.save();C.translate(x,y);C.scale(s,1);if(g.dash>0)C.transform(1.2,0,-.3,.9,0,0);C.strokeStyle='#3a1020';C.lineWidth=2.5;C.lineCap='round';
+ const k=run?Math.sin(tm*16)*7:0;C.lineWidth=7;C.beginPath();C.moveTo(-4,8);C.lineTo(-4+k,20);C.moveTo(4,8);C.lineTo(4-k,20);C.stroke();
+ C.lineWidth=2.5;C.fillStyle='#19a79c';C.beginPath();C.roundRect(-11,-8+b*.4,22,20,7);C.fill();C.stroke();C.fillStyle='#c42d1c';C.beginPath();C.moveTo(3,-6+b*.4);C.lineTo(7,4+b*.4);C.lineTo(3,8+b*.4);C.lineTo(0,4+b*.4);C.closePath();C.fill();
+ C.fillStyle='#c98a5b';C.beginPath();C.arc(0,-19+b,13,0,TAU);C.fill();C.stroke();C.fillStyle='#2a1218';C.beginPath();C.arc(0,-22+b,13,Math.PI*.95,TAU*1.02);C.quadraticCurveTo(4,-24+b,-12,-18+b);C.fill();
+ C.beginPath();C.arc(3,-17+b,1.9,0,TAU);C.arc(9,-17+b,1.9,0,TAU);C.fill();C.lineWidth=2;C.beginPath();if(g.cash<400)C.arc(6,-8+b,3.5,Math.PI*1.1,TAU*.95);else C.arc(6,-13+b,3.5,.15*Math.PI,.85*Math.PI);C.stroke();C.restore();C.globalAlpha=1;
+ if(g.dcd>0){C.strokeStyle='#fffaf0';C.lineWidth=4;C.beginPath();C.arc(x,y+2,30,-Math.PI/2,-Math.PI/2+TAU*(1-g.dcd/(2.4-.3*L(g,'lrt'))));C.stroke()}}
+function draw(tm,dt){const g=G;C.setTransform(1,0,0,1,0,0);
+ const px=g?g.x:tm*26,py=g?g.y:Math.sin(tm*.2)*120;shake*=Math.exp(-9*dt);const sx=(Math.random()-.5)*shake*2,sy=(Math.random()-.5)*shake*2;
+ C.setTransform(dpr*Z,0,0,dpr*Z,dpr*(W/2+sx-px*Z),dpr*(H/2+sy-py*Z));ground(px,py,W/2/Z+30,H/2/Z+30);if(!g)return;
+ for(const p of g.pud){C.globalAlpha=Math.min(1,p.t*2)*.8;C.fillStyle='#d8331f';C.beginPath();for(let i=0;i<=14;i++){const a=i/14*TAU,r=p.r*(1+.08*Math.sin(i*2.5+p.x));C.lineTo(p.x+Math.cos(a)*r,p.y+Math.sin(a)*r*.86)}C.fill();C.fillStyle='#ff8a3d';for(let i=0;i<5;i++){C.beginPath();C.arc(p.x+Math.cos(i*1.9)*p.r*.5,p.y+Math.sin(i*2.7)*p.r*.45,4+i%3*2,0,TAU);C.fill()}C.globalAlpha=1}
+ for(const r of rings){r.t-=dt;const q=1-Math.max(0,r.t)/.35;C.strokeStyle=`rgba(95,208,197,${1-q})`;C.lineWidth=14*(1-q)+3;C.beginPath();C.arc(g.x,g.y,r.r*(.25+.75*q),0,TAU);C.stroke()}rings=rings.filter(r=>r.t>0);
+ for(const p of g.loot){if(p.k==='xp'){C.fillStyle='#19a79c';C.strokeStyle='#0a3d3b';C.lineWidth=2;const r=p.v>3?9:6;C.beginPath();C.moveTo(p.x,p.y-r);C.lineTo(p.x+r*.8,p.y);C.lineTo(p.x,p.y+r);C.lineTo(p.x-r*.8,p.y);C.closePath();C.fill();C.stroke()}
+  else if(p.k==='rm'){C.fillStyle='#3fae5a';C.strokeStyle='#0f3d1d';C.lineWidth=2.5;C.beginPath();C.roundRect(p.x-15,p.y-9,30,18,4);C.fill();C.stroke();C.fillStyle='#fff';C.font='900 12px "Nunito Sans",sans-serif';C.textAlign='center';C.textBaseline='middle';C.fillText('RM',p.x,p.y+1)}
+  else{if(p.life<3&&Math.floor(p.life*6)%2)continue;const u=Math.sin(tm*5)*3;shade(p.x,p.y+20,18);emo('🎁',p.x,p.y+u,38);word(p.n,p.x,p.y-34+u,17,'#fff')}}
+ g.foes.sort((a,b)=>a.y-b.y);let me=0;
+ for(const o of g.foes){if(!me&&o.y>g.y){hero(g,tm);me=1}const s=sprite(o),u=Math.sin(o.w*8)*.07,j=o.tell?(Math.random()-.5)*9:0;shade(o.x,o.y+o.f.r*.95,o.f.r*.8);C.save();C.translate(o.x+j,o.y);C.rotate(u*1.4);C.scale(1+u,1-u);C.drawImage(o.hit>0?s.w:s.c,-s.s/2,-s.s/2,s.s,s.s);C.restore();
+  if(o.f.boss){C.fillStyle='#3a1020';C.fillRect(o.x-46,o.y-o.f.r-30,92,12);C.fillStyle='#ff5a42';C.fillRect(o.x-43,o.y-o.f.r-27,86*Math.max(0,o.hp/o.mx),6)}}
+ if(!me)hero(g,tm);
+ const l=L(g,'teh');if(l)for(let i=0;i<=l;i++){const a=g.spin+i*TAU/(l+1),r=66+7*l,x=g.x+Math.cos(a)*r,y=g.y+Math.sin(a)*r;C.strokeStyle='#3a1020';C.lineWidth=2.5;C.fillStyle='#c77a3a';C.beginPath();C.moveTo(x-10,y-12);C.lineTo(x+10,y-12);C.lineTo(x+7,y+13);C.lineTo(x-7,y+13);C.closePath();C.fill();C.stroke();C.fillStyle='#fff0d6';C.beginPath();C.ellipse(x,y-12,11,5,0,0,TAU);C.fill();C.stroke()}
+ for(const s of g.shots){C.save();C.translate(s.x,s.y);C.rotate(s.a);C.fillStyle='#2f7de0';C.strokeStyle='#3a1020';C.lineWidth=2.5;C.beginPath();C.ellipse(0,0,8,16,0,0,TAU);C.fill();C.stroke();C.strokeStyle='#fff';C.lineWidth=3;C.beginPath();C.moveTo(-6,2);C.lineTo(0,-7);C.lineTo(6,2);C.stroke();C.restore()}
+ for(const p of parts){p.t-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.93;p.vy*=.93;C.globalAlpha=Math.max(0,p.t/.45);C.fillStyle=p.c;C.beginPath();C.arc(p.x,p.y,p.r,0,TAU);C.fill()}C.globalAlpha=1;parts=parts.filter(p=>p.t>0);
+ for(const q of txt){q.t-=dt;q.y-=38*dt;C.globalAlpha=Math.min(1,Math.max(0,q.t*3));word(q.s,q.x,q.y,q.z,q.c)}C.globalAlpha=1;txt=txt.filter(q=>q.t>0);
+ // screen space: arrows to off-screen gifts, evening tint, banner, joystick
+ C.setTransform(dpr,0,0,dpr,0,0);
+ const k=g.t/(DAY*30);if(k>.45){C.fillStyle=`rgba(43,15,70,${Math.min(.34,(k-.45)*.62)})`;C.fillRect(0,0,W,H)}
+ if(g.cash<300&&state==='play'){C.strokeStyle=`rgba(226,64,44,${calm?.5:.4+.25*Math.sin(tm*7)})`;C.lineWidth=18;C.strokeRect(0,0,W,H)}
+ for(const p of g.loot)if(p.k==='gift'){const x=(p.x-g.x)*Z,y=(p.y-g.y)*Z;if(Math.abs(x)>W/2-10||Math.abs(y)>H/2-10){const q=Math.min((W/2-34)/Math.abs(x||1),(H/2-34)/Math.abs(y||1));emo('🎁',W/2+x*q,H/2+y*q,26)}}
+ if(ban){ban.t-=dt;if(ban.t<=0)ban=null;else{const z=Math.min(58,W/10.5);C.globalAlpha=Math.min(1,ban.t*3);word(ban.a,W/2,H*.27,z,ban.bad?'#ff9a86':'#ffc53d',9);word(ban.b,W/2,H*.27+z*.95,Math.max(16,z*.42),'#fff',6);C.globalAlpha=1}}
+ if(joy){C.fillStyle='#fffaf055';C.beginPath();C.arc(joy.x,joy.y,56,0,TAU);C.fill();C.fillStyle='#fffaf0cc';C.beginPath();C.arc(joy.x+joy.dx*56,joy.y+joy.dy*56,24,0,TAU);C.fill()}}
+let hc='',hd=0;
+function hud(){const g=G,c=RM(Math.max(0,g.cash));if(c!==hc){$('cash').textContent=hc=c;$('cash').classList.toggle('low',g.cash<300)}if(g.day!==hd){hd=g.day;$('day').textContent=`Day ${g.day} of 30`}
+ $('dbar').style.transform=`scaleX(${Math.min(1,g.t/(DAY*30))})`;$('xbar').style.transform=`scaleX(${Math.min(1,g.xp/g.need)})`;$('dash').classList.toggle('wait',g.dcd>0)}
+let last=0,acc=0;
+function tick(dt){if(stop>0){stop-=dt;return}acc=Math.min(acc+dt,.1);const S=1/60;
+ while(acc>=S&&state==='play'){acc-=S;const i=window.BOT?window.BOT(G):{x:(key.r||0)-(key.l||0)+(joy?joy.dx:0),y:(key.d||0)-(key.u||0)+(joy?joy.dy:0),dash:wantDash>0};wantDash-=S;if(i.dash&&G.dcd<=0)wantDash=0;step(G,S,i);events();if(G.over){hud();finish();break}if(G.queue>0){hud();levelUp()}}}
+function frame(n){const dt=last?Math.min(.05,(n-last)/1000):0;last=n;if(state==='play')tick(dt);draw(n/1000,state==='hold'||state==='up'?0:dt);if(G&&state==='play')hud();requestAnimationFrame(frame)}
+size();requestAnimationFrame(frame);
 </script>
 </body>
 </html>

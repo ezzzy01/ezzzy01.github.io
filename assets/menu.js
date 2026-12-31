@@ -11,7 +11,7 @@ const G=[
 ['Darnoc IT',pr('darnoc-it'),'An online computer store','PHP,MySQL,SQL,JavaScript,Chart.js,Git,E-commerce,PC builder,Final year project'],
 ['Riing Catering',pr('riing-catering'),'A catering website','PHP,MySQL,SQL,HTML,CSS,Apache,Group project'],
 ['Zen Birthday',pr('zen-birthday'),'A hall booking app','Flutter,Dart,Android,iOS,Mobile app,Phone app'],
-['Gaji Survivor',pr('gaji-survivor'),'A game about one salary and 30 days','JavaScript,HTML,CSS,SVG,Game,Budget,Money,Malaysia'],
+['Gaji Survivor',pr('gaji-survivor'),'An action game about one salary and 30 days','JavaScript,HTML,CSS,Canvas,Game,Budget,Money,Malaysia'],
 ['Build my PC',root+'pc/index.html','Put the parts in and press power','Computer,Hardware,Workbench']]],
 ['On the home page',[
 ['All projects',at('#projects'),'','Work'],
