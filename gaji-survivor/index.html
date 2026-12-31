@@ -14,14 +14,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;900&family=Titan+One&display=swap">
 <style>
-:root{color-scheme:dark;--ink:#1b0e2b;--night:#21164a;--deep:#160d33;--card:#fff3dc;--soft:#d5c9f0;--gold:#ffc53d;--a:#e23a3a;--b:#fff1da}
+:root{color-scheme:dark;--ink:#1b0e2b;--night:#21164a;--deep:#160d33;--card:#fff3dc;--soft:#d5c9f0;--gold:#ffc53d;--a:#e23a3a;--b:#fff1da;--hf:"Titan One","Nunito Sans",sans-serif;--hw:400;--hl:1.05;--bf:"Nunito Sans",system-ui,sans-serif}
+:root[data-lang=zh]{--hf:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;--hw:900;--hl:1.15;--bf:"Nunito Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+:root[data-lang=ta]{--hf:"Baloo Thambi 2","Nirmala UI","Tamil Sangam MN",sans-serif;--hw:800;--hl:1.2;--bf:"Nunito Sans","Baloo Thambi 2","Nirmala UI","Tamil Sangam MN",sans-serif;font-size:15px}
 :root[data-text=large]{font-size:19px}
 *{box-sizing:border-box;margin:0;min-width:0}
 .go-in,.cal,.sheet,.left,.how,.box,.pick,.over{grid-template-columns:minmax(0,1fr)}
 html,body{height:100%;overflow:hidden;background:var(--deep);color:#fff6e6;overscroll-behavior:none}
-body{font:700 1rem/1.45 "Nunito Sans",system-ui,sans-serif}
+body{font:700 1rem/1.45 var(--bf);overflow-wrap:break-word}
 canvas#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
-h1,h2,.big{font-family:"Titan One","Nunito Sans",sans-serif;font-weight:400;line-height:1.05}
+h1{font-family:"Titan One","Nunito Sans",sans-serif;font-weight:400;line-height:1.05}
+h2,.big{font-family:var(--hf);font-weight:var(--hw);line-height:var(--hl)}
+#cash{font-family:"Titan One",sans-serif;font-weight:400;line-height:1.05}
 [hidden]{display:none!important}
 button{font:inherit;color:var(--ink);cursor:pointer;border:3px solid var(--ink);border-radius:14px;background:var(--card);touch-action:manipulation}
 button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible{outline:4px solid #6fe3e8;outline-offset:2px}
@@ -40,19 +44,26 @@ a{color:inherit}
 .bar u{position:absolute;top:0;bottom:0;width:5px;margin-left:-2px;background:var(--ink)}
 #dash{position:fixed;right:max(22px,env(safe-area-inset-right));bottom:calc(26px + env(safe-area-inset-bottom));width:88px;height:88px;border-radius:50%;background:var(--gold);display:none;padding:0;font-size:1.15rem}
 #dash.wait{opacity:.45}
+:root[data-lang=ta] #dash{font-size:.92rem}
 @media (pointer:coarse){.play #dash{display:block}}
 
 /* the front page: the market itself, with a card in front of it */
 #menu{position:fixed;inset:0;overflow:auto;display:none;padding:max(14px,env(safe-area-inset-top)) 0 0;overscroll-behavior:contain}
 #menu.on{display:block}
-h1{font-size:clamp(2.7rem,12.6vw,5.4rem);text-align:center;color:#fff6e6;-webkit-text-stroke:.17em var(--ink);paint-order:stroke fill;filter:drop-shadow(0 5px 0 var(--a));padding:0 12px;position:absolute;left:0;right:0;top:max(14px,env(safe-area-inset-top))}
+h1{font-size:clamp(2.7rem,12.6vw,5.4rem);text-align:center;color:#fff6e6;-webkit-text-stroke:.17em var(--ink);paint-order:stroke fill;filter:drop-shadow(0 5px 0 var(--a));padding:0 12px}
+.top{position:absolute;left:0;right:0;top:max(14px,env(safe-area-inset-top));display:flex;flex-direction:column;gap:12px;align-items:center}
+.top h1{align-self:stretch}
+#lang{display:flex;gap:4px;background:#1b0e2bdd;border-radius:16px;padding:4px}
+#lang button{border:0;background:none;color:#fff6e6;min-height:44px;min-width:64px;padding:0 10px;border-radius:12px;font:700 1rem/1.2 "Nunito Sans",system-ui,"PingFang SC","Microsoft YaHei","Nirmala UI","Tamil Sangam MN",sans-serif}
+#lang button:hover{background:#ffffff1f}
+#lang button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
 .sheet{margin-top:max(210px,45vh);background:var(--night);border-top:4px solid var(--ink);border-radius:26px 26px 0 0;padding:18px max(16px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:grid;gap:22px}
 .go-in{display:grid;gap:12px}
 .go-in p{font-weight:400}
 #spot{display:grid;grid-template-columns:92px minmax(0,1fr);gap:2px 14px;align-items:center}
 #spot b,#spot span{grid-column:2}
 #spot canvas{grid-column:1;width:92px;height:64px;border-radius:12px;border:3px solid var(--ink);grid-row:1/3}
-#spot b{font:400 1.45rem/1.05 "Titan One",sans-serif;align-self:end}
+#spot b{font:var(--hw) 1.45rem/var(--hl) var(--hf);align-self:end}
 #spot span{font-weight:400;color:var(--soft);align-self:start;line-height:1.3}
 .chips,.lv{display:flex;gap:8px}
 .chips>*,.lv>*{flex:1 1 0}
@@ -61,7 +72,7 @@ h1{font-size:clamp(2.7rem,12.6vw,5.4rem);text-align:center;color:#fff6e6;-webkit
 .chips button[aria-pressed=true],.lv button[aria-pressed=true]{background:var(--gold)}
 .lv button:not([aria-pressed=true]),.chips button:not([aria-pressed=true]){background:#3b2c70;color:#fff6e6}
 #lvx{color:var(--soft);min-height:1.45em}
-.go{background:var(--a);color:#fff8ea;font:400 1.5rem/1.1 "Titan One",sans-serif;padding:15px 20px;text-shadow:0 2px 0 #1b0e2b88}
+.go{background:var(--a);color:#fff8ea;font:var(--hw) 1.5rem/1.15 var(--hf);padding:15px 20px;text-shadow:0 2px 0 #1b0e2b88}
 .go:hover,.leaf:hover,.pick button:hover{filter:brightness(1.07)}
 .go:active,.leaf:active,.pick button:active{transform:translateY(2px)}
 details{border-top:2px solid #ffffff22;padding-top:2px}
@@ -97,7 +108,9 @@ details[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
 .by{justify-self:start;padding:4px 0 8px;font-weight:700}
 @media (min-width:900px) and (min-height:560px){
  #menu.on{display:flex;flex-direction:column;padding:20px 28px 28px}
- h1{position:static;font-size:3.15rem;padding:10px 12px 14px;margin-bottom:12px;white-space:nowrap;background:var(--a);border:4px solid var(--ink);border-radius:22px;filter:none}
+ .top{position:static;display:block}
+ #lang{position:absolute;top:20px;right:28px}
+ h1{font-size:3.15rem;padding:10px 12px 14px;margin-bottom:12px;white-space:nowrap;background:var(--a);border:4px solid var(--ink);border-radius:22px;filter:none}
  .sheet{flex:1 0 auto;margin:0;padding:0;background:none;border:0;border-radius:0;grid-template-columns:25.6rem minmax(0,1fr);gap:24px;align-items:end}
  .go-in,.cal{background:var(--night);border:4px solid var(--ink);border-radius:22px;padding:20px}
  .cal{padding-bottom:8px}
@@ -106,14 +119,15 @@ details[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
  .leaf{flex-basis:116px}
 }
 @media (min-width:900px) and (min-height:760px){h1{font-size:4.5rem;line-height:.98;text-align:left;padding:14px 20px 18px}h1 span{display:block}}
-@media (max-height:559px){.sheet{margin-top:84px}h1{font-size:2.6rem}}
+@media (max-height:559px){.sheet{margin-top:144px}h1{font-size:2.6rem}}
+@media (max-height:559px) and (min-width:660px){.sheet{margin-top:84px}.top{flex-direction:row;justify-content:space-between;padding:0 max(12px,env(safe-area-inset-right)) 0 max(4px,env(safe-area-inset-left))}.top h1{align-self:auto}}
 
 /* boxes that stop the game */
 .over{position:fixed;inset:0;display:none;overflow:auto;padding:max(18px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:#0f0826b8}
 .over.on{display:grid}
 .box{margin:auto;width:min(600px,100%);background:var(--night);border:4px solid var(--ink);box-shadow:0 0 0 3px var(--b);border-radius:22px;padding:clamp(18px,4vw,28px);display:grid;gap:16px}
 .box h2{font-size:clamp(1.7rem,6vw,2.4rem);color:var(--gold)}
-.box p{font-weight:400}
+.box p{font-weight:400}.box p.big{font-weight:var(--hw)}
 .pick{display:grid;gap:10px}
 .pick button{display:grid;grid-template-columns:62px minmax(0,1fr);gap:1px 14px;align-items:center;text-align:left;padding:10px 14px 10px 10px;min-height:82px}
 .pick b,.pick span{grid-column:2}
@@ -133,46 +147,47 @@ details[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
 .stars{font-size:2.6rem;letter-spacing:4px;line-height:1;color:var(--gold)}
 .act{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .act button,#quit{padding:13px;font-weight:900}
-.act .go{font-weight:400}
+.act .go{font-weight:var(--hw)}
 @media (max-height:620px){.box{gap:10px;padding:16px}.pick button{min-height:66px;padding:6px 12px 6px 8px;grid-template-columns:50px minmax(0,1fr)}.pick canvas{width:50px;height:50px}}
 </style>
 </head>
 <body>
-<canvas id="c" aria-label="Game area"></canvas>
+<canvas id="c" data-a="Game area"></canvas>
 <div id="hud" hidden>
   <div><div id="cash" class="big">RM1,500</div><div id="day" class="big">Day 1 of 30</div></div>
-  <div id="btns"><button id="mute" aria-label="Sound on or off"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="wave" d="M17 8a6 6 0 0 1 0 8"/></svg></button><button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
+  <div id="btns"><button id="mute" data-a="Sound on or off"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="wave" d="M17 8a6 6 0 0 1 0 8"/></svg></button><button id="pause" data-a="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
   <div id="bars"><div class="bar" style="--c:#e8483a"><i id="dbar"></i><u style="left:20%"></u><u style="left:46.7%"></u><u style="left:73.3%"></u></div><div class="bar" style="--c:#1fb9aa"><i id="xbar"></i></div></div>
 </div>
-<button id="dash" class="big">Dash</button>
+<button id="dash" class="big" data-t>Dash</button>
 <main id="menu" class="on">
   <div class="sheet">
-    <div class="left"><h1>Gaji <span>Survivor</span></h1>
-    <section class="go-in" aria-label="Play">
+    <div class="left"><div class="top"><h1>Gaji <span>Survivor</span></h1><div id="lang" role="group" data-a="Language"></div></div>
+    <section class="go-in" data-a="Play">
       <p id="spot"></p>
-      <div class="chips" id="chips" role="group" aria-label="Where to play" hidden></div>
-      <div class="lv" id="lv" role="group" aria-label="Level"></div>
+      <div class="chips" id="chips" role="group" data-a="Where to play" hidden></div>
+      <div class="lv" id="lv" role="group" data-a="Level"></div>
       <p id="lvx"></p>
-      <button class="go" id="start">Start the month</button>
-      <details><summary>How to play</summary><ul class="how">
-        <li>You just got paid RM1,500, and that is your health. Make it to payday, 30 days away.</li>
-        <li><b>Move</b> with WASD, the arrow keys or by dragging. You attack by yourself.</li>
-        <li><b>Dash</b> with Space or the Dash button. Nothing can touch you while you dash.</li>
-        <li><b>Bills:</b> beat one and you pay it on time. Let it catch you and you pay the late price.</li>
-        <li><b>Gifts:</b> some are real and some are scams. Read the name before you grab it.</li>
+      <button class="go" id="start" data-t>Start the month</button>
+      <details><summary data-t>How to play</summary><ul class="how">
+        <li data-t>You just got paid RM1,500, and that is your health. Make it to payday, 30 days away.</li>
+        <li data-t><b>Move</b> with WASD, the arrow keys or by dragging. You attack by yourself.</li>
+        <li data-t><b>Dash</b> with Space or the Dash button. Nothing can touch you while you dash.</li>
+        <li data-t><b>Bills:</b> beat one and you pay it on time. Let it catch you and you pay the late price.</li>
+        <li data-t><b>Signs:</b> SEWA is rent, SAMAN is a parking summons, BIL FON is the phone bill and BIL API the electricity bill.</li>
+        <li data-t><b>Gifts:</b> some are real and some are scams. Read the name before you grab it.</li>
       </ul></details>
-      <a class="by" href="../projects/gaji-survivor.html">By Idham Hakim. About this project</a>
+      <a class="by" data-t href="../projects/gaji-survivor.html">By Idham Hakim. About this project</a>
     </section></div>
-    <section class="cal" aria-label="Festival calendar">
-      <div class="hd"><h2>Festival calendar</h2><button id="cl" aria-label="Earlier celebrations" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="cr" aria-label="Later celebrations" hidden><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <section class="cal" data-a="Festival calendar">
+      <div class="hd"><h2 data-t>Festival calendar</h2><button id="cl" data-a="Earlier celebrations" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="cr" data-a="Later celebrations" hidden><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
       <p id="calx" aria-live="polite"></p>
       <div class="strip" id="cal"></div>
           </section>
   </div>
 </main>
-<section id="up" class="over" aria-label="Level up"><div class="box"><h2 id="uph">Level up! Pick one</h2><div class="pick" id="picks"></div></div></section>
-<section id="hold" class="over" aria-label="Paused"><div class="box"><h2>Paused</h2><div class="bag" id="bag"></div><button class="go" id="res">Keep going</button><button id="quit">Back to menu</button></div></section>
-<section id="end" class="over" aria-label="Result"><div class="box" id="endbox"></div></section>
+<section id="up" class="over" data-a="Level up"><div class="box"><h2 id="uph" data-t>Level up! Pick one</h2><div class="pick" id="picks"></div></div></section>
+<section id="hold" class="over" data-a="Paused"><div class="box"><h2 data-t>Paused</h2><div class="bag" id="bag"></div><button class="go" id="res" data-t>Keep going</button><button id="quit" data-t>Back to menu</button></div></section>
+<section id="end" class="over" data-a="Result"><div class="box" id="endbox"></div></section>
 <script>
 'use strict';{
 // ART LIBRARY. Works in the browser and in node (mk is set by the host).
@@ -792,7 +807,7 @@ const KLP=(hc,o)=>o;
 const V=(o,x=-14)=>[{x,...o}];
 const EVERY=[{...OUT.office,top:'#e8a02e',deco:null},{...OUT.kebaya},{...OUT.office,top:'#3f8fd0',deco:null,skin:SK[2]},{...OUT.kebaya,top:'#1f9a8c',hc:'#fff1da'},{...OUT.office,top:'#e8508f',deco:null,hair:'long',skin:SK[0]},{...OUT.office,top:'#8fae3f',deco:null,hair:'cap',cap:'#2f5fc4'},{...OUT.office,top:'#8c5fd0',deco:null,hair:'long',skin:SK[2]}];
 const TH={
- malam:{n:'Pasar malam',at:'Kuala Lumpur',gift:'Duit kopi',hi:'Survive until payday',x:'The night market after work, open all year.',kind:'tent',hero:OUT.office,thief:'scam',arch:'malam',
+ malam:{n:'Pasar malam',at:'Kuala Lumpur',gift:'Duit poket',hi:'Survive until payday',x:'The night market after work, open all year.',kind:'tent',hero:OUT.office,thief:'scam',arch:'malam',
   pal:[['#e23a3a','#fff1da'],['#2f7dd0','#ffd35a'],['#ffb02e','#e23a3a'],['#1f9a6a','#fff1da'],['#ff7a3a','#fff1da'],['#7a4fd0','#8fe0ff']],
   st:[['satay','SATAY'],['burger','BURGER BAKAR'],['air','AIR BALANG'],['apam','APAM BALIK'],['nasi','NASI LEMAK'],['buah','DURIAN & BUAH'],['goreng','KEROPOK LEKOR'],['mainan','MAINAN'],['kuih','KUIH-MUIH']],sbg:'#2a2f7a',sln:'#8fe0ff',
   ven:[OUT.kebaya,{...OUT.office,top:'#e23a3a',deco:null,hair:'cap',cap:'#fff1da'},{...OUT.office,top:'#1f9a8c',deco:null,hair:'long',skin:SK[2]},{...OUT.kebaya,top:'#4a9ad6',hc:'#ffd9b0'}],
@@ -853,9 +868,9 @@ const goboS={
  raya:c=>{c.scale(1,.6);c.fillStyle=RG(c,0,0,4,80,'#ffcf7a66','#ffcf7a22','#ffcf7a00');c.fillRect(-85,-90,170,180);const star=(R,q)=>{let d='';for(let i=0;i<16;i++){const a=i*TAU/16,r=i%2?R*q:R;d+=(i?'L':'M')+Math.cos(a)*r+','+Math.sin(a)*r}return d+'Z'};S(c,star(66,.765),'#ffd98a55','#ffd98a',2.4);S(c,star(44,.765),'#ffd98a66',null);for(let i=0;i<8;i++){c.save();c.rotate(i*TAU/8+TAU/16);S(c,'M0,-20 L6,-32 L0,-44 L-6,-32Z','#ffe9b0',null);c.restore()}E(c,0,0,12,12,'#ffe9b0')},
  cny:c=>{c.scale(1,.6);c.fillStyle=RG(c,0,0,4,80,'#ff8a5a77','#ff8a5a22','#ff8a5a00');c.fillRect(-85,-90,170,180);E(c,0,0,64,64,null,'#ffb07a',2.4);E(c,0,0,56,56,null,'#ffb07a',1.6);for(let i=0;i<5;i++){const a=i*TAU/5-Math.PI/2;E(c,Math.cos(a)*25,Math.sin(a)*25,18,18,'#ffb07a55','#ffb07a',2.2)}E(c,0,0,9,9,'#ffe0b8');for(let i=0;i<10;i++){const a=i*TAU/10-Math.PI/2;S(c,`M${Math.cos(a)*10},${Math.sin(a)*10} L${Math.cos(a)*21},${Math.sin(a)*21}`,null,'#ffe0b8',1.8)}},
  deepavali:c=>{c.scale(1,.6);c.fillStyle=RG(c,0,0,4,80,'#ff8fd066','#c26aff22','#c26aff00');c.fillRect(-85,-90,170,180);for(const[n,R,w]of[[12,64,11],[8,40,12]])for(let i=0;i<n;i++){c.save();c.rotate(i*TAU/n);S(c,`M0,-14 Q${w},${-R*.6} 0,${-R} Q${-w},${-R*.6} 0,-14Z`,null,'#ffb0e0',2.2);c.restore()}}};
-const PK={malam:['#c98a4a','#fff1da'],raya:['#17936b','#ffd35a'],cny:['#d8262c','#ffd35a'],deepavali:['#8c2fa8','#ffc23d'],kaamatan:['#1f1526','#f0b63a'],gawai:['#8c2430','#f3d9a2']};
+const PK={malam:['#2c7fb0','#ffe08a'],raya:['#17936b','#ffd35a'],cny:['#d8262c','#ffd35a'],deepavali:['#8c2fa8','#ffc23d'],kaamatan:['#1f1526','#f0b63a'],gawai:['#8c2430','#f3d9a2']};
 const packet=(c,t)=>{const K=PK[t];E(c,0,17,17,5,'#0a041688');glow(c,0,-4,36,K[1],.5);c.save();c.rotate(-.1);Q(c,-13,-23,26,38,3,LG(c,-12,-22,12,14,lt(K[0],.18),K[0],dk(K[0],.2)),INK,2.2);Q(c,-10.4,-20.4,20.8,32.8,2,null,K[1],1.2);S(c,'M-13,-20 Q0,-6 13,-20',null,K[1],1.6);
- if(K===PK.malam){S(c,'M-7,-3 H5 Q6,9 -1,9 Q-8,9 -7,-3Z','#fffdf4',INK,1.4);S(c,'M5,-1 q5,0 4,4 q-1,3 -5,2',null,INK,2);E(c,-1,-3,6,2,'#6b3a1c',INK,1.1);S(c,'M-3,-7 q2,-2 0,-4 M1,-7 q2,-2 0,-4',null,'#fff1da',1.3)}if(t==='raya')ketupat(c,0,0,.72);if(t==='merdeka')hibiscus(c,0,3,.5);if(t==='natal'){S(c,'M0,-23 V15 M-13,-1 H13',null,K[1],4);S(c,'M0,-1 q-9,-9 -9,-1 q3,3 9,1 q9,-9 9,-1 q-3,3 -9,1Z',K[1],INK,1.2)}if(t==='cny'){E(c,0,1,7.4,7.4,K[1],INK,1);TX(c,'福',0,1.4,9,'#c21f2a',{font:'"IPAGothic","Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif'})}if(t==='deepavali')diya(c,0,4,.72);if(t==='kaamatan'){for(let i=-1;i<=1;i++)for(let g=0;g<4;g++)E(c,i*4+i*g*1.2,-5+g*3.4,1.3,2,'#ffd35a','#a8741f',.4);S(c,'M0,9 V-6',null,'#8fae3f',1.4)}if(t==='gawai')for(let r=0;r<4;r++)S(c,`M-8,${-8+r*5.4} l4,-3.6 4,3.6 4,-3.6 4,3.6`,null,r%2?'#1d1024':K[1],1.6);c.restore()};
+ if(K===PK.malam){E(c,0,2,8.2,8.2,RG(c,-2,0,1,9,'#fff0b0','#ffc53d','#d98a1a'),INK,1.6);E(c,0,2,5.9,5.9,null,'#b8741a',1);TX(c,'RM',0,2.4,5.6,'#7a4a10')}if(t==='raya')ketupat(c,0,0,.72);if(t==='merdeka')hibiscus(c,0,3,.5);if(t==='natal'){S(c,'M0,-23 V15 M-13,-1 H13',null,K[1],4);S(c,'M0,-1 q-9,-9 -9,-1 q3,3 9,1 q9,-9 9,-1 q-3,3 -9,1Z',K[1],INK,1.2)}if(t==='cny'){E(c,0,1,7.4,7.4,K[1],INK,1);TX(c,'福',0,1.4,9,'#c21f2a',{font:'"IPAGothic","Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif'})}if(t==='deepavali')diya(c,0,4,.72);if(t==='kaamatan'){for(let i=-1;i<=1;i++)for(let g=0;g<4;g++)E(c,i*4+i*g*1.2,-5+g*3.4,1.3,2,'#ffd35a','#a8741f',.4);S(c,'M0,9 V-6',null,'#8fae3f',1.4)}if(t==='gawai')for(let r=0;r<4;r++)S(c,`M-8,${-8+r*5.4} l4,-3.6 4,3.6 4,-3.6 4,3.6`,null,r%2?'#1d1024':K[1],1.6);c.restore()};
 const gem=c=>{glow(c,0,0,13,'#4fe8d8',.7);S(c,'M0,-7.5 L6,0 L0,7.5 L-6,0Z','#2fd8c6',INK,1.8);S(c,'M0,-5 L-3.6,0 L0,.4Z','#d8fff8',null)};
 const noteS=c=>{c.rotate(-.12);Q(c,-13,-7.5,26,15,2,'#4fae62',INK,1.9);Q(c,-10.6,-5.2,21.2,10.4,1,null,'#c9f0c0',1);E(c,0,0,4,4,'#d6f5cf');TX(c,'RM',0,.2,4.8,'#1d5a2e')};
 const slip2=c=>{S(c,'M-1,-17 Q8,-17 7,-5 Q6,2 7,9 Q7,17 -1,17 Q-8,17 -7,8 Q-6,1 -8,-6 Q-9,-17 -1,-17Z','#fff6e2',INK,2.3);S(c,'M-1,-14 Q5,-14 4.4,-5 Q3.6,2 4.6,9 Q4.4,14 -1,14 Q-5,14 -4.6,8 Q-3.6,1 -5.4,-6 Q-6,-14 -1,-14Z','#dff0ff',null);S(c,'M-1,-9.5 Q-7.6,-5 -6.6,3 M-1,-9.5 Q6,-5 5.6,3',null,INK,4.6);S(c,'M-1,-9.5 Q-7.6,-5 -6.6,3 M-1,-9.5 Q6,-5 5.6,3',null,'#2f7de0',2.6)};
@@ -864,19 +879,19 @@ const sambalS=c=>{c.scale(1,.84);let d='';const n=26;for(let i=0;i<=n;i++){const
 
 // their places
 Object.assign(TH,{
- thaipusam:{n:'Thaipusam',at:'Kuala Lumpur',gift:'Duit kopi',hi:'Selamat Thaipusam',x:'An evening of oil lamps, coconut leaf and marigold garlands, with free drinks for everyone.',kind:'tent',hero:{...OUT.kurta,top:'#e89a2a',skin:SK[2]},thief:'hood',arch:'thaipusam',calm:1,
+ thaipusam:{n:'Thaipusam',at:'Kuala Lumpur',gift:'Duit poket',hi:'Selamat Thaipusam',x:'An evening of oil lamps, coconut leaf and marigold garlands, with free drinks for everyone.',kind:'tent',hero:{...OUT.kurta,top:'#e89a2a',skin:SK[2]},thief:'hood',arch:'thaipusam',calm:1,
   pal:[['#ffb52e','#fff1c4'],['#d9571f','#ffd35a'],['#fff1c4','#e8792a'],['#c23a5a','#ffd35a']],
   st:[['air','AIR PERCUMA'],['daun','NASI DAUN PISANG'],['mithai','MANISAN'],['buah','BUAH-BUAHAN'],['murukku','MURUKKU'],['kuih','KUIH-MUIH']],sbg:'#a8431a',
   ven:[{...OUT.saree,top:'#ffc23d',skirt:'#e8792a'},{...OUT.kurta,top:'#fff1c4',skin:SK[2]},{...OUT.saree,top:'#c23a5a',skirt:'#8c2340'}],
   shop:[{...OUT.saree,top:'#ffc23d',skirt:'#e8792a'},{...OUT.kurta,top:'#e8b04a',skin:SK[2]},{...OUT.saree,top:'#1f9a6a',skirt:'#147a5a'},{...OUT.kurta,top:'#fff1c4',skin:SK[3]},{...OUT.saree,top:'#c23a5a',skirt:'#8c2340'},{...OUT.saree,top:'#8c5fd0',skirt:'#6a3fa8'},{...OUT.office,top:'#8fae3f',deco:null}],
   g:['#38223c','#29182f'],fog:'#c4705a',line:'#ffe9c4',lit:'#ffb84a',edge:c=>diya(c,0,0,1),edgeGlow:'#ffb84a',feat:[pusamPillar],string:'thaipusam'},
- haji:{n:'Raya Aidiladha',at:'Kuala Lumpur',gift:'Duit kopi',hi:'Selamat Hari Raya Aidiladha',x:'The market at first light, with hanging lamps, cream and gold awnings, and ketupat to share.',kind:'tent',hero:{...OUT.melayu,top:'#1d7f8c',pants:'#1d7f8c'},thief:'hood',arch:'haji',calm:1,
+ haji:{n:'Raya Aidiladha',at:'Kuala Lumpur',gift:'Duit poket',hi:'Selamat Hari Raya Aidiladha',x:'The market at first light, with hanging lamps, cream and gold awnings, and ketupat to share.',kind:'tent',hero:{...OUT.melayu,top:'#1d7f8c',pants:'#1d7f8c'},thief:'hood',arch:'haji',calm:1,
   pal:[['#1d7f8c','#fff3d6'],['#fff3d6','#d9a24a'],['#c9803f','#fff3d6'],['#2f5f9a','#ffe9b0']],
   st:[['lemang','KETUPAT & RENDANG'],['kuihraya','KUIH RAYA'],['air','AIR BALANG'],['satay','SATAY'],['kuih','KUIH-MUIH'],['apam','APAM BALIK']],sbg:'#135a68',
   ven:[{...OUT.kebaya,top:'#fff3d6',hc:'#8fc4c4',skirt:'#1d7f8c'},{...OUT.melayu,top:'#c9a05a',pants:'#c9a05a'},{...OUT.kebaya,top:'#c9803f',hc:'#fff1da'}],
   shop:[{...OUT.melayu,top:'#fff3d6',pants:'#fff3d6'},{...OUT.kebaya,top:'#8fc4c4',hc:'#fff6e2'},{...OUT.melayu,top:'#2f5f9a',pants:'#2f5f9a'},{...OUT.kebaya,top:'#d9a24a',hc:'#fff1da',skirt:'#7a4a2a'},{...OUT.melayu,top:'#8c6a9a',pants:'#8c6a9a'},{...OUT.kebaya,top:'#c98a9a',hc:'#e8d0d8'},{...OUT.office,top:'#e8a02e',deco:null}],
   g:['#5a4f78','#4a4068'],fog:'#e8a890',line:'#fff3d6',lit:'#ffd08a',edge:lampBox,edgeGlow:'#ffd27a',feat:[lampTree],string:'haji',gobo:.16},
- wesak:{n:'Wesak',at:'Kuala Lumpur',gift:'Duit kopi',hi:'Selamat Hari Wesak',x:'A quiet full moon night, with lotus lamps, white clothes and free vegetarian food.',kind:'tent',hero:WHITE,thief:'hood',arch:'wesak',calm:1,
+ wesak:{n:'Wesak',at:'Kuala Lumpur',gift:'Duit poket',hi:'Selamat Hari Wesak',x:'A quiet full moon night, with lotus lamps, white clothes and free vegetarian food.',kind:'tent',hero:WHITE,thief:'hood',arch:'wesak',calm:1,
   pal:[['#3f8fc8','#fffbea'],['#fffbea','#e8a8c0'],['#f2c24a','#fffbea'],['#5fa890','#fffbea']],
   st:[['sayur','NASI SAYUR'],['air','AIR PERCUMA'],['buah','BUAH-BUAHAN'],['kuih','KUIH-MUIH'],['apam','APAM BALIK'],['limau','LIMAU']],sbg:'#1f5f9a',
   ven:[WHITE,{...WHITE,hair:'long'},{...WHITE,skin:SK[2]}],
@@ -1086,6 +1101,239 @@ const yearOf=n=>new Date(n*DAYMS).getUTCFullYear(),sayDay=n=>{const d=new Date(n
 function season(k,t=today()){const s=SEASON[k];for(let y=yearOf(t)-1;y<yearOf(t)+3;y++){const on=typeof s.on==='string'?s.on:s.on[y];if(!on)continue;const day=dayOf(y,on),start=day+s.from,end=day+s.to;if(end>=t)return{day,start,end,open:t>=start,left:start-t}}return null}
 const calendar=t=>Object.keys(SEASON).map(k=>({k,s:season(k,t)})).sort((a,b)=>(a.s?a.s.day:1e9)-(b.s?b.s.day:1e9));
 
+// WORDS. English is the key, then Bahasa Malaysia, Chinese (simplified, the Malaysian way) and Tamil (the Malaysian way).
+// {n} {m} {d} and so on are filled in by the game. An empty line means that this language doesn't need it.
+const WORDS=[
+// places and festivals
+['Pasar malam','Pasar malam','夜市','இரவுச் சந்தை'],
+['Kuala Lumpur','Kuala Lumpur','吉隆坡','கோலாலம்பூர்'],
+['Sabah','Sabah','沙巴','சபா'],
+['Sarawak','Sarawak','砂拉越','சரவாக்'],
+['Melaka','Melaka','马六甲','மலாக்கா'],
+['Chinese New Year','Tahun Baharu Cina','农历新年','சீனப் புத்தாண்டு'],
+['Hari Raya Aidilfitri','Hari Raya Aidilfitri','开斋节','நோன்புப் பெருநாள்'],
+['Hari Raya','Hari Raya','开斋节','நோன்புப் பெருநாள்'],
+['Kaamatan','Pesta Kaamatan','丰收节','காமாத்தான்'],
+['Gawai','Hari Gawai','达雅节','காவாய்'],
+['Deepavali','Deepavali','屠妖节','தீபாவளி'],
+['Thaipusam','Thaipusam','大宝森节','தைப்பூசம்'],
+['Hari Raya Aidiladha','Hari Raya Aidiladha','哈芝节','ஹஜ்ஜுப் பெருநாள்'],
+['Raya Aidiladha','Raya Aidiladha','哈芝节','ஹஜ்ஜுப் பெருநாள்'],
+['Wesak','Hari Wesak','卫塞节','விசாக தினம்'],
+['Merdeka','Merdeka','国庆日','மெர்டேக்கா'],
+['Merdeka and Malaysia Day','Hari Merdeka dan Hari Malaysia','国庆日和马来西亚日','மெர்டேக்கா, மலேசிய தினம்'],
+['Merdeka & Malaysia Day','Merdeka & Hari Malaysia','国庆日和马来西亚日','மெர்டேக்கா, மலேசிய தினம்'],
+['Christmas','Krismas','圣诞节','கிறிஸ்துமஸ்'],
+['The night market after work, open all year.','Pasar malam lepas kerja, buka sepanjang tahun.','下班后逛的夜市，全年开放。','வேலை முடிந்து செல்லும் இரவுச் சந்தை. ஆண்டு முழுவதும் திறந்திருக்கும்.'],
+['Aidilfitri, at the end of Ramadan. Pelita light the lane and duit raya is waiting.','Aidilfitri, selepas berakhirnya Ramadan. Pelita menerangi lorong dan duit raya menanti.','斋戒月结束后的开斋节。小油灯照亮巷子，青包等着你。','ரமலான் முடிந்து வரும் பெருநாள். பெலித்தா விளக்குகள் வழியெங்கும் ஒளிர்கின்றன, டூயிட் ராயா காத்திருக்கிறது.'],
+['The new lunar year, with red lanterns, mandarin oranges and a lion dance between the stalls.','Tahun baharu Cina dengan tanglung merah, limau mandarin dan tarian singa di celah gerai.','迎接新的一年，有红灯笼、年柑，还有档口之间的舞狮。','சிவப்பு விளக்குகள், மேண்டரின் ஆரஞ்சுகள், கடைகளுக்கு நடுவே சிங்க நடனத்துடன் புத்தாண்டு.'],
+['The festival of lights, with kolam at the gates, oil lamps by the stalls and fresh murukku.','Pesta cahaya, dengan kolam di pintu masuk, pelita di tepi gerai dan murukku yang baru digoreng.','光明节，入口铺着kolam米绘，档口旁点着油灯，还有刚炸好的姆鲁古。','ஒளித் திருநாள். வாசலில் கோலம், கடையோரம் அகல் விளக்குகள், சுடச்சுட முறுக்கு.'],
+['The harvest festival, May 30 and 31. A tamu below Mount Kinabalu, with gongs and sumazau.','Pesta menuai, 30 dan 31 Mei. Tamu di kaki Gunung Kinabalu, dengan paluan gong dan tarian sumazau.','5月30和31日的丰收庆典。神山脚下的tamu市集，有铜锣声和sumazau舞。','மே 30, 31 அறுவடைத் திருநாள். கினபாலு மலையடிவாரத்தில் tamu சந்தை, கோங் இசை, sumazau நடனம்.'],
+['The Dayak harvest festival, June 1. A longhouse by the river, with ngajat, gongs and sape.','Perayaan menuai kaum Dayak, 1 Jun. Rumah panjang di tepi sungai, dengan ngajat, gong dan sape.','6月1日的达雅族丰收庆典。河边的长屋，有ngajat舞、铜锣和沙贝琴。','ஜூன் 1, டாயாக் மக்களின் அறுவடைத் திருநாள். ஆற்றங்கரையில் நீண்ட வீடு, ngajat நடனம், கோங், sape இசை.'],
+['An evening of oil lamps, coconut leaf and marigold garlands, with free drinks for everyone.','Malam yang diterangi pelita, hiasan daun kelapa dan kalungan bunga, dengan minuman percuma untuk semua.','油灯、椰叶和万寿菊花串点缀的夜晚，还有请大家喝的免费饮料。','அகல் விளக்குகள், தென்னந்தோரணம், சாமந்தி மாலைகளுடன் ஒரு மாலைப் பொழுது. தண்ணீர்ப் பந்தலில் அனைவருக்கும் இலவச பானம்.'],
+['The market at first light, with hanging lamps, cream and gold awnings, and ketupat to share.','Pasar di awal pagi, dengan lampu gantung, kanopi krim dan emas, serta ketupat untuk dikongsi.','清晨的市集，挂着吊灯和米金色的帐篷，还有和大家分享的马来粽。','அதிகாலைச் சந்தை. தொங்கும் விளக்குகள், பொன்னிறக் கூடாரங்கள், பகிர்ந்துண்ண கெத்துப்பாட்.'],
+['A quiet full moon night, with lotus lamps, white clothes and free vegetarian food.','Malam bulan penuh yang tenang, dengan lampu teratai, pakaian putih dan makanan vegetarian percuma.','宁静的月圆夜，有莲花灯、白衣和免费素食。','அமைதியான பௌர்ணமி இரவு. தாமரை விளக்குகள், வெள்ளை ஆடைகள், இலவச சைவ உணவு.'],
+['National Day to Malaysia Day: fireworks, hibiscus, and people from every state in the crowd.','Dari Hari Kebangsaan hingga Hari Malaysia: bunga api, bunga raya dan orang dari semua negeri.','从国庆日到马来西亚日：烟花、大红花，人群里有来自各州的人。','தேசிய தினம் முதல் மலேசிய தினம் வரை: வாணவேடிக்கை, செம்பருத்தி, எல்லா மாநில மக்களும் ஒன்றாக.'],
+['The Portuguese Settlement by the sea, all lit up, with sugee cake, debal and foam snow.','Perkampungan Portugis di tepi laut yang bergemerlapan, dengan kek sugee, debal dan salji buih.','海边的葡萄牙村灯火辉煌，有sugee蛋糕、debal咖哩和泡沫雪。','கடலோரப் போர்த்துகீசிய கிராமம் முழுவதும் விளக்கொளி. சுகீ கேக், டெபால் கறி, நுரைப் பனி.'],
+// greetings. Kotobian Tadau Tagazo Do Kaamatan, Gayu Guru Gerai Nyamai, Merdeka and Bong Natal stay in their own language
+['Survive until payday','Bertahan sampai hari gaji','撑到发薪日','சம்பள நாள் வரை சமாளியுங்கள்'],
+['Selamat Hari Raya!','Selamat Hari Raya!','开斋节快乐！','நோன்புப் பெருநாள் வாழ்த்துகள்!'],
+['Gong Xi Fa Cai!','Gong Xi Fa Cai!','恭喜发财！','சீனப் புத்தாண்டு வாழ்த்துகள்!'],
+['Happy Deepavali!','Selamat Hari Deepavali!','屠妖节快乐！','தீபாவளி வாழ்த்துகள்!'],
+['Selamat Thaipusam','Selamat Hari Thaipusam','大宝森节快乐','தைப்பூசத் திருநாள் வாழ்த்துகள்'],
+['Selamat Hari Raya Aidiladha','Selamat Hari Raya Aidiladha','哈芝节快乐','ஹஜ்ஜுப் பெருநாள் வாழ்த்துகள்'],
+['Selamat Hari Wesak','Selamat Hari Wesak','卫塞节快乐','விசாக தின வாழ்த்துகள்'],
+// levels
+['Chill','Santai','轻松','ஜாலி'],
+['KL life','Kehidupan KL','KL生活','KL வாழ்க்கை'],
+['Hujung bulan','Hujung bulan','月底','மாதக் கடைசி'],
+['Fewer enemies and gentler prices. Good for a first run.','Musuh kurang, harga pun tak menyengat. Sesuai untuk kali pertama.','敌人较少，价钱也没那么狠。适合第一次玩。','எதிரிகள் குறைவு, செலவும் குறைவு. முதல்முறை விளையாட ஏற்றது.'],
+['The real deal. You need a good build and quick feet.','Cabaran sebenar. Kena pandai pilih dan cepat bergerak.','来真的了。要会选，也要跑得快。','இதுதான் நிஜ வாழ்க்கை. சரியாகத் தேர்ந்தெடுங்கள், வேகமாக நகருங்கள்.'],
+['Everything is faster, tougher and more expensive.','Semuanya lebih laju, lebih kuat dan lebih mahal.','什么都更快、更强、更贵。','எல்லாமே அதிக வேகம், அதிக பலம், அதிக விலை.'],
+// enemies and where the money goes
+['Boba craving','Teringin boba','想喝珍珠奶茶','போபா டீ ஆசை'],
+['Food delivery','Order makanan','叫外卖','உணவு டெலிவரி'],
+['Online sale','Jualan online','网购大减价','ஆன்லைன் தள்ளுபடி'],
+['Concert ticket','Tiket konsert','演唱会门票','இசை நிகழ்ச்சி டிக்கெட்'],
+['Parking summons','Saman parking','停车三万','பார்க்கிங் சம்மன்'],
+['Phone bill','Bil telefon','电话费','தொலைபேசிக் கட்டணம்'],
+['Electricity bill','Bil elektrik','电费','மின்சாரக் கட்டணம்'],
+['New phone','Telefon baharu','新手机','புதிய கைப்பேசி'],
+['Scammer','Scammer','老千','மோசடி'],
+['Rent','Sewa rumah','房租','வீட்டு வாடகை'],
+['Car repair','Baiki kereta','修车','கார் ரிப்பேர்'],
+['Credit card','Kad kredit','信用卡','கிரெடிட் கார்டு'],
+['Daily living','Belanja harian','日常开销','அன்றாடச் செலவு'],
+[' (on time)',' (ikut masa)','（准时）',' (நேரத்தில்)'],
+[' (late)',' (lewat)','（迟缴）',' (தாமதம்)'],
+['Rent is due!','Masa bayar sewa rumah!','房租到期了！','வாடகை கட்டும் நாள்!'],
+['Car repair is due!','Kereta rosak!','车坏了，要修！','கார் பழுதாகிவிட்டது!'],
+['Credit card is due!','Masa bayar kad kredit!','信用卡要还了！','கிரெடிட் கார்டு கட்டும் நாள்!'],
+['Rent settled!','Sewa dah langsai!','房租付清了！','வாடகை கட்டியாச்சு!'],
+['Car repair settled!','Kereta dah siap!','车修好了！','கார் சரியாகிவிட்டது!'],
+['Credit card settled!','Kad kredit dah langsai!','信用卡还清了！','கிரெடிட் கார்டு கட்டியாச்சு!'],
+['It charges after it shakes. Dash!','Lepas bergegar, ia merempuh. Pecut!','它抖一抖就会冲过来，快冲刺！','அது நடுங்கிய பிறகு மோத வரும். பாய்ந்து விலகுங்கள்!'],
+['Free upgrade','Naik taraf percuma','免费升级','இலவச மேம்பாடு'],
+// gifts: these are real
+['Duit poket','Duit poket','零用钱','கைச்செலவுப் பணம்'],
+['Duit raya','Duit raya','青包','டூயிட் ராயா'],
+['Ang pow','Angpau','红包','அங் பாவ்'],
+['Deepavali packet','Sampul Deepavali','紫包','தீபாவளி அன்பளிப்பு'],
+['Kaamatan gift','Hadiah Kaamatan','丰收节礼物','காமாத்தான் பரிசு'],
+['Gawai gift','Hadiah Gawai','达雅节礼物','காவாய் பரிசு'],
+['Merdeka bonus','Bonus Merdeka','国庆花红','மெர்டேக்கா போனஸ்'],
+['Christmas gift','Hadiah Krismas','圣诞礼物','கிறிஸ்துமஸ் பரிசு'],
+['Overtime claim','Duit overtime','加班费','ஓவர்டைம் பணம்'],
+['Sold old stuff','Jual barang lama','卖掉旧东西','பழைய பொருள் விற்ற பணம்'],
+// and these are scams
+['WIN RM8,888!','MENANG RM8,888!','恭喜中奖RM8,888！','RM8,888 பரிசு விழுந்தது!'],
+['Click this link','Klik link ini','点击这个链接','இந்த லிங்கை அழுத்தவும்'],
+['Job: RM500 a day','Kerja: RM500 sehari','兼职日赚RM500','வேலை: நாளுக்கு RM500'],
+['Parcel stuck, pay','Parcel sangkut, bayar','包裹被扣，请付款','பார்சல்: பணம் செலுத்தவும்'],
+['300% profit!','Untung 300%!','回酬300%！','300% இலாபம்!'],
+['Bank: send TAC','Bank: hantar TAC','银行：请发TAC码','வங்கி: TAC எண் அனுப்பவும்'],
+// weapons and upgrades
+['Selipar','Selipar','拖鞋','சிலிப்பர்'],
+['A flying slipper that comes back. Mum taught you well.','Selipar terbang yang berpatah balik. Ilmu turun daripada mak.','会飞回来的拖鞋。妈妈教得好。','பறந்து போய்த் திரும்பி வரும் சிலிப்பர். அம்மா கற்றுத்தந்த வித்தை!'],
+['Hits harder and throws faster. More slippers at levels 2 and 4.','Lebih kuat dan lebih laju. Selipar bertambah pada tahap 2 dan 4.','打得更痛，丢得更快。第2和第4级多一只拖鞋。','பலமான அடி, வேகமான வீச்சு. நிலை 2, 4-இல் கூடுதல் சிலிப்பர்.'],
+['Teh tarik','Teh tarik','拉茶','தே தாரிக்'],
+['Hot glasses spin around you and burn whatever gets close.','Gelas panas berputar di keliling anda dan melecurkan apa saja yang dekat.','热拉茶绕着你转，谁靠近就烫谁。','சூடான தே தாரிக் உங்களைச் சுற்றிச் சுழலும். அருகில் வருவதைச் சுடும்.'],
+['One more glass, wider circle, more damage.','Tambah segelas, bulatan lebih luas, lebih panas.','多一杯，圈子更大，更烫。','இன்னொரு கிளாஸ், பெரிய வட்டம், அதிக சூடு.'],
+['Sambal','Sambal','叁巴','சம்பல்'],
+['Drops spicy puddles that burn and slow enemies.','Menumpahkan sambal pedas yang membakar dan melambatkan musuh.','在地上倒叁巴，辣得敌人又痛又慢。','காரமான சம்பலைத் தரையில் கொட்டும். எதிரிகளைச் சுட்டு மெதுவாக்கும்.'],
+['Bigger, hotter puddles, more often.','Lebih besar, lebih pedas, lebih kerap.','更大、更辣、更频密。','இன்னும் பெரியது, இன்னும் காரம், இன்னும் அடிக்கடி.'],
+['Budget plan','Pelan bajet','预算计划','பட்ஜெட் திட்டம்'],
+['A shockwave that shoves everything away from your wallet.','Gelombang yang menolak semuanya jauh daripada dompet anda.','一股冲击波，把一切从你的钱包旁边推开。','உங்கள் பணப்பையை நெருங்கும் அனைத்தையும் தள்ளிவிடும் அலை.'],
+['Wider, stronger, more often.','Lebih luas, lebih kuat, lebih kerap.','更广、更强、更频密。','இன்னும் அகலம், இன்னும் பலம், இன்னும் அடிக்கடி.'],
+['Cook at home','Masak sendiri','自己煮','வீட்டுச் சமையல்'],
+['Food costs 20% less, and so does daily living.','Makanan dan belanja harian 20% lebih murah.','吃的和日常开销都便宜20%。','உணவுச் செலவும் அன்றாடச் செலவும் 20% குறையும்.'],
+['Another 20% off food and daily living.','Potong lagi 20% untuk makanan dan belanja harian.','吃的和日常开销再省20%。','உணவுக்கும் அன்றாடச் செலவுக்கும் மேலும் 20% குறைவு.'],
+['LRT pass','Pas LRT','LRT月票','LRT பாஸ்'],
+['Move 9% faster and dash more often.','Bergerak 9% lebih laju dan pecut lebih kerap.','走得快9%，冲刺也更频密。','9% வேகமாக நகரலாம், அடிக்கடி பாயலாம்.'],
+['Another 9% faster, and more dashes.','Tambah laju 9% lagi, pecutan pun lebih kerap.','再快9%，冲刺更多。','மேலும் 9% வேகம், இன்னும் அதிக பாய்ச்சல்.'],
+['Tabung','Tabung','存钱筒','உண்டியல்'],
+['Savings pay you RM6 every day.','Simpanan beri anda RM6 setiap hari.','存款每天给你RM6。','சேமிப்பு தினமும் RM6 தரும்.'],
+['RM6 more every day.','Tambah RM6 lagi setiap hari.','每天再多RM6。','தினமும் மேலும் RM6.'],
+['Side job','Kerja sampingan','兼职','பகுதி நேர வேலை'],
+['Beaten enemies drop cash more often.','Musuh yang tewas lebih kerap jatuhkan duit.','打败的敌人更常掉钱。','எதிரிகளை வீழ்த்தினால் அடிக்கடி பணம் கிடைக்கும்.'],
+['Even more cash drops.','Lebih banyak lagi duit jatuh.','掉更多钱。','இன்னும் அடிக்கடி பணம் கிடைக்கும்.'],
+['Keep receipts','Simpan resit','留着收据','ரசீது சேமிப்பு'],
+['Pull in gems and cash from further away.','Tarik permata dan duit dari lebih jauh.','从更远的地方把宝石和钱吸过来。','தொலைவில் உள்ள ரத்தினங்களையும் பணத்தையும் இழுக்கும்.'],
+['Even further.','Lebih jauh lagi.','更远。','இன்னும் தொலைவிலிருந்து.'],
+['Takaful','Takaful','Takaful保险','தக்காஃபுல்'],
+['Go broke once and get RM350 back instead of losing.','Kalau pokai sekali, dapat balik RM350 dan main terus.','破产一次不算输，拿回RM350继续玩。','ஒருமுறை பணம் தீர்ந்தாலும் தோல்வி இல்லை, RM350 திரும்பக் கிடைக்கும்.'],
+// festive weapons
+['Ketupat','Ketupat','马来粽','கெத்துப்பாட்'],
+['Hops from one enemy to the next.','Melompat dari satu musuh ke musuh lain.','从一个敌人跳到下一个。','ஓர் எதிரியிடமிருந்து அடுத்ததற்குத் தாவும்.'],
+['One more hop, and it hits harder. A second ketupat at level 4.','Lompat sekali lagi, dan lebih kuat. Ketupat kedua pada tahap 4.','多跳一次，打得更痛。第4级多一个马来粽。','இன்னொரு தாவல், பலமான அடி. நிலை 4-இல் இரண்டாவது கெத்துப்பாட்.'],
+['Mandarin oranges','Limau mandarin','年柑','மேண்டரின் ஆரஞ்சு'],
+['Roll out from you in every direction.','Bergolek keluar ke semua arah.','从你身边向四面八方滚出去。','உங்களிடமிருந்து எல்லாத் திசைகளிலும் உருண்டோடும்.'],
+['One more orange, and they hit harder.','Tambah sebiji limau, dan lebih kuat.','多一粒年柑，打得更痛。','இன்னொரு ஆரஞ்சு, பலமான அடி.'],
+['Murukku','Murukku','姆鲁古','முறுக்கு'],
+['Spins away from you in a widening spiral.','Berputar menjauhi anda dalam lingkaran yang makin besar.','绕着你转，一圈比一圈大。','உங்களைச் சுற்றிச் சுழன்றபடி விரிந்து செல்லும்.'],
+['Hits harder and comes more often. More murukku at levels 3 and 5.','Lebih kuat dan lebih kerap. Murukku bertambah pada tahap 3 dan 5.','打得更痛，也更频密。第3和第5级多一个姆鲁古。','பலமான அடி, இன்னும் அடிக்கடி. நிலை 3, 5-இல் கூடுதல் முறுக்கு.'],
+['Gong','Gong','铜锣','கோங்'],
+['Leaves a gong where you stand. Every beat pushes enemies back.','Meletakkan gong di tempat anda berdiri. Setiap paluan menolak musuh.','在你站的地方放下铜锣，每敲一声就把敌人震退。','நீங்கள் நிற்கும் இடத்தில் கோங் வைக்கும். ஒவ்வோர் அடியும் எதிரிகளைப் பின்னே தள்ளும்.'],
+['Louder, wider and more often.','Lebih nyaring, lebih luas dan lebih kerap.','更响、更广、更频密。','இன்னும் சத்தம், இன்னும் அகலம், இன்னும் அடிக்கடி.'],
+['Gasing','Gasing','陀螺','பம்பரம்'],
+['A spinning top that goes after enemies by itself.','Gasing yang mengejar musuh dengan sendirinya.','会自己追着敌人打的陀螺。','தானாகவே எதிரிகளைத் துரத்தும் பம்பரம்.'],
+['Faster and harder. More tops at levels 2 and 4.','Lebih laju dan lebih kuat. Gasing bertambah pada tahap 2 dan 4.','更快，也更痛。第2和第4级多一个陀螺。','அதிக வேகம், பலமான அடி. நிலை 2, 4-இல் கூடுதல் பம்பரம்.'],
+['Wau bulan','Wau bulan','月亮风筝','வாவ் புலான் பட்டம்'],
+['A moon kite that swoops in a straight line through the crowd.','Wau yang menjunam lurus merentas gerombolan musuh.','月亮风筝俯冲而下，直直穿过敌群。','நிலாப் பட்டம் கூட்டத்தின் நடுவே நேராகப் பாய்ந்து செல்லும்.'],
+['Hits harder and comes more often. More kites at levels 3 and 5.','Lebih kuat dan lebih kerap. Wau bertambah pada tahap 3 dan 5.','打得更痛，也更频密。第3和第5级多一只风筝。','பலமான அடி, இன்னும் அடிக்கடி. நிலை 3, 5-இல் கூடுதல் பட்டம்.'],
+['Snow machine','Mesin salji','喷雪机','பனி இயந்திரம்'],
+['Blows foam snow at the nearest enemy and slows everything in it.','Meniup salji buih ke arah musuh terdekat dan melambatkan semua yang terkena.','向最近的敌人喷泡沫雪，碰到的都会变慢。','அருகிலுள்ள எதிரி மீது நுரைப் பனியை ஊதி, அதில் சிக்கும் அனைத்தையும் மெதுவாக்கும்.'],
+['Longer, wider and stronger.','Lebih lama, lebih luas dan lebih kuat.','更久、更广、更强。','இன்னும் நீண்ட நேரம், இன்னும் அகலம், இன்னும் பலம்.'],
+// while you play
+['Gaji masuk!','Gaji masuk!','出粮了！','சம்பளம் வந்தாச்சு!'],
+['Day {n} of 30','Hari {n} / 30','第{n}天／30天','நாள் {n} / 30'],
+['Dash','Pecut','冲刺','பாய்ச்சல்'],
+['Paid on time −{m}','Bayar ikut masa −{m}','准时付 −{m}','நேரத்தில் கட்டியது −{m}'],
+['JIMAT x{n}!','JIMAT x{n}!','省到了 x{n}！','சேமிப்பு x{n}!'],
+['SCAM!','SCAM!','骗局！','மோசடி!'],
+['It was fake. Run!','Itu palsu. Lari!','是假的，快跑！','அது போலி. ஓடுங்கள்!'],
+['Scam blocked!','Scam dihalang!','挡下骗局！','மோசடி தடுக்கப்பட்டது!'],
+['Takaful pays out!','Takaful bayar!','Takaful理赔成功！','தக்காஃபுல் பணம் தருகிறது!'],
+['One more chance','Satu peluang lagi','再给你一次机会','இன்னொரு வாய்ப்பு'],
+['Level up! Pick one','Naik tahap! Pilih satu','升级了！选一个','அடுத்த நிலை! ஒன்றைத் தேர்ந்தெடுங்கள்'],
+['level {n} of {m}','tahap {n} daripada {m}','第{n}级，共{m}级','நிலை {n} / {m}'],
+['New for {n}. ','Baharu untuk {n}. ','{n}限定。','{n} சிறப்பு. '],
+['Paused','Rehat sekejap','暂停','இடைநிறுத்தம்'],
+['Keep going','Sambung','继续','தொடருங்கள்'],
+['Back to menu','Balik ke menu','回到游戏首页','மெனுவுக்குத் திரும்பு'],
+// the end of the month
+['Payday! You made it.','Hari gaji! Anda berjaya.','发薪日！你撑过来了。','சம்பள நாள்! சமாளித்துவிட்டீர்கள்.'],
+['Broke on day {n}','Pokai pada hari ke-{n}','第{n}天就没钱了','{n}-ஆம் நாளில் பணம் தீர்ந்தது'],
+['{n} of 3 stars','{n} daripada 3 bintang','3颗星得{n}颗','3-இல் {n} நட்சத்திரம்'],
+['Stars: reach payday, keep {m} or more, never get scammed.','Bintang: sampai hari gaji, baki {m} atau lebih, tak pernah kena scam.','星星：撑到发薪日、剩下至少{m}、从来没被骗。','நட்சத்திரம்: சம்பள நாளை அடைய வேண்டும், குறைந்தது {m} மீதம் வேண்டும், ஒருமுறையும் ஏமாறக் கூடாது.'],
+['Your biggest leak was <b>{n}</b>: {m}.','Duit paling banyak lesap kepada <b>{n}</b>: {m}.','漏财最多的是<b>{n}</b>：{m}。','அதிகப் பணத்தை விழுங்கியது <b>{n}</b>: {m}.'],
+['Daily living ate it all.','Habis semuanya untuk belanja harian.','钱全花在日常开销上了。','அன்றாடச் செலவே எல்லாவற்றையும் விழுங்கியது.'],
+['Money left','Baki duit','剩下的钱','மீதப் பணம்'],
+[' (new best)',' (rekod baharu)','（新纪录）',' (புதிய சாதனை)'],
+['Enemies beaten','Musuh ditewaskan','打败的敌人','வீழ்த்திய எதிரிகள்'],
+['Best combo','Kombo terbaik','最高连击','சிறந்த தொடர் அடி'],
+['Extra money earned','Duit tambahan','额外收入','கூடுதல் வருமானம்'],
+['Where your money went','Ke mana duit anda pergi','钱都去了哪里','பணம் எங்கே போனது'],
+['Everything else','Lain-lain','其他','மற்றவை'],
+['Again','Main lagi','再来一次','மீண்டும்'],
+[' Your best: {m} left.',' Rekod anda: baki {m}.','你的最佳纪录：剩{m}。',' உங்கள் சாதனை: {m} மீதம்.'],
+// the menu and the calendar
+['Start the month','Mulakan bulan ini','开始这个月','மாதத்தைத் தொடங்கு'],
+['How to play','Cara main','怎么玩','எப்படி விளையாடுவது'],
+['You just got paid RM1,500, and that is your health. Make it to payday, 30 days away.','Gaji RM1,500 baru masuk, dan itulah nyawa anda. Bertahan 30 hari sampai gaji seterusnya.','你刚领了RM1,500薪水，这就是你的血量。撑过30天，直到下次发薪。','உங்களுக்கு RM1,500 சம்பளம் வந்துள்ளது, அதுதான் உங்கள் உயிர். 30 நாளில் வரும் அடுத்த சம்பளம் வரை சமாளியுங்கள்.'],
+['<b>Move</b> with WASD, the arrow keys or by dragging. You attack by yourself.','<b>Gerak</b> dengan WASD, kekunci anak panah atau seret jari. Serangan berjalan sendiri.','<b>移动：</b>用WASD、方向键，或手指拖动。攻击是自动的。','<b>நகர:</b> WASD, அம்புக்குறி விசைகள், அல்லது விரலால் இழுக்கவும். தாக்குதல் தானாக நடக்கும்.'],
+['<b>Dash</b> with Space or the Dash button. Nothing can touch you while you dash.','<b>Pecut</b> dengan Space atau butang Pecut. Masa memecut, tiada apa boleh kena anda.','<b>冲刺：</b>按Space或冲刺按钮。冲刺时什么都碰不到你。','<b>பாய:</b> Space அல்லது பாய்ச்சல் பொத்தானை அழுத்தவும். பாயும்போது எதுவும் உங்களைத் தொட முடியாது.'],
+['<b>Bills:</b> beat one and you pay it on time. Let it catch you and you pay the late price.','<b>Bil:</b> tewaskan bil dan anda bayar ikut masa. Kalau bil tangkap anda, kena bayar harga lewat.','<b>账单：</b>打败它，就是准时付款。被它抓到，就要付迟缴的价钱。','<b>பில்கள்:</b> வீழ்த்தினால் நேரத்தில் கட்டியதாகும். அது உங்களைப் பிடித்தால் தாமதக் கட்டணம் கட்ட வேண்டும்.'],
+['<b>Signs:</b> SEWA is rent, SAMAN is a parking summons, BIL FON is the phone bill and BIL API the electricity bill.','','<b>招牌：</b>SEWA是房租，SAMAN是停车三万（罚单），BIL FON是电话费，BIL API是电费。','<b>பலகைகள்:</b> SEWA என்றால் வாடகை, SAMAN என்றால் பார்க்கிங் சம்மன், BIL FON தொலைபேசிக் கட்டணம், BIL API மின்சாரக் கட்டணம்.'],
+['<b>Gifts:</b> some are real and some are scams. Read the name before you grab it.','<b>Hadiah:</b> ada yang betul, ada yang scam. Baca namanya dulu sebelum ambil.','<b>礼物：</b>有的是真的，有的是骗局。看清楚名字才拿。','<b>பரிசுகள்:</b> சில உண்மை, சில மோசடி. எடுப்பதற்கு முன் பெயரைப் படியுங்கள்.'],
+['By Idham Hakim. About this project','Oleh Idham Hakim. Tentang projek ini','制作：Idham Hakim。关于这个项目','உருவாக்கம்: Idham Hakim. இந்தத் திட்டம் பற்றி'],
+['Festival calendar','Kalendar perayaan','节日日历','பண்டிகை நாட்காட்டி'],
+['Soon','Nanti','待定','விரைவில்'],
+['Open now','Sedang dibuka','开放中','திறந்துள்ளது'],
+['Open','Dibuka','已开放','திறந்துள்ளது'],
+['Opens {d}','Buka {d}','{d}开放','{d} திறக்கும்'],
+['Date to come','Tarikh menyusul','日期待定','தேதி பின்னர்'],
+['1 day','1 hari','1天','1 நாள்'],
+['{n} days','{n} hari','{n}天','{n} நாள்'],
+['{n} is open until {d}.','{n} dibuka sehingga {d}.','{n}开放到{d}。','{n}: {d} வரை திறந்திருக்கும்.'],
+['{n} is open.','{n} sedang dibuka.','{n}已开放。','{n}: திறந்துள்ளது.'],
+[' Its own weapon: {n}.',' Senjata khasnya: {n}.','专属武器：{n}。',' சிறப்பு ஆயுதம்: {n}.'],
+['The next date of {n} is still to be announced.','Tarikh {n} yang seterusnya belum diumumkan.','{n}下一次的日期还没公布。','{n}: அடுத்த தேதி இன்னும் அறிவிக்கப்படவில்லை.'],
+['{n} opens on {a}, in {d}, and closes on {b}.','{n} dibuka pada {a}, {d} lagi, dan ditutup pada {b}.','{n}在{a}开放，还有{d}，{b}结束。','{n}: {a} அன்று திறக்கும், இன்னும் {d}. {b} அன்று முடியும்.'],
+[' Guess its weapon from the shadow.',' Teka senjatanya daripada bayang itu.','看影子猜猜它的武器。',' நிழலைப் பார்த்து அதன் ஆயுதத்தைக் கண்டுபிடியுங்கள்.'],
+[' It brings its own lights and decorations.',' Ia membawa lampu dan hiasannya sendiri.','它有自己的灯饰和布置。',' அது தனக்கே உரிய விளக்குகளையும் அலங்காரங்களையும் கொண்டுவரும்.'],
+['Each celebration opens only while it is really being celebrated, and most bring a weapon of their own.','Setiap perayaan hanya dibuka semasa ia betul-betul disambut, dan kebanyakannya membawa senjata sendiri.','每个节日只在真正庆祝的时候开放，大多数都有自己的武器。','ஒவ்வொரு பண்டிகையும் அது உண்மையில் கொண்டாடப்படும் நாள்களில் மட்டுமே திறக்கும். பெரும்பாலானவை சொந்த ஆயுதம் கொண்டுவரும்.'],
+[' Next is {n}, in {d}.',' Seterusnya {n}, {d} lagi.','下一个是{n}，还有{d}。',' அடுத்தது {n}, இன்னும் {d}.'],
+// for screen readers
+['Game area','Ruang permainan','游戏画面','விளையாட்டுத் திரை'],
+['Sound on or off','Hidupkan atau matikan bunyi','开关声音','ஒலியை இயக்கு அல்லது நிறுத்து'],
+['Pause','Rehat','暂停','இடைநிறுத்து'],
+['Play','Main','玩','விளையாடு'],
+['Where to play','Tempat bermain','选择地点','விளையாடும் இடம்'],
+['Level','Tahap kesukaran','难度','கடின அளவு'],
+['Earlier celebrations','Perayaan sebelum ini','前面的节日','முந்தைய பண்டிகைகள்'],
+['Later celebrations','Perayaan seterusnya','后面的节日','அடுத்த பண்டிகைகள்'],
+['Level up','Naik tahap','升级','அடுத்த நிலை'],
+['Result','Keputusan','结果','முடிவு'],
+['Language','Bahasa','语言','மொழி']];
+const LANGS=['en','ms','zh','ta'],LNAME={en:'English',ms:'Bahasa Malaysia',zh:'中文',ta:'தமிழ்'},LTAG={en:'en',ms:'ms-MY',zh:'zh-Hans-MY',ta:'ta-MY'};
+const DICT={en:{},ms:{},zh:{},ta:{}};for(const w of WORDS)for(let i=1;i<4;i++)DICT[LANGS[i]][w[0]]=w[i];
+let lang='en';
+const tr=(s,v)=>{let r=DICT[lang][s];if(r===undefined)r=s;return v?r.replace(/\{(\w)\}/g,(m,k)=>v[k]===undefined?m:v[k]):r};
+// a loss is kept as its English name, with (late) or (on time) at the end
+const lossN=s=>{const m=/^(.*?)( \((?:late|on time)\))$/.exec(s);return m?tr(m[1])+tr(m[2]):tr(s)};
+const low=s=>lang==='en'||lang==='ms'?s.toLowerCase():s;
+// dates
+const MONTHS={en:MON,ms:['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'],zh:MON.map((m,i)=>i+1+'月'),ta:['ஜனவரி','பிப்ரவரி','மார்ச்','ஏப்ரல்','மே','ஜூன்','ஜூலை','ஆகஸ்ட்','செப்டம்பர்','அக்டோபர்','நவம்பர்','டிசம்பர்']};
+const SHORT={en:MON.map(m=>m.slice(0,3)),ms:['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogos','Sep','Okt','Nov','Dis'],zh:MONTHS.zh,ta:['ஜன','பிப்','மார்ச்','ஏப்','மே','ஜூன்','ஜூலை','ஆக','செப்','அக்','நவ','டிச']};
+const put3=(m,d,y)=>lang==='zh'?(y?y+'年':'')+m+d+'日':lang==='ms'?d+' '+m+(y?' '+y:''):lang==='ta'?(y?y+' ':'')+m+' '+d:m+' '+d+(y?', '+y:'');
+const dmy=n=>{const d=new Date(n*DAYMS);return[d.getUTCMonth(),d.getUTCDate(),d.getUTCFullYear()]};
+const dayMonth=n=>{const[m,d]=dmy(n);return put3(MONTHS[lang][m],d)},dayYear=n=>{const[m,d,y]=dmy(n);return put3(MONTHS[lang][m],d,y)},dayShort=n=>{const[m,d]=dmy(n);return put3(SHORT[lang][m],d)};
+// letters: Chinese gets a small font with only the characters used here, Tamil its own script. Neither loads until it is chosen.
+const FONTS={zh:()=>'Noto+Sans+SC:wght@400..900&text='+encodeURIComponent([...new Set(WORDS.map(w=>w[2]).join('')+'0123456789年月日中文KMRx−+!,./%：')].filter(c=>c>' ').sort().join('')),ta:()=>'Baloo+Thambi+2:wght@400..800'};
+const HEAD={en:['','"Titan One","Nunito Sans",sans-serif'],ms:['','"Titan One","Nunito Sans",sans-serif'],zh:['900 ','"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif'],ta:['800 ','"Baloo Thambi 2","Nirmala UI","Tamil Sangam MN",sans-serif']};
+const HF=z=>HEAD[lang][0]+z+'px '+HEAD[lang][1];
+
 // MUSIC. small original loops made on the spot, one mood per place.
 const SONG={
  thaipusam:{bpm:84,root:138.6,sc:[0,2,4,7,9],lead:'pluck',dr:['x.......x.......','................'],drone:1,gong:0,len:4},
@@ -1155,70 +1403,77 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(state==
 let now=()=>today(),openAll=()=>false,looking=null;
 const isOpen=k=>{if(k==='malam')return true;const s=season(k,now());return openAll()||!!(s&&s.open)};
 const openList=()=>calendar(now()).filter(x=>isOpen(x.k)).map(x=>x.k);
-const days=n=>n===1?'1 day':n+' days';
+const days=n=>n===1?tr('1 day'):tr('{n} days',{n});
 let spot='malam';
 function choose(k,mine){spot=k;if(mine)sv.spot=k;save();go(k);menu()}
 function menu(){const T0=now(),list=calendar(T0);
  if(!TH[spot]||!isOpen(spot))spot='malam';
- const T=TH[spot],s=$('spot');s.textContent='';const b=document.createElement('b'),x=document.createElement('span');b.textContent=T.n;x.textContent=T.at+'. '+T.x;s.append(thumb(spot),b,x);
+ const T=TH[spot],s=$('spot');s.textContent='';const b=document.createElement('b'),x=document.createElement('span');b.textContent=tr(T.n);x.textContent=tr(T.at)+(lang==='zh'?'。':'. ')+tr(T.x);s.append(thumb(spot),b,x);
  // the everyday market is always there; what is in season sits next to it
- const near=['malam',...openList().filter(k=>!openAll()||k===spot)],ch=$('chips');ch.hidden=near.length<2;ch.textContent='';for(const k of near){const q=document.createElement('button');q.textContent=TH[k].n;q.setAttribute('aria-pressed',k===spot);q.onclick=()=>choose(k,1);ch.append(q)}
+ const near=['malam',...openList().filter(k=>!openAll()||k===spot)],ch=$('chips');ch.hidden=near.length<2;ch.textContent='';for(const k of near){const q=document.createElement('button');q.textContent=tr(TH[k].n);q.setAttribute('aria-pressed',k===spot);q.onclick=()=>choose(k,1);ch.append(q)}
  const c=$('cal'),at=c.scrollLeft;c.textContent='';for(const{k,s}of list){const o=isOpen(k),l=document.createElement('button');l.className='leaf'+(o?' open':'');l.style.setProperty('--k',LEAF[k][0]);l.style.setProperty('--t',LEAF[k][1]);l.setAttribute('aria-pressed',o&&k===spot);
   const put1=(c,t)=>{const e=document.createElement('span');e.className=c;e.textContent=t;l.append(e)};
-  const D=s?sayDay(s.day).split(' '):['Soon','?'];put1('m',D[0]);put1('d',D[1]);put1('n',NAME[k].replace(' and ',' & '));l.append(leaf(k,o));put1('w',o?(s&&s.open?'Open now':'Open'):s?'Opens '+short(s.start):'Date to come');
+  const D=s&&dmy(s.day);put1('m',D?MONTHS[lang][D[0]]:tr('Soon'));put1('d',D?D[1]:'?');put1('n',tr(NAME[k].replace(' and ',' & ')));l.append(leaf(k,o));put1('w',o?tr(s&&s.open?'Open now':'Open'):s?tr('Opens {d}',{d:dayShort(s.start)}):tr('Date to come'));
   l.onclick=()=>{looking=k;o?choose(k,1):tell()};c.append(l)}
  c.scrollLeft=at;arrows();tell()}
 const arrows=()=>{const c=$('cal'),more=c.scrollWidth>c.clientWidth+4;$('cl').hidden=$('cr').hidden=!more};addEventListener('resize',arrows);
 for(const[b,d]of[['cl',-1],['cr',1]])$(b).onclick=()=>{const c=$('cal');c.scrollBy({left:d*c.clientWidth*.8,behavior:calm?'auto':'smooth'})};
 const NAME={cny:'Chinese New Year',raya:'Hari Raya Aidilfitri',kaamatan:'Kaamatan',gawai:'Gawai',deepavali:'Deepavali',thaipusam:'Thaipusam',haji:'Hari Raya Aidiladha',wesak:'Wesak',merdeka:'Merdeka and Malaysia Day',natal:'Christmas'};
-const short=n=>sayDay(n).replace(/^(\w{3})\w*/,'$1');
 const memoC={};const thumb=k=>memoC['t'+k]||(memoC['t'+k]=thumbC(k)),leaf=(k,o)=>memoC[k+o]||(memoC[k+o]=leafC(k,o));
 function tell(){const T0=now(),k=looking,s=k&&season(k,T0);let m;
- if(k&&isOpen(k)){m=s&&s.open?`${NAME[k]} is open until ${sayDay(s.end)}.`:`${NAME[k]} is open.`;m+=LEAF[k][2]?` Its own weapon: ${ITEM[LEAF[k][2]].n.toLowerCase()}.`:''}
- else if(k&&!s)m=`The next date of ${NAME[k]} is still to be announced.`;
- else if(k)m=`${NAME[k]} opens on ${sayDay(s.start)}, ${yearOf(s.start)}, in ${days(s.left)}, and closes on ${sayDay(s.end)}. ${LEAF[k][2]?'Guess its weapon from the shadow.':'It brings its own lights and decorations.'}`;
- else{const n=calendar(T0).filter(x=>x.s&&!x.s.open).sort((a,b)=>a.s.left-b.s.left)[0];m='Each celebration opens only while it is really being celebrated, and most bring a weapon of their own.'+(n?` Next is ${NAME[n.k]}, in ${days(n.s.left)}.`:'')}
+ if(k&&isOpen(k)){m=s&&s.open?tr('{n} is open until {d}.',{n:tr(NAME[k]),d:dayMonth(s.end)}):tr('{n} is open.',{n:tr(NAME[k])});m+=LEAF[k][2]?tr(' Its own weapon: {n}.',{n:low(tr(ITEM[LEAF[k][2]].n))}):''}
+ else if(k&&!s)m=tr('The next date of {n} is still to be announced.',{n:tr(NAME[k])});
+ else if(k)m=tr('{n} opens on {a}, in {d}, and closes on {b}.',{n:tr(NAME[k]),a:dayYear(s.start),d:days(s.left),b:dayMonth(s.end)})+tr(LEAF[k][2]?' Guess its weapon from the shadow.':' It brings its own lights and decorations.');
+ else{const n=calendar(T0).filter(x=>x.s&&!x.s.open).sort((a,b)=>a.s.left-b.s.left)[0];m=tr('Each celebration opens only while it is really being celebrated, and most bring a weapon of their own.')+(n?tr(' Next is {n}, in {d}.',{n:tr(NAME[n.k]),d:days(n.s.left)}):'')}
  $('calx').textContent=m}
 
 // screens
 function show(s){state=s;for(const i of['menu','up','hold','end'])$(i).classList.toggle('on',i===s);$('hud').hidden=s==='menu';document.body.classList.toggle('play',s==='play');if(s==='menu')music.stop()}
-function pause(){freeInput();music.stop();const b=$('bag');b.textContent='';for(const k in G.it){const f=document.createElement('figure'),n=document.createElement('figcaption');n.textContent=ITEM[k].n+(ITEM[k].max>1?' '+G.it[k]:'');f.append(icon(k),n);b.append(f)}show('hold');$('res').focus()}
+function pause(){freeInput();music.stop();const b=$('bag');b.textContent='';for(const k in G.it){const f=document.createElement('figure'),n=document.createElement('figcaption');n.textContent=tr(ITEM[k].n)+(ITEM[k].max>1?' '+G.it[k]:'');f.append(icon(k),n);b.append(f)}show('hold');$('res').focus()}
 function resume(){wake();music.start(cur);show('play');last=0}
 const icon=k=>{const m=memoC['i'+k]||(memoC['i'+k]=iconC(k)),c=mk(m.width,m.height);c.getContext('2d').drawImage(m,0,0);return c};
-function levels(){$('lv').innerHTML='';for(const k in MODES){const b=document.createElement('button');b.textContent=MODES[k].n+(sv['s'+k]?' '+'★'.repeat(sv['s'+k]):'');b.setAttribute('aria-pressed',k===mode);b.onclick=()=>{mode=sv.mode=k;save();levels();$('lv').children[Object.keys(MODES).indexOf(k)].focus()};$('lv').append(b)}
- $('lvx').textContent=MODES[mode].x+(sv['b'+mode]?` Your best: ${RM(sv['b'+mode])} left.`:'')}
+function levels(){$('lv').innerHTML='';for(const k in MODES){const b=document.createElement('button');b.textContent=tr(MODES[k].n)+(sv['s'+k]?' '+'★'.repeat(sv['s'+k]):'');b.setAttribute('aria-pressed',k===mode);b.onclick=()=>{mode=sv.mode=k;save();levels();$('lv').children[Object.keys(MODES).indexOf(k)].focus()};$('lv').append(b)}
+ $('lvx').textContent=tr(MODES[mode].x)+(sv['b'+mode]?tr(' Your best: {m} left.',{m:RM(sv['b'+mode])}):'')}
 function wake(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){}}
-function begin(){wake();if(!isOpen(spot)){spot='malam';menu()}go(spot);bakeSome(1e9);G=newGame(mode,cur);REAL.splice(0,REAL.length,TH[cur].gift,TH[cur].gift,TH[cur].gift,'Overtime claim','Sold old stuff');size();parts=[];txt=[];rings=[];shake=0;stop=0;slow=0;freeInput();ban={a:'Gaji masuk!',b:TH[cur].hi,t:2.4};show('play');last=0;tune([392,523,659]);music.start(cur)}
-let upAt=0;
+function begin(){wake();if(!isOpen(spot)){spot='malam';menu()}go(spot);bakeSome(1e9);G=newGame(mode,cur);REAL.splice(0,REAL.length,TH[cur].gift,TH[cur].gift,TH[cur].gift,'Overtime claim','Sold old stuff');size();parts=[];txt=[];rings=[];shake=0;stop=0;slow=0;freeInput();ban={a:tr('Gaji masuk!'),b:tr(TH[cur].hi),t:2.4};show('play');last=0;tune([392,523,659]);music.start(cur)}
+let upAt=0,hc='',hd=0;
 function levelUp(){const a=offer(G);if(!a.length){G.queue=0;return}freeInput();show('up');upAt=performance.now();tune([523,659,784]);$('picks').innerHTML='';
  a.forEach(k=>{const it=ITEM[k],n=L(G,k),b=document.createElement('button');if(it.fest&&!n)b.className='own';
- b.innerHTML=`<b>${it.n}${it.max>1?`<span class="pips" aria-label="level ${n+1} of ${it.max}">${Array.from({length:it.max},(_,i)=>`<i${i<=n?' class="y"':''}></i>`).join('')}</span>`:''}</b><span>${it.fest&&!n?'New for '+NAME[it.fest]+'. ':''}${it.x[n?1:0]}</span>`;b.prepend(icon(k));
+ b.innerHTML=`<b>${tr(it.n)}${it.max>1?`<span class="pips" role="img" aria-label="${tr('level {n} of {m}',{n:n+1,m:it.max})}">${Array.from({length:it.max},(_,i)=>`<i${i<=n?' class="y"':''}></i>`).join('')}</span>`:''}</b><span>${it.fest&&!n?tr('New for {n}. ',{n:tr(NAME[it.fest])}):''}${tr(it.x[n?1:0])}</span>`;b.prepend(icon(k));
  b.onclick=()=>{if(performance.now()-upAt<260&&!window.BOT)return;take(G,k);G.inv=Math.max(G.inv,.6);if(G.queue>0)levelUp();else{show('play');last=0}};$('picks').append(b)})}
 function finish(){const g=G,s=stars(g);freeInput();music.stop();if(s>(sv['s'+g.mode]||0))sv['s'+g.mode]=s;const rec=g.win&&g.cash>(sv['b'+g.mode]||0);if(rec)sv['b'+g.mode]=Math.round(g.cash);save();
  const top=Object.entries(g.lost).sort((a,b)=>b[1]-a[1]),t5=top.slice(0,5),rest=top.slice(5).reduce((a,x)=>a+x[1],0),worst=top.filter(x=>!/on time|Daily/.test(x[0]))[0];
  const row=(a,b)=>`<div class="row"><span>${a}</span><span>${b}</span></div>`;
- $('endbox').innerHTML=`<h2>${g.win?'Payday! You made it.':'Broke on day '+g.day}</h2>`+(g.win?`<div class="stars" role="img" aria-label="${s} of 3 stars">${'★'.repeat(s)}${'☆'.repeat(3-s)}</div><p>Stars: reach payday, keep ${RM(g.m.goal)} or more, never get scammed.</p>`:`<p>${worst?`Your biggest leak was <b>${worst[0].toLowerCase()}</b>: ${RM(worst[1])}.`:'Daily living ate it all.'}</p>`)
- +`<div>${row('Money left',RM(g.cash)+(rec?' (new best)':''))}${row('Enemies beaten',g.kills)}${row('Best combo','x'+g.best)}${row('Extra money earned',RM(g.got))}</div><div><p class="big" style="font-size:1.25rem;margin-bottom:4px">Where your money went</p>${t5.map(x=>row(x[0],RM(x[1]))).join('')}${rest?row('Everything else',RM(rest)):''}</div>
- <div class="act"><button class="go" id="again">Again</button><button id="tomenu">Back to menu</button></div>`;
+ $('endbox').innerHTML=`<h2>${g.win?tr('Payday! You made it.'):tr('Broke on day {n}',{n:g.day})}</h2>`+(g.win?`<div class="stars" role="img" aria-label="${tr('{n} of 3 stars',{n:s})}">${'★'.repeat(s)}${'☆'.repeat(3-s)}</div><p>${tr('Stars: reach payday, keep {m} or more, never get scammed.',{m:RM(g.m.goal)})}</p>`:`<p>${worst?tr('Your biggest leak was <b>{n}</b>: {m}.',{n:low(lossN(worst[0])),m:RM(worst[1])}):tr('Daily living ate it all.')}</p>`)
+ +`<div>${row(tr('Money left'),RM(g.cash)+(rec?tr(' (new best)'):''))}${row(tr('Enemies beaten'),g.kills)}${row(tr('Best combo'),'x'+g.best)}${row(tr('Extra money earned'),RM(g.got))}</div><div><p class="big" style="font-size:1.25rem;margin-bottom:4px">${tr('Where your money went')}</p>${t5.map(x=>row(lossN(x[0]),RM(x[1]))).join('')}${rest?row(tr('Everything else'),RM(rest)):''}</div>
+ <div class="act"><button class="go" id="again">${tr('Again')}</button><button id="tomenu">${tr('Back to menu')}</button></div>`;
  show('end');$('end').scrollTop=0;$('again').onclick=begin;$('tomenu').onclick=home}
 function home(){levels();menu();show('menu');$('menu').scrollTop=0}
 $('start').onclick=begin;$('pause').onclick=pause;$('res').onclick=resume;$('quit').onclick=home;
-const mu=()=>{$('wave').style.display=sv.mute?'none':''};$('mute').onclick=()=>{sv.mute=!sv.mute;save();mu();$('mute').blur()};mu();levels();
+const mu=()=>{$('wave').style.display=sv.mute?'none':''};$('mute').onclick=()=>{sv.mute=!sv.mute;save();mu();$('mute').blur()};mu();
+// language: the visitor's own if the game speaks it, then whatever they picked last
+const STAT=[...document.querySelectorAll('[data-t]')].map(e=>[e,e.innerHTML.trim()]),ARIA=[...document.querySelectorAll('[data-a]')];
+const askLang=()=>{if(LANGS.includes(sv.lang))return sv.lang;for(const l of navigator.languages||[navigator.language||'en']){const k=String(l).slice(0,2).toLowerCase();if(LANGS.includes(k))return k}return'en'};
+function letters(l){if(!FONTS[l])return;const f=document.createElement('link');f.rel='stylesheet';f.href='https://fonts.googleapis.com/css2?family='+FONTS[l]()+'&display=swap';delete FONTS[l];
+ f.onload=()=>{if(document.fonts&&document.fonts.load)Promise.all([HEAD[l][0]+'20px '+HEAD[l][1],'400 20px '+HEAD[l][1]].map(q=>document.fonts.load(q,LNAME[l]))).then(arrows,()=>{})};document.head.append(f)}
+function speak(l){lang=l;letters(l);$('day').textContent=tr('Day {n} of 30',{n:1});const r=document.documentElement;r.lang=LTAG[l];r.dataset.lang=l;hd=0;
+ for(const[e,k]of STAT){const s=tr(k);e.hidden=!s;if(s)e.innerHTML=s}for(const e of ARIA)e.setAttribute('aria-label',tr(e.dataset.a));
+ const b=$('lang');b.textContent='';for(const k of LANGS){const q=document.createElement('button');q.textContent=k==='ms'?'Melayu':LNAME[k];q.lang=LTAG[k];if(k==='ms')q.setAttribute('aria-label',LNAME.ms);q.setAttribute('aria-pressed',k===l);q.onclick=()=>{sv.lang=k;save();speak(k);menu();$('lang').children[LANGS.indexOf(k)].focus()};b.append(q)}levels()}
 
 // effects
 const say=(x,y,s,c='#fff',z=18)=>{if(txt.length>40)txt.shift();txt.push({x,y,s,c,z,t:.95})};
 function puff(x,y,c,n=7){if(parts.length>240)return;for(let i=0;i<n;i++){const a=Math.random()*TAU,v=60+Math.random()*170;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:.45,c,r:3+Math.random()*4})}}
 let xpn=0;
 function events(){const g=G;for(const e of g.ev){
- if(e.k==='kill'){puff(e.x,e.y,e.o.f.t?'#fff3dc':'#ffc53d');snd(330+Math.min(g.combo,30)*16,.06,'square',.035);if(e.paid)say(e.x,e.y-20,`Paid on time −${RM(e.paid)}`,'#bff3ea',16);if(g.combo&&g.combo%10===0){say(g.x,g.y-64,`JIMAT x${g.combo}!`,'#ffc53d',26);snd(880,.2,'triangle',.08)}}
- else if(e.k==='ouch'){say(g.x,g.y-44,`−${RM(e.n)} ${e.o.f.n}`,'#ff9a86',22);puff(g.x,g.y,'#ff5a3a',12);shake=calm?0:e.n>100?13:7;stop=.05;snd(190,.22,'sawtooth',.09,60)}
+ if(e.k==='kill'){puff(e.x,e.y,e.o.f.t?'#fff3dc':'#ffc53d');snd(330+Math.min(g.combo,30)*16,.06,'square',.035);if(e.paid)say(e.x,e.y-20,tr('Paid on time −{m}',{m:RM(e.paid)}),'#bff3ea',16);if(g.combo&&g.combo%10===0){say(g.x,g.y-64,tr('JIMAT x{n}!',{n:g.combo}),'#ffc53d',26);snd(880,.2,'triangle',.08)}}
+ else if(e.k==='ouch'){say(g.x,g.y-44,`−${RM(e.n)} ${tr(e.o.f.n)}`,'#ff9a86',22);puff(g.x,g.y,'#ff5a3a',12);shake=calm?0:e.n>100?13:7;stop=.05;snd(190,.22,'sawtooth',.09,60)}
  else if(e.k==='xp'){xpn=(xpn+1)%6;snd(700+xpn*70,.04,'sine',.03)}
  else if(e.k==='rm'){say(e.p.x,e.p.y-16,'+'+RM(e.p.v),'#9cf0b5');snd(990,.09,'triangle',.07,1400)}
- else if(e.k==='gift'){say(e.p.x,e.p.y-24,`${e.p.n} +${RM(e.p.v)}`,'#9cf0b5',22);puff(e.p.x,e.p.y,'#9cf0b5',12);tune([784,988])}
- else if(e.k==='trap'){ban={a:'SCAM!',b:'It was fake. Run!',t:1.5,bad:1};shake=calm?0:10;snd(140,.4,'sawtooth',.1,70)}
- else if(e.k==='bust'){say(e.x,e.y-20,'Scam blocked!','#bff3ea',20);puff(e.x,e.y,'#5fd0c5',12);snd(600,.15,'triangle',.08,1200)}
- else if(e.k==='boss'){ban={a:e.o.f.n+' is due!',b:'It charges after it shakes. Dash!',t:2.4,bad:1};shake=calm?0:8;tune([220,196,165])}
- else if(e.k==='bossdead'){puff(e.x,e.y,'#ffc53d',40);shake=calm?0:12;stop=.12;ban={a:e.o.f.n+' settled!',b:'Free upgrade',t:1.8};tune([523,659,784,1047])}
+ else if(e.k==='gift'){say(e.p.x,e.p.y-24,`${tr(e.p.n)} +${RM(e.p.v)}`,'#9cf0b5',22);puff(e.p.x,e.p.y,'#9cf0b5',12);tune([784,988])}
+ else if(e.k==='trap'){ban={a:tr('SCAM!'),b:tr('It was fake. Run!'),t:1.5,bad:1};shake=calm?0:10;snd(140,.4,'sawtooth',.1,70)}
+ else if(e.k==='bust'){say(e.x,e.y-20,tr('Scam blocked!'),'#bff3ea',20);puff(e.x,e.y,'#5fd0c5',12);snd(600,.15,'triangle',.08,1200)}
+ else if(e.k==='boss'){ban={a:tr(e.o.f.n+' is due!'),b:tr('It charges after it shakes. Dash!'),t:2.4,bad:1};shake=calm?0:8;tune([220,196,165])}
+ else if(e.k==='bossdead'){puff(e.x,e.y,'#ffc53d',40);shake=calm?0:12;stop=.12;ban={a:tr(e.o.f.n+' settled!'),b:tr('Free upgrade'),t:1.8};tune([523,659,784,1047])}
  else if(e.k==='pulse'){rings.push({r:e.r,t:.35});snd(260,.14,'sine',.06,120)}
  else if(e.k==='gong'){rings.push({r:e.r,t:.35,x:e.x,y:e.y,c:'#ffd35a'});snd(165,.6,'sine',.09,150);snd(249,.42,'triangle',.035,240)}
  else if(e.k==='swoop')snd(520,.32,'sine',.05,210);
@@ -1226,15 +1481,15 @@ function events(){const g=G;for(const e of g.ev){
  else if(e.k==='roll')snd(240,.18,'triangle',.05,430);
  else if(e.k==='throw')snd(480,.05,'triangle',.025,300);
  else if(e.k==='dash'){puff(g.x,g.y+14,'#fff3dc',8);snd(300,.14,'triangle',.06,900)}
- else if(e.k==='revive'){ban={a:'Takaful pays out!',b:'One more chance',t:2};tune([392,523,784])}
+ else if(e.k==='revive'){ban={a:tr('Takaful pays out!'),b:tr('One more chance'),t:2};tune([392,523,784])}
  else if(e.k==='win')tune([523,659,784,1047,1319]);else if(e.k==='broke')tune([330,262,196,131])}
  g.ev.length=0}
 
 // drawing
-const word=(s,x,y,z,c,w=5)=>{C.font=`${z}px ${T1}`;C.textAlign='center';C.textBaseline='middle';C.lineJoin='round';C.lineWidth=w;C.strokeStyle=INK;C.strokeText(s,x,y);C.fillStyle=c;C.fillText(s,x,y)};
+const word=(s,x,y,z,c,w=5)=>{C.font=HF(z);C.textAlign='center';C.textBaseline='middle';C.lineJoin='round';C.lineWidth=w;C.strokeStyle=INK;C.strokeText(s,x,y);C.fillStyle=c;C.fillText(s,x,y)};
 const demo=newGame('kl');demo.y=0;let fdt=0;
 function overlay(){const g=G,dt=fdt;if(!g)return;
- for(const p of g.loot)if(p.k==='gift'&&!(p.life<3&&Math.floor(p.life*6)%2))word(p.n,p.x,p.y-34,17,'#fff6e6');
+ for(const p of g.loot)if(p.k==='gift'&&!(p.life<3&&Math.floor(p.life*6)%2))word(tr(p.n),p.x,p.y-34,17,'#fff6e6');
  for(const p of parts){p.t-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.93;p.vy*=.93;C.globalAlpha=Math.max(0,p.t/.45);C.fillStyle=p.c;C.beginPath();C.arc(p.x,p.y,p.r,0,TAU);C.fill()}C.globalAlpha=1;parts=parts.filter(p=>p.t>0);
  for(const q of txt){q.t-=dt;q.y-=38*dt;C.globalAlpha=Math.min(1,Math.max(0,q.t*3));word(q.s,q.x,q.y,q.z,q.c)}C.globalAlpha=1;txt=txt.filter(q=>q.t>0)}
 function draw(tm,dt){C.setTransform(1,0,0,1,0,0);if(!cur){C.fillStyle='#160d33';C.fillRect(0,0,cv.width,cv.height);return}
@@ -1246,11 +1501,10 @@ function draw(tm,dt){C.setTransform(1,0,0,1,0,0);if(!cur){C.fillStyle='#160d33';
   if(g.cash<300&&state==='play'){C.strokeStyle=`rgba(255,74,48,${calm?.55:.45+.25*Math.sin(tm*7)})`;C.lineWidth=18;C.strokeRect(0,0,W,H)}
   const py=H*CY,hz=horizon(VW)*Z,pk=pickS(cur,'gift');
   for(const p of g.loot)if(p.k==='gift'){const x=(p.x-g.x)*Z,y=(p.y-g.y)*Z;if(Math.abs(x)>W/2-10||y<hz-py+6||y>H-py-10){const u=hz-py+40,q=Math.min((W/2-34)/Math.abs(x||1),(y<0?u:H-py-34)/(y||1));C.globalAlpha=p.life<3&&Math.floor(p.life*6)%2?.25:1;put(C,pk,W/2+x*q,py+y*q,.72);C.globalAlpha=1}}
-  if(ban){ban.t-=dt;if(ban.t<=0)ban=null;else{const z=Math.min(58,W/10.5),y=Math.max(H*.27,150);C.globalAlpha=Math.min(1,ban.t*3);word(ban.a,W/2,y,z,ban.bad?'#ff9a86':'#ffc53d',9);const s=Math.max(16,z*.42);C.font=`${s}px ${T1}`;const k=Math.min(1,(W-24)/C.measureText(ban.b).width);word(ban.b,W/2,y+z*.95,s*k,'#fff6e6',6);C.globalAlpha=1}}
+  if(ban){ban.t-=dt;if(ban.t<=0)ban=null;else{const z0=Math.min(58,W/10.5),y=Math.max(H*.27,150);C.globalAlpha=Math.min(1,ban.t*3);C.font=HF(z0);const z=z0*Math.min(1,(W-28)/C.measureText(ban.a).width);word(ban.a,W/2,y,z,ban.bad?'#ff9a86':'#ffc53d',Math.min(9,z*.2));const s=Math.max(16,z0*.42);C.font=HF(s);const k=Math.min(1,(W-24)/C.measureText(ban.b).width);word(ban.b,W/2,y+z*.55+s*k*(lang==='ta'?1.1:.95),s*k,'#fff6e6',6);C.globalAlpha=1}}
   if(joy){C.fillStyle='#fff3dc44';C.beginPath();C.arc(joy.x,joy.y,56,0,TAU);C.fill();C.fillStyle='#fff3dccc';C.beginPath();C.arc(joy.x+joy.dx*56,joy.y+joy.dy*56,24,0,TAU);C.fill()}}
  if(dim>0){C.fillStyle=`rgba(22,13,51,${calm?0:dim})`;C.fillRect(0,0,W,H);dim-=Math.max(dt,1/60)*2.6}}
-let hc='',hd=0;
-function hud(){const g=G,c=RM(Math.max(0,g.cash));if(c!==hc){$('cash').textContent=hc=c;$('cash').classList.toggle('low',g.cash<300)}if(g.day!==hd){hd=g.day;$('day').textContent=`Day ${g.day} of 30`}
+function hud(){const g=G,c=RM(Math.max(0,g.cash));if(c!==hc){$('cash').textContent=hc=c;$('cash').classList.toggle('low',g.cash<300)}if(g.day!==hd){hd=g.day;$('day').textContent=tr('Day {n} of 30',{n:g.day})}
  $('dbar').style.transform=`scaleX(${Math.min(1,g.t/(DAY*30))})`;$('xbar').style.transform=`scaleX(${Math.min(1,g.xp/g.need)})`;$('dash').classList.toggle('wait',g.dcd>0)}
 let last=0,acc=0,slow=0;
 function tick(dt){if(stop>0){stop-=dt;return}acc=Math.min(acc+dt,.1);const S=1/60;
@@ -1263,7 +1517,7 @@ function frame(n){const raw=last?n-last:0,dt=Math.min(.05,raw/1000);last=n;bakeS
 function pickSpot(){const T0=now(),far=k=>{const s=season(k,T0);return s?Math.abs(s.day-T0):999},o=openList().sort((a,b)=>far(a)-far(b));spot=sv.spot&&TH[sv.spot]&&isOpen(sv.spot)&&(sv.spot!=='malam'||!o.length)?sv.spot:o[0]||'malam'}
 let HOT=null;
 
-size();pickSpot();
+speak(askLang());size();pickSpot();
 const fonts=document.fonts&&document.fonts.load?Promise.race([Promise.all(['20px "Titan One"','900 20px "Nunito Sans"','700 20px "Nunito Sans"'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}):Promise.resolve();
 const start=d=>fonts.then(()=>{if(!(HOT&&HOT(d))){menu();go(spot)}requestAnimationFrame(frame)});
 const hot0=window.claude&&window.claude.hot;hot0&&hot0.ready?hot0.ready(start):start(null);
